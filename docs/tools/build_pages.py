@@ -15,6 +15,7 @@ from build_service_pages import (ROOT, BASE, home, cut, up, esc, wa, HEADER, FOO
 FONTS = 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap'
 PERSON_ID, BIZ_ID = BASE + '#sandip', BASE + '#business'
 IG = 'https://www.instagram.com/theunposedstory/'
+FB = 'https://www.facebook.com/profile.php?id=61588514683167'
 WA_MSG = wa("Hello Sandip, I'd like to check availability with The Unposed Story.")
 
 
@@ -120,7 +121,7 @@ PERSON = {'@type': 'Person', '@id': PERSON_ID, 'name': 'Sandip Lade', 'url': BAS
           'knowsAbout': ['Wedding photography', 'Candid photography', 'Cinematic wedding films', 'Pre-wedding photography', 'Indian wedding traditions'],
           'sameAs': [IG]}
 BIZ_REF = {'@type': 'LocalBusiness', '@id': BIZ_ID, 'name': 'The Unposed Story', 'url': BASE, 'telephone': '+91-70452-78377',
-           'email': 'weddings.theunposedstory@gmail.com', 'founder': {'@id': PERSON_ID}, 'sameAs': [IG],
+           'email': 'weddings.theunposedstory@gmail.com', 'founder': {'@id': PERSON_ID}, 'sameAs': [IG, FB],
            'address': {'@type': 'PostalAddress', 'addressLocality': 'Mumbai', 'addressRegion': 'Maharashtra', 'addressCountry': 'IN'}}
 
 # ---------------------------------------------------------------- About Sandip
@@ -370,6 +371,7 @@ contact_main = f'''<section class="blog-hero">
       <a href="tel:+917045278377"><small>Call Sandip</small><b>+91 70452 78377</b></a>
       <a href="mailto:weddings.theunposedstory@gmail.com"><small>Email</small><b>weddings.theunposedstory@gmail.com</b></a>
       <a href="{IG}" target="_blank" rel="noopener"><small>Instagram</small><b>@theunposedstory</b></a>
+      <a href="{FB}" target="_blank" rel="noopener"><small>Facebook</small><b>The Unposed Story</b></a>
     </div>
     <p class="contact-area">Based in <b>Mumbai, Maharashtra</b> · Weddings across Mumbai, Thane, Navi Mumbai, Pune and destination weddings in India.</p>
   </div>
