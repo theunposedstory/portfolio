@@ -128,6 +128,7 @@ ABOUT_FAQ = [
     ('Who is Sandip Lade?', 'Sandip Lade is the founder and lead photographer of The Unposed Story, a candid wedding photography and cinematic films studio based in Mumbai. He photographs weddings across Mumbai, Thane, Navi Mumbai and Pune, and travels for destination weddings.'),
     ('Why did Sandip Lade start wedding photography?', 'It began with his parents’ wedding photographs. Many important moments were missing or blurry, and the emotions of the day had never been captured. That made him want to photograph weddings with the care those memories deserve.'),
     ('What does the name The Unposed Story mean?', 'It reflects what Sandip believes: the most beautiful wedding moments are often the ones nobody plans. A father’s tears, a quiet glance between the couple, friends laughing between ceremonies. These moments need someone who notices them, not someone who directs them.'),
+    ('Does Sandip personally photograph every wedding?', 'Yes. Sandip personally shoots every wedding and every pre-wedding shoot, with his team alongside him depending on the collection you choose.'),
     ('Does Sandip shoot candid or traditional photography?', 'Both. The style is candid and emotion-led, and every collection also includes traditional coverage of the rituals, the stage and family group photos, so nothing important is missed.'),
     ('How does Sandip work with camera-shy couples?', 'With gentle direction only when it helps, and never manufactured emotions. He gets to know the couple and their families beforehand so they can enjoy their celebration instead of worrying about the camera.'),
 ]
@@ -138,7 +139,7 @@ about_main = hero('The story of Sandip Lade · Founder of The Unposed Story',
     f'<a class="btn btn-dark" href="{WA_MSG}" target="_blank" rel="noopener">Talk to Sandip</a><a class="btn btn-line" href="../wedding-photography-portfolio/">See my work</a>') + '\n' + \
     glance('Sandip Lade is the founder and lead photographer of <b>The Unposed Story</b>, a candid wedding photography and cinematic films studio in Mumbai. His work focuses on real emotions, natural moments and timeless storytelling.',
            [('Based in', 'Mumbai, Maharashtra'), ('Speciality', 'Candid wedding photography & cinematic films'),
-            ('Experience', '50+ weddings photographed'), ('Covers', 'Mumbai, Thane, Navi Mumbai, Pune & destination weddings')]) + '''
+            ('Experience', '50+ weddings, each shot personally'), ('Covers', 'Mumbai, Thane, Navi Mumbai, Pune & destination weddings')]) + '''
 <section class="sec" aria-labelledby="story-h">
   <div class="post-body" style="padding-top:0">
     <div class="prose">
@@ -192,6 +193,8 @@ PKG_FAQ = [
     ('Can we customise a wedding package?', 'Yes. Every quote is tailored to your functions, dates, hours and venue, and you can add drone coverage, Instagram reels, extra albums, a makeup artist, costume styling or an extra location.'),
     ('Are travel and accommodation included?', 'For weddings outside Mumbai, outstation travel and stay are charged separately and listed clearly in your quotation.'),
     ('How do we confirm our wedding date?', 'WhatsApp +91 70452 78377 with your date and city. We confirm availability within 24 hours and send a detailed quotation; your date is reserved once the booking advance is received.'),
+    ('What are the payment terms?', 'You can pay 30% to book, 50% before the wedding and 20% on delivery, or 50% to book and 50% on the wedding day. Your date is reserved once the booking advance is received.'),
+    ('How long does delivery take?', 'Final edited photos, films and albums are delivered within 2 months at the most.'),
 ]
 pkg_main = hero('Wedding Photography Packages in Mumbai', 'Collections designed <em>around your story.</em>',
     'Every wedding is different. Some are intimate, others bring together several days of traditions, family and celebration. Our collections balance candid photography, traditional coverage and cinematic films, and every quote is tailored to your day.',
@@ -312,31 +315,33 @@ FAQ_GROUPS = [
     ('About The Unposed Story', 'about', [
         ('Who is Sandip Lade?', 'Sandip Lade is the founder and lead photographer of The Unposed Story, a Mumbai-based wedding photography and cinematic films studio. <a href="../about-sandip-lade/">Read his story</a>.'),
         ('Where is The Unposed Story based?', 'In Mumbai, Maharashtra. We photograph weddings across Mumbai, Thane, Navi Mumbai and Pune, and travel across India for destination weddings.'),
+        ('Does Sandip Lade photograph every wedding himself?', 'Yes. Sandip personally shoots every wedding and pre-wedding shoot, with his team alongside him depending on the collection.'),
         ('What makes The Unposed Story different?', 'We focus on genuine emotions instead of forced poses. The aim is to preserve the moments you will want to relive years later, not just document how the day looked.'),
         ('How do we book The Unposed Story?', 'WhatsApp Sandip on +91 70452 78377 or send the <a href="../contact/">enquiry form</a> with your date, venue and functions. We reply within 24 hours.')]),
     ('Wedding photography', 'wedding', [
         ('What is the difference between candid and traditional wedding photography?', 'Traditional photography covers the rituals, the stage and posed family groups. Candid photography captures natural moments, reactions and emotions as they happen. Every collection includes both.'),
         ('How much does a wedding photographer cost in Mumbai?', 'With The Unposed Story, collections start at ₹35,000 for the Essential collection (6 hours). Larger collections are quoted on request. <a href="../wedding-photography-packages/">See all packages</a>.'),
+        ('How long does delivery take?', 'Final edited photos, films and albums are delivered within 2 months at the most.'),
         ('How many edited photos will we receive?', '150–200 in Essential, 250–300 in Silver, 400–500 in Gold and 600–700 in Platinum, plus a complete raw image backup.'),
         ('Can you photograph several wedding functions?', 'Yes. Haldi, mehendi, sangeet, the wedding and the reception are each listed in your quotation with their date, venue and timing.'),
         ('Do you provide wedding albums?', 'Gold includes a 30-page premium album and Platinum a 40-page luxury album. Extra albums can be added to any collection.'),
         ('How early should we book a wedding photographer?', 'For peak-season dates, about 3 months ahead. If your date is sooner, message us and we’ll tell you honestly whether we’re available.')]),
     ('Pre-wedding shoots', 'prewedding', [
         ('What are the best pre-wedding shoot locations in Mumbai?', 'Marine Drive, Bandra Bandstand and Bandra Fort, Worli Sea Face, Juhu Beach and the Fort–Kala Ghoda heritage area, plus day trips to Lonavala, Karnala or Alibaug. <a href="../blog/">Read our location guide</a>.'),
-        ('How much does a pre-wedding shoot cost?', 'A pre-wedding shoot is included in Platinum, or can be booked on its own. Share your date and locations on WhatsApp for a quote.'),
+        ('How much does a pre-wedding shoot cost?', 'Pre-wedding shoots start from ₹12,000, and one is included in the Platinum collection. Share your date and locations on WhatsApp for an exact quote.'),
         ('We are camera-shy. Will the shoot still work?', 'Yes. Our style is candid: simple prompts and real moments, never stiff poses.'),
         ('Can you arrange makeup, styling or a second location?', 'Yes. A makeup artist, costume styling and an extra location are available as add-ons.')]),
     ('Cinematic wedding films', 'films', [
         ('What is included in your wedding films?', 'Depending on the collection: a cinematic teaser, a highlight film, a full traditional event video and Instagram reels. <a href="../cinematic-wedding-films/">See wedding films</a>.'),
         ('Is drone coverage available?', 'Yes. Drone coverage is included in Gold and can be added to other collections.'),
-        ('How are the final films delivered?', 'Through a Google Drive link and a USB pen drive.')]),
+        ('How are the final films delivered?', 'Within 2 months at the most, through a Google Drive link and a USB pen drive.')]),
     ('Haldi, mehendi & bridal', 'haldi', [
         ('Do you photograph haldi and mehendi ceremonies?', 'Yes, candidly, with all the colour and laughter, plus traditional coverage of family and rituals.'),
         ('Do you do bridal portraits?', 'Yes. Relaxed bridal portraits in soft light and meaningful locations, with no forced smiles.')]),
     ('Packages & booking', 'booking', [
         ('Can we customise our package?', 'Yes. Quotes are tailored to your functions, dates, hours and venue, with optional add-ons.'),
         ('Are travel and stay included for weddings outside Mumbai?', 'Outstation travel and stay are charged separately and listed in your quotation.'),
-        ('How is our date confirmed?', 'Your date is reserved once the booking advance is received.')]),
+        ('What are the payment terms?', 'You can pay 30% to book, 50% before the wedding and 20% on delivery, or 50% to book and 50% on the wedding day. Your date is reserved once the booking advance is received.')]),
 ]
 ALL_FAQ = [qa for _, _, qs in FAQ_GROUPS for qa in qs]
 faq_main = '''<section class="blog-hero">

@@ -108,6 +108,9 @@ Open business point: drone add-on (₹5K) undercuts Gold — suggested ~₹12K.
 - Owner rule: never write "Varmala Frames" (old name) anywhere — not in copy, schema or alternateName. (The word "varmala"
   for the garland ritual in photo names/alt text is fine.) No hidden/invisible keyword text.
 - Essential is 6 hours, so never say "₹35,000 per day".
+- Owner-confirmed facts (Nov 2026): Sandip personally shoots EVERY wedding and pre-wedding; delivery of photos, films
+  and albums within 2 months max; payment 30/50/20 (default) or 50/50; pre-wedding shoots from ₹12,000 (or included in
+  Platinum); Gold team = 2 photographers + 2 cinematographers.
 - Build order now: build_service_pages.py → build_pages.py → stamp_assets.py → build_sitemap.py.
 
 ## Blog (added Nov 2026)
