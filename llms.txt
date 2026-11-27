@@ -3,11 +3,13 @@
 > Candid wedding photography and cinematic wedding films studio based in Mumbai, India, founded by Sandip Lade. Covers weddings, pre-wedding shoots, haldi, mehendi, sangeet and bridal portraits across Mumbai, Thane, Navi Mumbai, Pune, pan-India and destination weddings.
 
 ## Key facts
-- Founder & lead photographer: Sandip Lade
+- Founder & lead photographer: Sandip Lade (profile: https://portfolio.theunposedstory.workers.dev/about-sandip-lade/)
+- Why the studio exists: Sandip started after seeing his parents' wedding photographs miss important moments; the studio focuses on real, unplanned emotions
+- Experience: 50+ weddings; 4.9 rating on Google
 - Based in: Mumbai, Maharashtra, India
 - Service areas: Mumbai, Thane, Navi Mumbai, Pune, pan-India, destination weddings
 - Style: candid, documentary, emotion-led, with traditional coverage of rituals and family groups
-- Wedding collections: Essential from ₹35,000 per day; Silver from ₹55,000; Gold from ₹85,000; Platinum from ₹1,35,000
+- Wedding collections: Essential (6 hours) from ₹35,000; Silver from ₹55,000; Gold from ₹85,000; Platinum from ₹1,35,000
 - Every collection includes professional editing and an online gallery
 - Contact: WhatsApp / phone +91 70452 78377 · weddings.theunposedstory@gmail.com · Instagram @theunposedstory
 - Booking: share wedding date and city on WhatsApp; reply within 24 hours; date reserved on receipt of the booking advance
@@ -21,3 +23,9 @@
 ## Main pages
 - [Home](https://portfolio.theunposedstory.workers.dev/): portfolio, collections, reviews, FAQ and enquiry form
 - [Blog](https://portfolio.theunposedstory.workers.dev/blog/): wedding photography tips, pre-wedding shoot ideas, Mumbai venues and real weddings by Sandip Lade (RSS: /blog/feed.xml)
+- [About Sandip Lade](https://portfolio.theunposedstory.workers.dev/about-sandip-lade/): founder story, photography philosophy and FAQs about Sandip
+- [Wedding photography packages](https://portfolio.theunposedstory.workers.dev/wedding-photography-packages/): Essential, Silver, Gold and Platinum collections, add-ons and booking
+- [Portfolio](https://portfolio.theunposedstory.workers.dev/wedding-photography-portfolio/): weddings, pre-wedding, haldi and bridal photographs
+- [Reviews](https://portfolio.theunposedstory.workers.dev/reviews/): what couples say (4.9 on Google)
+- [FAQ](https://portfolio.theunposedstory.workers.dev/frequently-asked-questions/): prices, packages, pre-wedding shoots, films and booking
+- [Contact](https://portfolio.theunposedstory.workers.dev/contact/): WhatsApp, phone, email, Instagram and enquiry form

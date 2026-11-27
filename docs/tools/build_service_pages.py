@@ -19,7 +19,7 @@ def rootify(s, R='{{R}}'):
     s = re.sub(r'(src|srcset|href|data-full)="assets/', r'\1="' + R + 'assets/', s)
     s = re.sub(r', assets/', ', ' + R + 'assets/', s)
     s = s.replace('href="./"', 'href="' + R + '"')
-    s = re.sub(r'href="(wedding-photography|pre-wedding-shoot|cinematic-wedding-films|haldi-bridal-photography|blog)/"', r'href="' + R + r'\1/"', s)
+    s = re.sub(r'href="(wedding-photography|pre-wedding-shoot|cinematic-wedding-films|haldi-bridal-photography|blog|about-sandip-lade|wedding-photography-packages|wedding-photography-portfolio|reviews|frequently-asked-questions|contact)/"', r'href="' + R + r'\1/"', s)
     s = re.sub(r'href="#(?!")', 'href="' + R + '#', s)
     return s
 
@@ -39,28 +39,28 @@ esc = html.escape
 
 PAGES = [
   dict(slug='wedding-photography', cat='wedding', nav='Wedding Photography',
-    title='Candid Wedding Photographer in Mumbai | The Unposed Story',
-    desc='Candid and traditional wedding photography in Mumbai by Sandip Lade. Every ritual and emotion, across Mumbai, Thane, Navi Mumbai, Pune and destination weddings. From ₹35,000 per day.',
+    title='Candid Wedding Photography in Mumbai | The Unposed Story', og='Your Wedding, Exactly as It Felt | The Unposed Story',
+    desc='Candid and traditional wedding photography in Mumbai by Sandip Lade. Every ritual and emotion, in Mumbai, Thane, Navi Mumbai, Pune and beyond. From ₹35,000.',
     eyebrow='Candid Wedding Photographer in Mumbai', display='Your wedding, <em>exactly as it felt.</em>',
     lead='Candid and traditional wedding photography by Sandip Lade and team. Every ritual, every glance, every happy tear, across Mumbai, Thane, Navi Mumbai, Pune and destination weddings.',
     hero=('royal-couple-portrait', 733, 1100, 'Bride and groom portrait in a royal palace-style set'),
     answer='The Unposed Story photographs weddings in Mumbai with a candid photographer and a traditional photographer together, so you get natural, emotional moments and complete coverage of rituals and family groups.',
     glance=[('Coverage', 'Candid + traditional photographers, 6 to 14 hours per day'), ('Areas', 'Mumbai, Thane, Navi Mumbai, Pune, pan-India & destination'),
-            ('Starting at', '₹35,000 per day (Essential collection)'), ('You receive', '150–700 edited photos, online gallery; albums in Gold & Platinum')],
+            ('Starting at', '₹35,000 (Essential collection, 6 hours)'), ('You receive', '150–700 edited photos, online gallery; albums in Gold & Platinum')],
     included=[('Candid photography', 'Emotional, unposed moments: the laughter, the nerves, the quiet glances.'),
               ('Traditional photography', 'Complete coverage of the stage, rituals, guests and family groups.'),
               ('Every function', 'Haldi, mehendi, sangeet, pheras and reception: each listed with its date, venue and timing.'),
               ('Edited photos & gallery', 'Colour-corrected, retouched photos in an online gallery to share with family.'),
               ('Premium albums', '30-page premium album in Gold; 40-page luxury album in Platinum.'),
               ('Drone coverage', 'Aerial photos and video of the venue and grand entries (Gold, or as an add-on).')],
-    faqs=[('How much does a candid wedding photographer cost in Mumbai?', 'Our wedding collections start at ₹35,000 per day for the Essential collection: 6 hours of coverage, one candid and one traditional photographer, 150–200 edited photos and an online gallery. Silver starts at ₹55,000, Gold at ₹85,000 and Platinum at ₹1,35,000. Your final quote depends on dates, hours and venue.'),
+    faqs=[('How much does a candid wedding photographer cost in Mumbai?', 'Our wedding collections start at ₹35,000 for the Essential collection: 6 hours of coverage, one candid and one traditional photographer, 150–200 edited photos and an online gallery. Silver starts at ₹55,000, Gold at ₹85,000 and Platinum at ₹1,35,000. Your final quote depends on dates, hours and venue.'),
           ('Do you shoot candid or traditional wedding photos?', 'Both. Every collection includes a candid photographer for natural, emotional moments and a traditional photographer for rituals, stage and family group photos.'),
           ('How many photos will we receive?', 'It depends on the collection: 150–200 edited photos in Essential, 250–300 in Silver, 400–500 in Gold and 600–700 in Platinum, plus a complete raw image backup.'),
           ('Do you travel outside Mumbai for weddings?', 'Yes. We regularly cover Thane, Navi Mumbai and Pune, and travel across India and abroad for destination weddings. Outstation travel and stay are charged separately.'),
           ('How do we book our wedding date?', 'WhatsApp +91 70452 78377 with your date and city. We confirm availability within 24 hours, send a detailed quotation, and your date is reserved once the booking advance is received.')]),
   dict(slug='pre-wedding-shoot', cat='prewedding', nav='Pre-Wedding Shoots',
-    title='Pre-Wedding Shoot in Mumbai | Beach & Fort Shoots | The Unposed Story',
-    desc='Relaxed, candid pre-wedding shoots in Mumbai at beaches, heritage forts and golden-hour locations. Included in Platinum or booked on its own. The Unposed Story by Sandip Lade.',
+    title='Pre-Wedding Photographer in Mumbai | The Unposed Story', og='Before the Wedding Begins Your Story | The Unposed Story',
+    desc='Relaxed, candid pre-wedding shoots in Mumbai at beaches, heritage forts and golden-hour spots, by Sandip Lade. Included in Platinum or booked on its own.',
     eyebrow='Pre-Wedding Shoot in Mumbai', display='Your story, <em>before the big day.</em>',
     lead='Relaxed, candid pre-wedding shoots at Mumbai’s beaches, heritage forts and golden-hour spots. No stiff poses, just the two of you being yourselves.',
     hero=('prewedding-beach-sun-flare', 733, 1100, 'Couple laughing during a beach pre-wedding shoot in Mumbai'),
@@ -79,14 +79,14 @@ PAGES = [
           ('Can you arrange makeup and outfits?', 'Yes. A professional makeup artist and costume styling are available as add-ons, along with extra locations and an Instagram reel.'),
           ('How do we book a pre-wedding shoot?', 'WhatsApp +91 70452 78377 with your preferred date and locations. We reply within 24 hours with availability and a quotation.')]),
   dict(slug='cinematic-wedding-films', cat='wedding', nav='Cinematic Films',
-    title='Cinematic Wedding Films & Videography in Mumbai | The Unposed Story',
-    desc='Cinematic wedding films, teasers, highlight films, full event video and Instagram reels in Mumbai, with drone coverage. Photo + video collections from ₹55,000 per day.',
+    title='Cinematic Wedding Films in Mumbai | The Unposed Story', og='Your Wedding. Your People. Your Film. | The Unposed Story',
+    desc='Cinematic wedding films, teasers, highlight films, full event video and Instagram reels in Mumbai, with drone coverage. Photo + video collections from ₹55,000.',
     eyebrow='Cinematic Wedding Films in Mumbai', display='Relive it like <em>your own movie.</em>',
     lead='Cinematic wedding films, teasers and reels that keep the sound, movement and emotion of your day, filmed by our cinematographers alongside our photographers.',
     hero=('wedding-couple-varmala', 733, 1100, 'Bride and groom smiling after the varmala'),
     answer='The Unposed Story films weddings with cinematic and traditional videographers, delivering a short teaser, a 10–25 minute highlight film, full event documentation and Instagram reels.',
     glance=[('Formats', 'Teaser (1–3 min), highlight film (10–25 min), full event video (1–3 hrs), reels'), ('In collections', 'Highlights reel in Silver; cinematic film in Gold & Platinum'),
-            ('Starting at', 'Photo + video from ₹55,000 per day'), ('Delivery', 'Google Drive link + USB pen drive')],
+            ('Starting at', 'Photo + video from ₹55,000'), ('Delivery', 'Google Drive link + USB pen drive')],
     included=[('Cinematic teaser', 'A 1–3 minute trailer made for social media and quick sharing.'),
               ('Highlight film', 'A 10–25 minute story of your day with licensed music and sound design.'),
               ('Full event video', 'Traditional documentation of rituals, stage and speeches (1–3 hours).'),
@@ -95,11 +95,11 @@ PAGES = [
               ('High-definition footage', 'Creative angles and camera movement, filmed in high definition.')],
     faqs=[('What is the difference between a teaser, a highlight film and a full video?', 'The teaser is a 1–3 minute trailer for social media. The highlight film is a 10–25 minute cinematic story of your day. The full event video is 1–3 hours of traditional documentation of every ritual and speech.'),
           ('Which collections include a wedding film?', 'Silver includes a highlights reel. Gold and Platinum include a full cinematic wedding film, and Gold also includes drone coverage. Reels can be added to any collection.'),
-          ('How much does wedding videography cost in Mumbai?', 'Photo + video collections start at ₹55,000 per day (Silver: 2 photographers + 1 videographer). Gold with two cinematographers and a cinematic film starts at ₹85,000 per day.'),
+          ('How much does wedding videography cost in Mumbai?', 'Photo + video collections start at ₹55,000 (Silver: 2 photographers + 1 videographer). Gold with two cinematographers and a cinematic film starts at ₹85,000.'),
           ('Do you offer drone shots?', 'Yes. Drone aerial coverage is included in Gold and can be added to other collections, subject to venue permissions.'),
           ('How will we receive our films?', 'Final films are delivered through a Google Drive link and on a USB pen drive.')]),
   dict(slug='haldi-bridal-photography', cat='haldi,bridal', nav='Haldi & Bridal',
-    title='Haldi, Mehendi & Bridal Portrait Photography in Mumbai | The Unposed Story',
+    title='Haldi & Bridal Photographer in Mumbai | The Unposed Story', og='The Beauty of Every Wedding Ritual | The Unposed Story',
     desc='Candid haldi, mehendi and sangeet photography and relaxed bridal portraits in Mumbai. Rituals full of colour and laughter, photographed by The Unposed Story.',
     eyebrow='Haldi, Mehendi & Bridal Photography in Mumbai', display='The colour, the joy, <em>the bride.</em>',
     lead='Haldi, mehendi and sangeet photographed with all their laughter and colour, plus relaxed bridal portraits that look and feel like you.',
@@ -115,7 +115,7 @@ PAGES = [
               ('Reels from the rituals', 'Short vertical edits of the colourful moments, as an add-on.')],
     faqs=[('Can you cover our haldi and mehendi as well as the wedding?', 'Yes. Each function (haldi, mehendi, sangeet, wedding and reception) is listed in your quotation with its date, venue and timing, so we plan the right team for every event.'),
           ('Do you do bridal portrait sessions?', 'Yes. We create relaxed bridal portraits in soft light and meaningful locations, with no stiff poses or forced smiles.'),
-          ('How are haldi and bridal photos priced?', 'They are part of your wedding collection, which starts at ₹35,000 per day. Extra functions or hours are added to your quote.'),
+          ('How are haldi and bridal photos priced?', 'They are part of your wedding collection, which starts at ₹35,000. Extra functions or hours are added to your quote.'),
           ('Will our photos look natural?', 'Our style is candid and emotion-led. We blend in so your family stays present, while we capture the real moments.'),
           ('How do we check availability?', 'WhatsApp +91 70452 78377 with your function dates and city. We reply within 24 hours.')]),
 ]
@@ -150,8 +150,8 @@ def page(p):
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#3D4724">
 <meta property="og:type" content="website"><meta property="og:site_name" content="The Unposed Story"><meta property="og:locale" content="en_IN">
-<meta property="og:title" content="{esc(p['title'])}"><meta property="og:description" content="{esc(p['desc'])}">
-<meta property="og:url" content="{url}"><meta property="og:image" content="{BASE}assets/img/{img}.webp"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="{esc(p['og'])}"><meta property="og:description" content="{esc(p['desc'])}">
+<meta property="og:url" content="{url}"><meta property="og:image" content="{BASE}assets/img/{img}.webp"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{esc(p['title'])}"><meta name="twitter:description" content="{esc(p['desc'])}"><meta name="twitter:image" content="{BASE}assets/img/{img}.webp">
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="../assets/img/favicon-192.png" sizes="192x192" type="image/png"><link rel="icon" href="../assets/img/favicon-48.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="{fonts}" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="{fonts}"></noscript>
@@ -226,6 +226,20 @@ def page(p):
   </div>
 </section>
 
+<section class="sec" aria-labelledby="fd-h" style="padding-top:0">
+  <div class="wrap">
+    <div class="founder">
+      <img src="../assets/img/sandip-avatar.webp" width="96" height="96" alt="Sandip Lade, founder of The Unposed Story" loading="lazy">
+      <div>
+        <span class="eyebrow">Your photographer</span>
+        <h2 id="fd-h">Sandip Lade <small>Founder &amp; Lead Photographer · The Unposed Story, Mumbai</small></h2>
+        <p>My journey into wedding storytelling began with a personal belief: no family should look back at their wedding photographs and feel that important memories were missed. Today I bring that belief to every wedding I photograph, focusing on real emotions, natural moments and timeless storytelling.</p>
+        <a class="link" href="../about-sandip-lade/">Discover my story →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="sec cta" id="enquire" aria-labelledby="cta-h">
   <div class="wrap cta-grid">
     <div>
@@ -252,22 +266,27 @@ def page(p):
 </html>
 '''
 
-for p in PAGES:
-    d = ROOT / p['slug']; d.mkdir(exist_ok=True)
-    (d / 'index.html').write_text(page(p))
-    print('wrote', p['slug'] + '/index.html')
+def main():
+    for p in PAGES:
+        d = ROOT / p['slug']; d.mkdir(exist_ok=True)
+        (d / 'index.html').write_text(page(p))
+        print('wrote', p['slug'] + '/index.html')
 
-# Shared header/footer for blog pages, used by the Blog tab in the builder (quote/blog.js).
-# {{R}} = path back to the site root. Published posts pick this up next time they're (re)published.
-RAW = lambda a, b: rootify(cut(a, b))
-chrome = {
-    'header': RAW('<header class="hdr">', '</header>') + '\n' + RAW('<div class="drawer" id="drawer">', '</div>'),
-    'footer': RAW('<footer class="ftr">', '</footer>'),
-    'fab': RAW('<a class="fab"', '</a>'), 'mbar': RAW('<nav class="mbar"', '</nav>'),
-    'css': re.search(r'assets/site\.css(\?v=[0-9a-f]+)?', home).group(0),
-    'js': (re.search(r'assets/site\.js(\?v=[0-9a-f]+)?', home) or re.search('assets/site.js', home)).group(0),
-    'fonts': 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap',
-    'base': BASE,
-}
-(ROOT / 'quote' / 'blog-chrome.js').write_text('/* Generated by docs/tools/build_service_pages.py from index.html. Do not edit by hand. */\nwindow.TUS_CHROME = ' + json.dumps(chrome, ensure_ascii=False, indent=0) + ';\n')
-print('wrote quote/blog-chrome.js')
+    # Shared header/footer for blog pages, used by the Blog tab in the builder (quote/blog.js).
+    # {{R}} = path back to the site root. Published posts pick this up next time they're (re)published.
+    RAW = lambda a, b: rootify(cut(a, b))
+    chrome = {
+        'header': RAW('<header class="hdr">', '</header>') + '\n' + RAW('<div class="drawer" id="drawer">', '</div>'),
+        'footer': RAW('<footer class="ftr">', '</footer>'),
+        'fab': RAW('<a class="fab"', '</a>'), 'mbar': RAW('<nav class="mbar"', '</nav>'),
+        'css': re.search(r'assets/site\.css(\?v=[0-9a-f]+)?', home).group(0),
+        'js': (re.search(r'assets/site\.js(\?v=[0-9a-f]+)?', home) or re.search('assets/site.js', home)).group(0),
+        'fonts': 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap',
+        'base': BASE,
+    }
+    (ROOT / 'quote' / 'blog-chrome.js').write_text('/* Generated by docs/tools/build_service_pages.py from index.html. Do not edit by hand. */\nwindow.TUS_CHROME = ' + json.dumps(chrome, ensure_ascii=False, indent=0) + ';\n')
+    print('wrote quote/blog-chrome.js')
+
+
+if __name__ == '__main__':
+    main()

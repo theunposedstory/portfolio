@@ -75,7 +75,7 @@ function cleanHtml(html) {
       var w = +n.getAttribute('width') || 0, h = +n.getAttribute('height') || 0;
       return '<img src="' + s + '" alt="' + escA(n.getAttribute('alt') || '') + '"' + (w && h ? ' width="' + w + '" height="' + h + '"' : '') + '>';
     }
-    if (tag === 'p' && n.parentNode && /^(LI|BLOCKQUOTE)$/.test(n.parentNode.tagName)) return kids(n) + (n.nextElementSibling ? '<br>' : '');
+    if (tag === 'p' && n.parentNode && /^(LI|BLOCKQUOTE|H[1-6])$/.test(n.parentNode.tagName)) return kids(n) + (n.nextElementSibling ? '<br>' : '');
     inner = kids(n);
     if (tag === 'a') {
       var href = (n.getAttribute('href') || '').trim();
@@ -144,7 +144,7 @@ function head(o) {
     '<meta property="og:url" content="' + o.url + '"><meta property="og:image" content="' + o.image + '">' + (o.imageAlt ? '<meta property="og:image:alt" content="' + escA(o.imageAlt) + '">' : '') + '\n' +
     (o.article ? '<meta property="article:published_time" content="' + o.article.published + '"><meta property="article:modified_time" content="' + o.article.modified + '">' +
       (o.article.section ? '<meta property="article:section" content="' + escA(o.article.section) + '">' : '') + '\n' : '') +
-    '<meta name="twitter:card" content="summary_large_image">\n' +
+    '<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="' + escA(o.title) + '"><meta name="twitter:description" content="' + escA(o.desc) + '"><meta name="twitter:image" content="' + o.image + '">\n' +
     '<link rel="alternate" type="application/rss+xml" title="The Unposed Story — Blog" href="' + BASE + 'blog/feed.xml">\n' +
     '<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="' + R + 'assets/img/favicon-192.png" sizes="192x192" type="image/png"><link rel="icon" href="' + R + 'assets/img/favicon-48.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="' + R + 'assets/img/apple-touch-icon.png">\n' +
     '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n' +
@@ -188,7 +188,7 @@ function renderPost(p, list, R, imgMap) {
     '@type': 'BlogPosting', '@id': url + '#article', headline: p.title.slice(0, 110), description: p.desc, url: url, mainEntityOfPage: url,
     image: [abs(c.src)], datePublished: p.published, dateModified: p.modified || p.published, inLanguage: 'en-IN',
     articleSection: p.category || undefined, keywords: p.keyword || undefined, wordCount: words,
-    author: { '@type': 'Person', '@id': BASE + '#sandip', name: 'Sandip Lade', url: BASE + '#about', jobTitle: 'Founder & Lead Wedding Photographer' },
+    author: { '@type': 'Person', '@id': BASE + '#sandip', name: 'Sandip Lade', url: BASE + 'about-sandip-lade/', jobTitle: 'Founder & Lead Wedding Photographer' },
     publisher: { '@type': 'Organization', '@id': BASE + '#business', name: 'The Unposed Story', url: BASE, logo: { '@type': 'ImageObject', url: BASE + 'assets/img/logo.png' } },
     isPartOf: { '@type': 'Blog', '@id': BASE + 'blog/#blog', name: 'The Unposed Story — Wedding Photography Blog' }
   }, { '@type': 'BreadcrumbList', itemListElement: [
@@ -204,7 +204,7 @@ function renderPost(p, list, R, imgMap) {
     '<article class="post">\n<header class="post-hd wrap">\n' +
     (p.category ? '<a class="eyebrow" href="' + R + 'blog/#' + slugify(p.category) + '">' + esc(p.category) + '</a>\n' : '') +
     '<h1 class="post-title">' + esc(p.title) + '</h1>\n' + (p.desc ? '<p class="post-dek">' + esc(p.desc) + '</p>\n' : '') +
-    '<div class="byline"><img src="' + R + 'assets/img/sandip-avatar.webp" width="48" height="48" alt="Sandip Lade"><div><b>By <a href="' + R + '#about" rel="author">Sandip Lade</a></b>' +
+    '<div class="byline"><img src="' + R + 'assets/img/sandip-avatar.webp" width="48" height="48" alt="Sandip Lade"><div><b>By <a href="' + R + 'about-sandip-lade/" rel="author">Sandip Lade</a></b>' +
     '<span><time datetime="' + String(p.published).slice(0, 10) + '">' + fmt(p.published) + '</time>' +
     (p.modified && String(p.modified).slice(0, 10) !== String(p.published).slice(0, 10) ? ' · Updated <time datetime="' + String(p.modified).slice(0, 10) + '">' + fmt(p.modified) + '</time>' : '') +
     ' · ' + readMins(words) + ' min read</span></div></div>\n</header>\n' +
@@ -219,7 +219,7 @@ function renderPost(p, list, R, imgMap) {
     '<aside class="author-box"><img src="' + R + 'assets/img/sandip-avatar.webp" width="96" height="96" alt="" loading="lazy"><div><span class="eyebrow">About the author</span>' +
     '<p><b>Sandip Lade</b> is the founder and lead photographer of The Unposed Story, a candid wedding photography and cinematic films studio in Mumbai. ' +
     'He has photographed 50+ weddings across Mumbai, Thane, Navi Mumbai, Pune and destination venues.</p>' +
-    '<p class="author-links"><a href="' + R + 'wedding-photography/">Wedding photography</a> · <a href="' + R + '#packages">Packages</a> · <a href="https://instagram.com/theunposedstory" target="_blank" rel="noopener">Instagram</a></p></div></aside>\n' +
+    '<p class="author-links"><a href="' + R + 'about-sandip-lade/">Read Sandip’s story</a> · <a href="' + R + 'wedding-photography-packages/">Packages</a> · <a href="https://instagram.com/theunposedstory" target="_blank" rel="noopener">Instagram</a></p></div></aside>\n' +
     '</div>\n</article>\n' +
     (related.length ? '<section class="sec blog-more" aria-labelledby="more-h">\n  <div class="wrap">\n    <div class="sec-head"><div><span class="eyebrow">Keep reading</span><h2 class="h2" id="more-h">More from <em>the blog</em></h2></div><a class="link" href="' + R + 'blog/">All posts →</a></div>\n' +
       '    <div class="bgrid">' + related.map(function (r) { return card(r, R); }).join('') + '</div>\n  </div>\n</section>\n' : '') +
@@ -236,7 +236,7 @@ function renderIndex(list) {
       publisher: { '@id': BASE + '#business' },
       blogPost: posts.slice(0, 30).map(function (p) { return { '@type': 'BlogPosting', headline: p.title, url: url + p.slug + '/', datePublished: p.published, image: abs(coverOf(p).src) }; }) },
     { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: BASE }, { '@type': 'ListItem', position: 2, name: 'Blog', item: url }] }];
-  var h = head({ R: R, title: 'Wedding Photography Blog: Tips, Ideas & Real Weddings | The Unposed Story',
+  var h = head({ R: R, title: 'Wedding Photography Blog & Guides | The Unposed Story',
     desc: 'Wedding photography tips, pre-wedding shoot ideas, Mumbai venues and real wedding stories from Sandip Lade of The Unposed Story.',
     url: url, image: posts[0] ? abs(coverOf(posts[0]).src) : BASE + 'assets/img/hero-couple-sunset.webp', noindex: !posts.length,
     schema: ldJson({ '@context': 'https://schema.org', '@graph': graph }) });
@@ -298,6 +298,8 @@ function analyse(p) {
   var ansW = wordCount(p.answer), faqs = (p.faqs || []).filter(function (f) { return f.q && f.a; }).length;
   var c = [];
   function add(state, label, tip, wt) { c.push({ s: state, t: label, tip: tip, w: wt || 1 }); }
+  var ph = placeholders(p);
+  if (ph.length) add(0, ph.length + ' unfinished note' + (ph.length > 1 ? 's' : '') + ' in [brackets]', 'Replace ' + ph.slice(0, 2).join(' and ') + ' with real details or delete it. Publishing is blocked until they’re gone.', 3);
   add(kw ? 2 : 0, kw ? 'Focus keyword: “' + kw + '”' : 'Add a focus keyword', 'The phrase couples type into Google, e.g. “pre-wedding shoot locations in Mumbai”.', 2);
   if (kw) {
     add(has(title, kw) ? 2 : 0, 'Keyword in SEO title', 'Put the keyword near the start of the SEO title.', 2);
@@ -582,8 +584,13 @@ function preview() {
     .replace(/<script>if\(location\.hostname[^<]*<\/script>/, '');
   $('#bFrame').srcdoc = html; $('#bPreview').hidden = false; document.body.style.overflow = 'hidden';
 }
+function placeholders(p) {   // unfinished notes like "[Add your price]" must never go live
+  var all = [p.title, p.desc, p.answer, plain(p.html)].concat((p.faqs || []).map(function (f) { return f.q + ' ' + f.a; })).join(' \n ');
+  return all.match(/\[[^\]\n]{2,120}\]/g) || [];
+}
 function problems(p) {
-  var e = [];
+  var e = [], ph = placeholders(p);
+  if (ph.length) e.push('your real details in place of ' + ph.length + ' note' + (ph.length > 1 ? 's' : '') + ' in [brackets] (e.g. ' + ph[0].slice(0, 50) + ')');
   if (!p.title) e.push('a title');
   if (!p.desc) e.push('a meta description');
   if (wordCount(plain(p.html)) < 150) e.push('at least 150 words of content');
@@ -640,7 +647,13 @@ function rebuildAll() {
   busy(true, 'Rebuilding ' + live.length + ' posts…');
   Promise.all(live.map(function (m) { return A.api('blogGet', { id: m.id }); })).then(function (rs) {
     var files = [];
-    rs.forEach(function (r) { if (r.ok) files.push({ path: 'blog/' + r.post.slug + '/index.html', content: renderPost(r.post, B.posts, '../../') }); });
+    var skipped = [];
+    rs.forEach(function (r) {
+      if (!r.ok) return;
+      if (placeholders(r.post).length) { skipped.push(r.post.title); return; }   // never re-publish unfinished [notes]
+      files.push({ path: 'blog/' + r.post.slug + '/index.html', content: renderPost(r.post, B.posts, '../../') });
+    });
+    if (skipped.length) toast('Skipped (has [notes] to finish): ' + skipped.join(', '), 6000);
     files = files.concat(indexFiles(B.posts));
     return A.api('blogCommit', { files: files, message: 'Blog: rebuild ' + live.length + ' posts with the current design' });
   }).then(function (r) { busy(false); toast(r.ok ? 'All posts rebuilt. Live in about a minute.' : (r.error || 'Rebuild failed'), 4500); })
