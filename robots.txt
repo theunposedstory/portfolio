@@ -4,3 +4,5 @@ Disallow: /quote/
 Disallow: /docs/
 
 Sitemap: https://portfolio.theunposedstory.workers.dev/sitemap.xml
+Sitemap: https://portfolio.theunposedstory.workers.dev/sitemap-pages.xml
+Sitemap: https://portfolio.theunposedstory.workers.dev/blog/sitemap.xml

@@ -40,7 +40,10 @@ for path, prio in PAGES:
     print(f'{path or "/":28} {len(imgs[:30])} photos')
 out.append('</urlset>')
 (ROOT / 'sitemap-pages.xml').write_text('\n'.join(out) + '\n')
-(ROOT / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-    f'  <sitemap><loc>{BASE}sitemap-pages.xml</loc><lastmod>{today}</lastmod></sitemap>\n'
-    f'  <sitemap><loc>{BASE}blog/sitemap.xml</loc></sitemap>\n</sitemapindex>\n')
+# sitemap.xml = one plain list of EVERYTHING (pages + current blog posts). Google kept failing to read the
+# sitemap-index version, so we don't use an index. blog/sitemap.xml (updated by the Blog tab) stays as well.
+blog = (ROOT / 'blog' / 'sitemap.xml').read_text() if (ROOT / 'blog' / 'sitemap.xml').exists() else ''
+blog_urls = re.findall(r'<url>.*?</url>', blog, re.S)
+(ROOT / 'sitemap.xml').write_text('\n'.join(out[:-1]) + '\n' + ''.join('  ' + u.strip() + '\n' for u in blog_urls) + '</urlset>\n')
+print('sitemap.xml written:', len(PAGES) + len(blog_urls), 'URLs (incl.', len(blog_urls), 'from the blog)')
 print('sitemap-pages.xml written:', len(PAGES), 'pages,', total, 'photo entries')
