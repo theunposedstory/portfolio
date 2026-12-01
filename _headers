@@ -1,8 +1,14 @@
 # Cloudflare static-asset headers. CSS/JS are versioned with ?v= (docs/tools/stamp_assets.py),
 # so they can be cached for a year. When you REPLACE an image, give it a NEW file name.
+# Security (all pages): scripts/data only from this site + Google (CSP), no framing (clickjacking),
+# HTTPS only (HSTS), no camera/mic/location access. If a new external service is added, add its host to the CSP.
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://lh3.googleusercontent.com https://*.googleusercontent.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com; worker-src 'self' blob:; frame-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+  X-Frame-Options: DENY
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
 
 /assets/*
   Cache-Control: public, max-age=31536000, immutable

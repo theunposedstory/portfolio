@@ -141,6 +141,16 @@ Open business point: drone add-on (₹5K) undercuts Gold — suggested ~₹12K.
 - `llms.txt` at the site root folder: plain-language business summary for AI assistants. Keep facts in
   sync with prices/services. (Now served at the domain root on workers.dev.)
 
+## Security (Dec 2026)
+- `_headers` sets a Content-Security-Policy on every page (scripts/data only from self + Google Apps Script +
+  lh3 images + Google Fonts), X-Frame-Options DENY / frame-ancestors 'none', HSTS and Permissions-Policy.
+  Tested: site pages, enquiry form, quote PDF preview (pdf.js worker) and blog preview all work with 0 violations.
+  **If you add any new external script/API/embed (YouTube, analytics…), add its host to the CSP or it will be blocked.**
+- All user-supplied text (enquiries, gallery alt text, blog content) is escaped/sanitised before rendering.
+- Secrets live only in Apps Script Script Properties (PIN hash, GITHUB_TOKEN). Never commit secrets; the repo is public.
+- robots.txt explicitly allows AI crawlers. When moving to an own domain on Cloudflare, turn OFF "Block AI bots",
+  "Managed robots.txt" and Bot Fight Mode (new zones block AI crawlers by default).
+
 ## Hosting / deploy
 - **Live address (Nov 2026): https://portfolio.theunposedstory.workers.dev/** — Cloudflare Worker
   (static assets) connected to GitHub `theunposedstory/portfolio`, branch `main`; every push redeploys.
