@@ -1,4 +1,27 @@
+# The Unposed Story — all search engines and AI assistants are welcome.
+# Only the private dashboard (/quote/) and internal notes (/docs/) are off-limits.
+
 User-agent: *
+Allow: /
+Disallow: /quote/
+Disallow: /docs/
+
+# AI search and assistant crawlers (ChatGPT, Claude, Perplexity, Gemini, Copilot, Apple, etc.): explicitly allowed
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot
+User-agent: Applebot-Extended
+User-agent: Bingbot
+User-agent: DuckAssistBot
+User-agent: Meta-ExternalAgent
+User-agent: CCBot
 Allow: /
 Disallow: /quote/
 Disallow: /docs/
