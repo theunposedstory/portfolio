@@ -533,3 +533,6 @@ a.bchip{display:inline-flex;align-items:center}
 .ftr-social{display:flex;gap:10px;margin-top:18px}
 .ftr-social a{width:44px;height:44px;border-radius:50%;border:1px solid rgba(214,195,143,.45);display:grid;place-items:center;color:#E9DDBF;transition:background .3s,color .3s}
 .ftr-social a:hover{background:var(--gold);color:var(--wine-d);border-color:var(--gold)}
+
+/* Brand name always in normal case and weight, even inside caps/bold labels */
+.tn{text-transform:none;font-weight:400;letter-spacing:.02em}

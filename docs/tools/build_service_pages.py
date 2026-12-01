@@ -223,7 +223,7 @@ def page(p):
 
 <section class="sec related" aria-labelledby="rel-h" style="padding-top:0">
   <div class="wrap">
-    <div class="sec-head"><div><span class="eyebrow">Also by The Unposed Story</span><h2 class="h2" id="rel-h">More ways we <em>tell your story</em></h2></div></div>
+    <div class="sec-head"><div><span class="eyebrow">More of our services</span><h2 class="h2" id="rel-h">More ways we <em>tell your story</em></h2></div></div>
     <div class="rel">{''.join(f'<a class="rel-card" href="../{o["slug"]}/"><b>{esc(o["nav"])}</b><span>{esc(o["eyebrow"])}</span></a>' for o in others)}</div>
   </div>
 </section>
@@ -234,7 +234,7 @@ def page(p):
       <img src="../assets/img/sandip-avatar.webp" width="96" height="96" alt="Sandip Lade, founder of The Unposed Story" loading="lazy">
       <div>
         <span class="eyebrow">Your photographer</span>
-        <h2 id="fd-h">Sandip Lade <small>Founder &amp; Lead Photographer · The Unposed Story, Mumbai</small></h2>
+        <h2 id="fd-h">Sandip Lade <small>Founder &amp; Lead Photographer · <span class="tn">The Unposed Story</span>, Mumbai</small></h2>
         <p>My journey into wedding storytelling began with a personal belief: no family should look back at their wedding photographs and feel that important memories were missed. Today I bring that belief to every wedding I photograph, focusing on real emotions, natural moments and timeless storytelling.</p>
         <a class="link" href="../about-sandip-lade/">Discover my story →</a>
       </div>

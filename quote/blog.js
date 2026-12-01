@@ -95,7 +95,7 @@ function cleanHtml(html) {
     else buf += s;
   });
   if (buf.replace(/<br>/g, '').trim()) out.push('<p>' + buf.replace(/^(<br>)+|(<br>)+$/g, '') + '</p>');
-  return out.join('\n');
+  return out.join('\n').replace(/<(strong|em)>(The Unposed Story)<\/\1>/g, '$2');   // brand name always plain
 }
 
 /* ================= rendering the public pages ================= */
@@ -241,7 +241,7 @@ function renderIndex(list) {
     url: url, image: posts[0] ? abs(coverOf(posts[0]).src) : BASE + 'assets/img/hero-couple-sunset.webp', noindex: !posts.length,
     schema: ldJson({ '@context': 'https://schema.org', '@graph': graph }) });
   var m = '<main id="main">\n<nav class="crumbs wrap" aria-label="Breadcrumb"><a href="' + R + '">Home</a> <span>/</span> <span aria-current="page">Blog</span></nav>\n' +
-    '<section class="blog-hero">\n  <div class="wrap">\n    <h1><span class="eyebrow">The Unposed Story Journal</span><span class="display">Wedding photography <em>blog</em></span></h1>\n' +
+    '<section class="blog-hero">\n  <div class="wrap">\n    <h1><span class="eyebrow">Journal · tips &amp; real weddings</span><span class="display">Wedding photography <em>blog</em></span></h1>\n' +
     '    <p class="lead">Tips, pre-wedding shoot ideas, Mumbai venues and real wedding stories, written by Sandip Lade from 50+ weddings behind the camera.</p>\n' +
     (cats.length > 1 ? '    <div class="bchips" role="group" aria-label="Filter by topic"><button type="button" class="bchip on" data-c="">All</button>' + cats.map(function (c) { return '<button type="button" class="bchip" id="' + slugify(c) + '" data-c="' + slugify(c) + '">' + esc(c) + '</button>'; }).join('') + '</div>\n' : '') +
     '  </div>\n</section>\n<section class="sec blog-list" aria-label="All posts" style="padding-top:0">\n  <div class="wrap">\n' +

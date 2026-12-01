@@ -133,12 +133,12 @@ ABOUT_FAQ = [
     ('Does Sandip shoot candid or traditional photography?', 'Both. The style is candid and emotion-led, and every collection also includes traditional coverage of the rituals, the stage and family group photos, so nothing important is missed.'),
     ('How does Sandip work with camera-shy couples?', 'With gentle direction only when it helps, and never manufactured emotions. He gets to know the couple and their families beforehand so they can enjoy their celebration instead of worrying about the camera.'),
 ]
-about_main = hero('The story of Sandip Lade · Founder of The Unposed Story',
+about_main = hero('The story of Sandip Lade · Founder',
     'I photograph the moments <em>people never want to forget.</em>',
     'I’m Sandip Lade, founder and lead photographer of The Unposed Story in Mumbai. This is why I do what I do, and how I photograph your wedding.',
     'sandip', 1024, 1536, 'Sandip Lade, founder and lead photographer of The Unposed Story',
     f'<a class="btn btn-dark" href="{WA_MSG}" target="_blank" rel="noopener">Talk to Sandip</a><a class="btn btn-line" href="../wedding-photography-portfolio/">See my work</a>') + '\n' + \
-    glance('Sandip Lade is the founder and lead photographer of <b>The Unposed Story</b>, a candid wedding photography and cinematic films studio in Mumbai. His work focuses on real emotions, natural moments and timeless storytelling.',
+    glance('Sandip Lade is the founder and lead photographer of The Unposed Story, a candid wedding photography and cinematic films studio in Mumbai. His work focuses on real emotions, natural moments and timeless storytelling.',
            [('Based in', 'Mumbai, Maharashtra'), ('Speciality', 'Candid wedding photography & cinematic films'),
             ('Experience', '50+ weddings, each shot personally'), ('Covers', 'Mumbai, Thane, Navi Mumbai, Pune & destination weddings')]) + '''
 <section class="sec" aria-labelledby="story-h">
@@ -201,7 +201,7 @@ pkg_main = hero('Wedding Photography Packages in Mumbai', 'Collections designed 
     'Every wedding is different. Some are intimate, others bring together several days of traditions, family and celebration. Our collections balance candid photography, traditional coverage and cinematic films, and every quote is tailored to your day.',
     'royal-couple-portrait', 733, 1100, 'Bride and groom portrait in a royal palace-style set',
     '<a class="btn btn-dark" href="#collections">Compare collections</a><a class="btn btn-line" href="#enquire">Check your date</a>') + '\n' + \
-    glance('Wedding collections by <b>The Unposed Story</b> start at <b>₹35,000</b> (Essential, 6 hours) and include professional editing and an online gallery. Silver, Gold and Platinum add video, cinematic films, drone coverage and premium albums.',
+    glance('Wedding collections by The Unposed Story start at <b>₹35,000</b> (Essential, 6 hours) and include professional editing and an online gallery. Silver, Gold and Platinum add video, cinematic films, drone coverage and premium albums.',
            [('Starting at', '₹35,000 (Essential, 6 hours)'), ('Coverage', '6 to 14 hours per day'),
             ('Every collection', 'Professional editing + online gallery'), ('Areas', 'Mumbai, Thane, Navi Mumbai, Pune & destination')]) + f'''
 <section class="sec" id="collections" aria-labelledby="pk-h">
@@ -288,7 +288,7 @@ port_graph = [{'@type': 'CollectionPage', '@id': BASE + 'wedding-photography-por
 # ---------------------------------------------------------------- Reviews
 rev_main = f'''<section class="blog-hero">
   <div class="wrap">
-    <h1><span class="eyebrow">The Unposed Story Reviews</span><span class="display">Loved by <em>our couples.</em></span></h1>
+    <h1><span class="eyebrow">Google reviews</span><span class="display">Loved by <em>our couples.</em></span></h1>
     <p class="lead">What couples say about working with Sandip Lade and The Unposed Story, from Google reviews of weddings, pre-wedding shoots and wedding films.</p>
     <p class="rating-line"><b>4.9</b> <span class="stars" aria-hidden="true">★★★★★</span> <span>Rating on Google · 50+ weddings photographed</span></p>
   </div>
@@ -313,7 +313,7 @@ rev_graph = [{'@type': 'WebPage', '@id': BASE + 'reviews/#page', 'url': BASE + '
 
 # ---------------------------------------------------------------- FAQ
 FAQ_GROUPS = [
-    ('About The Unposed Story', 'about', [
+    ('About us', 'about', [
         ('Who is Sandip Lade?', 'Sandip Lade is the founder and lead photographer of The Unposed Story, a Mumbai-based wedding photography and cinematic films studio. <a href="../about-sandip-lade/">Read his story</a>.'),
         ('Where is The Unposed Story based?', 'In Mumbai, Maharashtra. We photograph weddings across Mumbai, Thane, Navi Mumbai and Pune, and travel across India for destination weddings.'),
         ('Does Sandip Lade photograph every wedding himself?', 'Yes. Sandip personally shoots every wedding and pre-wedding shoot, with his team alongside him depending on the collection.'),
@@ -364,14 +364,14 @@ faq_graph = [faq_ld(ALL_FAQ)]
 # ---------------------------------------------------------------- Contact
 contact_main = f'''<section class="blog-hero">
   <div class="wrap">
-    <h1><span class="eyebrow">Contact The Unposed Story</span><span class="display">Let’s talk about <em>your wedding.</em></span></h1>
+    <h1><span class="eyebrow">Contact us</span><span class="display">Let’s talk about <em>your wedding.</em></span></h1>
     <p class="lead">Planning your wedding in Mumbai or beyond? Message Sandip Lade with your date and city. We reply within 24 hours with availability and a detailed quotation.</p>
     <div class="contact-cards">
       <a href="{WA_MSG}" target="_blank" rel="noopener"><small>WhatsApp · fastest reply</small><b>+91 70452 78377</b></a>
       <a href="tel:+917045278377"><small>Call Sandip</small><b>+91 70452 78377</b></a>
       <a href="mailto:weddings.theunposedstory@gmail.com"><small>Email</small><b>weddings.theunposedstory@gmail.com</b></a>
       <a href="{IG}" target="_blank" rel="noopener"><small>Instagram</small><b>@theunposedstory</b></a>
-      <a href="{FB}" target="_blank" rel="noopener"><small>Facebook</small><b>The Unposed Story</b></a>
+      <a href="{FB}" target="_blank" rel="noopener"><small>Facebook</small>The Unposed Story</a>
     </div>
     <p class="contact-area">Based in <b>Mumbai, Maharashtra</b> · Weddings across Mumbai, Thane, Navi Mumbai, Pune and destination weddings in India.</p>
   </div>
