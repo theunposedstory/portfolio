@@ -536,3 +536,27 @@ a.bchip{display:inline-flex;align-items:center}
 
 /* Brand name always in normal case and weight, even inside caps/bold labels */
 .tn{text-transform:none;font-weight:400;letter-spacing:.02em}
+
+/* Mobile first screen: headline, buttons and price visible without scrolling (Dec 2026) */
+.hero-price{margin:18px 0 0;font-size:14px;color:var(--muted)}
+.hero-price b{color:var(--ink);font-weight:600}
+.anchor-alias{display:block;position:relative;top:-90px;visibility:hidden}
+@media (max-width:720px){
+  .hero .arch{aspect-ratio:auto;height:min(30vh,260px)}
+  .hero-grid>div:first-child{display:flex;flex-direction:column}
+  .hero h1{order:1}
+  .hero .cta-row{order:2;margin-top:16px}
+  .hero-price{order:3;margin-top:12px;font-size:13px}
+  .hero .lead{order:4;margin-top:18px}
+  .hero .trust{order:5}
+  /* gallery filters: wrap onto two rows so every tab is visible */
+  .tabs{flex-wrap:wrap;overflow:visible;margin:0;padding:0;gap:6px}
+  .tab{padding:10px 13px;letter-spacing:.1em}
+}
+@media (max-width:380px){
+  .hero .arch{height:min(24vh,200px)}
+  .hero h1 .display{font-size:36px}
+  .hero h1 .eyebrow{font-size:10px;letter-spacing:.16em}
+}
+/* photo viewer: hide the sticky contact bar so captions are never covered */
+body:has(.lb.open) .mbar, body:has(.lb.open) .fab{display:none}
