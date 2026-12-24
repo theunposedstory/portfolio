@@ -19,15 +19,19 @@ November 2026 redesign so future work keeps them (or changes them on purpose).
   (olive, full), logo-cream.png (footer/PDF), logo-header(.png|-cream.png) (monogram + name),
   logo-emblem.png, favicons (olive square, cream monogram). The old maroon/gold logo is retired.
 
-## Packages (owner chose "Starting from" display)
+## Packages (Dec 2026 price list, approved by owner; all prices shown publicly)
 | Tier | Price | Shown on site as |
 |---|---|---|
-| Essential (was "Basic") | ₹35,000 | "Starting from ₹35,000" |
-| Silver | ₹55,000 | "On request" |
-| Gold (Most loved) | ₹85,000 | "On request" |
-| Platinum | ₹1,35,000 | "On request" |
-Exact prices stay in the JSON-LD `makesOffer`. Add-ons listed without prices.
-Open business point: drone add-on (₹5K) undercuts Gold — suggested ~₹12K.
+| Essential (6 h, candid + trad photo) | ₹35,000 | "Starting from ₹35,000" |
+| Silver (8 h, + trad video, highlights reel) | ₹69,000 | "Starting from ₹69,000" |
+| Gold, Most loved (10 h, 2 cinematographers, film, drone, 30-page album) | ₹1,39,000 | "Starting from ₹1,39,000" |
+| Platinum (12–14 h, pre-wedding shoot, 40-page album) | ₹1,89,000 | "Starting from ₹1,89,000" |
+| Pre-wedding shoot | from ₹15,000 photo / ₹35,000 with film | |
+- Priced per function day. No travel charge in Mumbai/Thane/Navi Mumbai; outstation travel + stay paid by the client.
+- Prices also in JSON-LD (homepage makesOffer, Packages OfferCatalog), llms.txt and the Code.gs/app.js defaults.
+- **The repo is PUBLIC: never put the owner's internal costs, crew rates or margins in any file here.** Real costs live
+  only in the private Google Sheet "Price list" (Code.gs/app.js keep generic sample costs).
+- Old prices (₹55k / ₹85k / ₹1.35L, pre-wedding ₹12k) are retired.
 
 ## Design decisions
 - Direction: **Editorial Luxury** — ivory `#F7F2EA` body, ink `#1E1A17`,
@@ -109,7 +113,7 @@ Open business point: drone add-on (₹5K) undercuts Gold — suggested ~₹12K.
   for the garland ritual in photo names/alt text is fine.) No hidden/invisible keyword text.
 - Essential is 6 hours, so never say "₹35,000 per day".
 - Owner-confirmed facts (Nov 2026): Sandip personally shoots EVERY wedding and pre-wedding; delivery of photos, films
-  and albums within 2 months max; payment 30/50/20 (default) or 50/50; pre-wedding shoots from ₹12,000 (or included in
+  and albums within 2 months max; payment 30/50/20 (default) or 50/50; pre-wedding shoots from ₹15,000 / ₹35,000 with film (or included in
   Platinum); Gold team = 2 photographers + 2 cinematographers.
 - Build order now: build_service_pages.py → build_pages.py → stamp_assets.py → build_sitemap.py.
 

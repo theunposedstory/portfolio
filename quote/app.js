@@ -1044,9 +1044,9 @@ $('#galUploadBtn').onclick = function () {
 var Demo = (function () {
   var prices = [
     { type: 'Package', name: 'Essential', inclusions: ['6 hours coverage', '1 candid + 1 traditional photographer', '150–200 edited photos', 'Online gallery'], price: 35000, cost: 13000, costConfirmed: false },
-    { type: 'Package', name: 'Silver', inclusions: ['8 hours coverage', '2 photographers + 1 videographer', '250–300 edited photos', 'Highlights reel', 'Online gallery'], price: 55000, cost: 26000, costConfirmed: false },
-    { type: 'Package', name: 'Gold', inclusions: ['10 hours coverage', '2 photographers + 2 cinematographers', '400–500 edited photos', 'Cinematic wedding film', 'Drone aerial coverage', '30-page premium album'], price: 85000, cost: 52000, costConfirmed: false },
-    { type: 'Package', name: 'Platinum', inclusions: ['12–14 hours full coverage', '2 photographers + 2 videographers', '600–700 edited photos', 'Cinematic wedding film', 'Pre-wedding shoot included', '40-page luxury album'], price: 135000, cost: 82000, costConfirmed: false },
+    { type: 'Package', name: 'Silver', inclusions: ['8 hours coverage', '2 photographers + 1 videographer', '250–300 edited photos', 'Highlights reel', 'Online gallery'], price: 69000, cost: 26000, costConfirmed: false },
+    { type: 'Package', name: 'Gold', inclusions: ['10 hours coverage', '2 photographers + 2 cinematographers', '400–500 edited photos', 'Cinematic wedding film', 'Drone aerial coverage', '30-page premium album'], price: 139000, cost: 52000, costConfirmed: false },
+    { type: 'Package', name: 'Platinum', inclusions: ['12–14 hours full coverage', '2 photographers + 2 videographers', '600–700 edited photos', 'Cinematic wedding film', 'Pre-wedding shoot included', '40-page luxury album'], price: 189000, cost: 82000, costConfirmed: false },
     { type: 'Add-on', name: 'Drone coverage', inclusions: ['Aerial photos and video'], price: 5000, cost: 3000 },
     { type: 'Add-on', name: 'Instagram reel', inclusions: ['Short vertical edit'], price: 3000, cost: 1200 },
     { type: 'Add-on', name: 'Extra album', inclusions: ['Additional printed album'], price: 8000, cost: 5000 },

@@ -40,9 +40,9 @@ var QUOTE_STATUSES = ['Draft', 'Sent', 'Negotiating', 'Accepted', 'Lost'];
 var PRICE_HEADERS = ['Type', 'Item', 'Inclusions (one per line)', 'Client price (₹)', 'Internal cost (₹)', 'Cost confirmed?', 'Active?'];
 var DEFAULT_PRICES = [
   ['Package', 'Essential', '6 hours coverage\n1 candid + 1 traditional photographer\n150–200 edited photos\nOnline gallery', 35000, 13000, 'No', 'Yes'],
-  ['Package', 'Silver', '8 hours coverage\n2 photographers + 1 videographer\n250–300 edited photos\nHighlights reel\nOnline gallery', 55000, 26000, 'No', 'Yes'],
-  ['Package', 'Gold', '10 hours coverage\n2 photographers + 2 cinematographers\n400–500 edited photos\nCinematic wedding film\nDrone aerial coverage\n30-page premium album', 85000, 52000, 'No', 'Yes'],
-  ['Package', 'Platinum', '12–14 hours full coverage\n2 photographers + 2 videographers\n600–700 edited photos\nCinematic wedding film\nPre-wedding shoot included\n40-page luxury album', 135000, 82000, 'No', 'Yes'],
+  ['Package', 'Silver', '8 hours coverage\n2 photographers + 1 videographer\n250–300 edited photos\nHighlights reel\nOnline gallery', 69000, 26000, 'No', 'Yes'],
+  ['Package', 'Gold', '10 hours coverage\n2 photographers + 2 cinematographers\n400–500 edited photos\nCinematic wedding film\nDrone aerial coverage\n30-page premium album', 139000, 52000, 'No', 'Yes'],
+  ['Package', 'Platinum', '12–14 hours full coverage\n2 photographers + 2 videographers\n600–700 edited photos\nCinematic wedding film\nPre-wedding shoot included\n40-page luxury album', 189000, 82000, 'No', 'Yes'],
   ['Add-on', 'Drone coverage', 'Aerial photos and video', 5000, 3000, 'No', 'Yes'],
   ['Add-on', 'Instagram reel', 'Short vertical edit for social media', 3000, 1200, 'No', 'Yes'],
   ['Add-on', 'Extra album', 'Additional printed album', 8000, 5000, 'No', 'Yes'],
