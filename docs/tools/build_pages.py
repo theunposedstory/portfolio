@@ -17,6 +17,7 @@ FONTS = 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0
 PERSON_ID, BIZ_ID = BASE + '#sandip', BASE + '#business'
 IG = 'https://www.instagram.com/theunposedstory/'
 FB = 'https://www.facebook.com/profile.php?id=61588514683167'
+GBP = 'https://share.google/cvQrrWLizStUaVHD7'   # Google Business Profile (share link)
 WA_MSG = wa("Hello Sandip, I'd like to check availability with The Unposed Story.")
 
 
@@ -122,7 +123,7 @@ PERSON = {'@type': 'Person', '@id': PERSON_ID, 'name': 'Sandip Lade', 'url': BAS
           'knowsAbout': ['Wedding photography', 'Candid photography', 'Cinematic wedding films', 'Pre-wedding photography', 'Indian wedding traditions'],
           'sameAs': [IG]}
 BIZ_REF = {'@type': 'LocalBusiness', '@id': BIZ_ID, 'name': 'The Unposed Story', 'url': BASE, 'telephone': '+91-70452-78377',
-           'email': 'weddings.theunposedstory@gmail.com', 'founder': {'@id': PERSON_ID}, 'sameAs': [IG, FB],
+           'email': 'weddings.theunposedstory@gmail.com', 'founder': {'@id': PERSON_ID}, 'sameAs': [IG, FB, GBP], 'hasMap': GBP,
            'address': {'@type': 'PostalAddress', 'addressLocality': 'Mumbai', 'addressRegion': 'Maharashtra', 'addressCountry': 'IN'}}
 
 # ---------------------------------------------------------------- About Sandip
@@ -307,6 +308,7 @@ rev_main = f'''<section class="blog-hero">
     <h1><span class="eyebrow">Google reviews</span><span class="display">Loved by <em>our couples.</em></span></h1>
     <p class="lead">What couples say about working with Sandip Lade and The Unposed Story, from Google reviews of weddings, pre-wedding shoots and wedding films.</p>
     <p class="rating-line"><b>4.9</b> <span class="stars" aria-hidden="true">★★★★★</span> <span>Rating on Google · 50+ weddings photographed</span></p>
+    <div class="cta-row" style="margin-top:22px"><a class="btn btn-dark" href="{GBP}" target="_blank" rel="noopener">Read all reviews on Google</a><a class="btn btn-line" href="{GBP}" target="_blank" rel="noopener">Leave a review</a></div>
   </div>
 </section>
 <section class="sec" aria-label="Reviews" style="padding-top:0">
@@ -333,7 +335,7 @@ rev_main = f'''<section class="blog-hero">
       <div class="incl-card"><h3>Delivery within 2 months</h3><p>Edited photos, films and albums are delivered within 2 months at the most, in an online gallery you can share with family.</p></div>
       <div class="incl-card"><h3>Clear payments</h3><p>Pay 30% to book, 50% before the wedding and 20% on delivery, or 50/50. Everything is written in your quotation.</p></div>
       <div class="incl-card"><h3>Candid and complete</h3><p>Natural, emotional moments plus traditional coverage of every ritual and family group, so nothing important is missed.</p></div>
-      <div class="incl-card"><h3>Loved your photos?</h3><p>Tell other couples on Google. Every honest review helps another family find a photographer they can trust.</p></div>
+      <div class="incl-card"><h3>Loved your photos?</h3><p>Tell other couples on Google. Every honest review helps another family find a photographer they can trust. <a href="{GBP}" target="_blank" rel="noopener">Leave a review →</a></p></div>
     </div>
   </div>
 </section>
@@ -411,7 +413,7 @@ contact_main = f'''<section class="blog-hero">
     <div class="map-box">
       <iframe title="Map of our service area: Mumbai, Thane and Navi Mumbai" src="https://maps.google.com/maps?q=Mumbai%2C%20Maharashtra%2C%20India&amp;z=10&amp;ie=UTF8&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
     </div>
-    <p class="map-links"><a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Mumbai%2C%20Maharashtra" target="_blank" rel="noopener">Open in Google Maps →</a></p>
+    <p class="map-links"><a class="link" href="{GBP}" target="_blank" rel="noopener">The Unposed Story on Google Maps →</a></p>
   </div>
 </section>
 ''' + ENQUIRY
