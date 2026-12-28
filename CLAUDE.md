@@ -144,6 +144,14 @@ November 2026 redesign so future work keeps them (or changes them on purpose).
   relevant posts first) and on Packages. It runs inside build_service_pages.py / build_pages.py — so after the owner
   publishes new posts, git pull and re-run the build order to link them (posts otherwise only get links from /blog/).
 
+## Live Google reviews (Dec 2026)
+- Code.gs `refreshReviews()` reads the Business Profile via Places API (New) every 6 h (trigger made by `setupReviews()`),
+  stores rating, count and up to 5 reviews in Script Property REVIEWS_JSON; public `GET ?action=reviews` serves it.
+  Needs Script Properties PLACES_API_KEY + PLACE_ID (owner adds them; never in the repo).
+- site.js renders them into `.rv-track` (homepage) / `.rv-grid` (Reviews page), updates the rating + count, caches in
+  localStorage `tus_rv` (6 h) and hides the static review cards only when live ones arrive (static stay as fallback/SEO).
+  Review text is escaped. No Review/AggregateRating schema (self-serving reviews aren't eligible).
+
 ## Speed, accessibility & AI files (Nov 2026)
 - PageSpeed (live): desktop 100/97/100/100, mobile 88 before tuning; local Lighthouse after tuning:
   mobile perf 97–99, accessibility 100, SEO 100. Hero has a 720w variant + preload with imagesrcset.

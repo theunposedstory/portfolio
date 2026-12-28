@@ -571,3 +571,9 @@ body:has(.lb.open) .mbar, body:has(.lb.open) .fab{display:none}
 
 /* Google "G" logo in buttons */
 .btn .gbtn{flex:none;background:#fff;border-radius:50%;padding:3px;width:24px;height:24px;margin-left:-6px}
+
+/* Live Google reviews */
+.rv-card[hidden]{display:none}
+.rv-who{display:inline-flex;align-items:center;gap:8px;text-transform:none;letter-spacing:.02em;font-weight:600;color:var(--ink-2)}
+.rv-who img{width:28px;height:28px;border-radius:50%;object-fit:cover}
+.rv-who a{color:inherit}

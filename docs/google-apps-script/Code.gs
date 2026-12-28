@@ -68,7 +68,8 @@ function doPost(e) {
 function doGet(e) {
   var p = (e && e.parameter) || {};
   if (p.action === 'gallery') return json_(publicGallery_());     // public: website gallery
-  return json_({ ok: true, service: 'The Unposed Story enquiries + quotations + gallery + blog' });
+  if (p.action === 'reviews') return json_(publicReviews_());     // public: live Google reviews for the website
+  return json_({ ok: true, service: 'The Unposed Story enquiries + quotations + gallery + blog + reviews' });
 }
 
 /* ======================= 1) Website enquiries ======================= */
@@ -544,6 +545,42 @@ function setupGallery() { getGallerySheet_(); galleryFolder_(); }
 
 /** Run ONCE after pasting the blog version: creates the Blog tab and asks permission to connect to GitHub. */
 function setupBlog() { getBlogSheet_(); try { UrlFetchApp.fetch('https://api.github.com/zen', { muteHttpExceptions: true }); } catch (x) {} }
+
+/* ======================= 5) Live Google reviews =======================
+ * Every 6 hours the script reads your Google Business Profile (Places API, official) and stores your rating,
+ * review count and up to 5 reviews (Google's limit). The website shows them via GET ?action=reviews.
+ * One-time setup: Project Settings → Script properties → add PLACES_API_KEY and PLACE_ID, then run setupReviews().
+ */
+function setupReviews() {
+  var r = refreshReviews();
+  ScriptApp.getProjectTriggers().forEach(function (t) { if (t.getHandlerFunction() === 'refreshReviews') ScriptApp.deleteTrigger(t); });
+  ScriptApp.newTrigger('refreshReviews').timeBased().everyHours(6).create();
+  Logger.log('Live reviews ready: ' + r.rating + ' stars, ' + r.count + ' reviews, ' + r.reviews.length + ' shown. Updates every 6 hours.');
+}
+function refreshReviews() {
+  var props = PropertiesService.getScriptProperties();
+  var key = props.getProperty('PLACES_API_KEY'), id = props.getProperty('PLACE_ID');
+  if (!key || !id) throw new Error('Add PLACES_API_KEY and PLACE_ID in Project Settings → Script properties first.');
+  var res = UrlFetchApp.fetch('https://places.googleapis.com/v1/places/' + encodeURIComponent(id) + '?languageCode=en', {
+    muteHttpExceptions: true,
+    headers: { 'X-Goog-Api-Key': key, 'X-Goog-FieldMask': 'rating,userRatingCount,googleMapsUri,reviews' } });
+  if (res.getResponseCode() !== 200) throw new Error('Google Places API error ' + res.getResponseCode() + ': ' + res.getContentText().slice(0, 300));
+  var d = JSON.parse(res.getContentText());
+  var out = { ok: true, rating: Number(d.rating) || 0, count: Number(d.userRatingCount) || 0, url: String(d.googleMapsUri || ''),
+    updated: new Date().toISOString(),
+    reviews: (d.reviews || []).map(function (v) {
+      var a = v.authorAttribution || {}, t = (v.originalText && v.originalText.text) || (v.text && v.text.text) || '';
+      return { name: String(a.displayName || 'Google user').slice(0, 60), photo: String(a.photoUri || ''), profile: String(a.uri || ''),
+               rating: Number(v.rating) || 0, text: String(t).slice(0, 700), when: String(v.relativePublishTimeDescription || ''),
+               time: String(v.publishTime || '') };
+    }).filter(function (v) { return v.text; }) };
+  props.setProperty('REVIEWS_JSON', JSON.stringify(out));
+  return out;
+}
+function publicReviews_() {
+  var j = PropertiesService.getScriptProperties().getProperty('REVIEWS_JSON');
+  return j ? JSON.parse(j) : { ok: false, error: 'Live reviews are not set up yet' };
+}
 
 /** Run from the editor if you forget your quotation PIN (the next PIN you enter becomes the new one). */
 function resetQuotePin() { PropertiesService.getScriptProperties().deleteProperty('QUOTE_PIN_HASH'); }

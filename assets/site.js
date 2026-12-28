@@ -85,6 +85,37 @@
   }
 
   // Reviews carousel buttons
+  // Live Google reviews (fetched by the Google script every 6 hours). The reviews written in the page stay as a
+  // fallback (and for search engines) and are hidden only when live reviews arrive.
+  var rvBox=document.querySelector('.rv-track,.rv-grid');
+  function stars(n){n=Math.round(n)||0;return '★★★★★'.slice(0,n)+'☆☆☆☆☆'.slice(0,5-n);}
+  function renderReviews(d){
+    if(!d||!d.ok)return;
+    if(d.rating){document.querySelectorAll('.rating b, .rating-line b').forEach(function(b){b.textContent=Number(d.rating).toFixed(1);});}
+    if(d.count){
+      document.querySelectorAll('.rating small').forEach(function(s){s.textContent=d.count+' reviews on Google';});
+      document.querySelectorAll('.rating-line .rl-count').forEach(function(s){s.textContent=' · '+d.count+' reviews';});
+    }
+    if(!rvBox||!d.reviews||!d.reviews.length)return;
+    rvBox.querySelectorAll('.rv-card.live').forEach(function(el){el.remove();});
+    var html=d.reviews.map(function(v){
+      var txt=v.text.length>360?v.text.slice(0,357).replace(/\s+\S*$/,'')+'…':v.text;
+      var who=v.profile?'<a href="'+escA(v.profile)+'" target="_blank" rel="noopener nofollow">'+escA(v.name)+'</a>':escA(v.name);
+      return '<figure class="rv-card live"><span class="stars" aria-label="'+v.rating+' stars">'+stars(v.rating)+'</span><blockquote>'+escA(txt)+'</blockquote>'+
+        '<figcaption><span class="rv-who">'+(v.photo?'<img src="'+escA(v.photo)+'" width="28" height="28" alt="" loading="lazy" referrerpolicy="no-referrer">':'')+who+'</span><span>'+escA(v.when)+' · Google</span></figcaption></figure>';
+    }).join('');
+    rvBox.insertAdjacentHTML('afterbegin',html);
+    rvBox.querySelectorAll('.rv-card:not(.live)').forEach(function(el){el.hidden=true;});
+  }
+  if(document.querySelector('.rating, .rating-line')){
+    try{var c=JSON.parse(localStorage.getItem('tus_rv')||'null');if(c&&Date.now()-c.t<6*36e5)renderReviews(c.d);}catch(e){}
+    fetch(SCRIPT_URL+'?action=reviews').then(function(r){return r.json();}).then(function(d){
+      if(!d||!d.ok)return;
+      try{localStorage.setItem('tus_rv',JSON.stringify({t:Date.now(),d:d}));}catch(e){}
+      renderReviews(d);
+    }).catch(function(){});
+  }
+
   var track=document.querySelector('.rv-track');
   document.querySelectorAll('[data-rv]').forEach(function(b){
     b.addEventListener('click',function(){
