@@ -177,7 +177,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .reviews{background:var(--paper);border-top:1px solid var(--line)}
 .rv-top{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
 .rating{display:flex;align-items:center;gap:16px;background:var(--ivory);border:1px solid var(--line);border-radius:999px;padding:10px 22px 10px 12px}
-.rating .g{width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center;font:700 18px/1 var(--sans);color:#4285F4;border:1px solid var(--line)}
+.rating .g,.rating-line .g{width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center;border:1px solid var(--line);flex:none}
 .rating b{font:500 28px/1 var(--serif)}
 .rating .stars{color:var(--gold);letter-spacing:2px;font-size:13px}
 .rating small{display:block;font:600 9px/1.4 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
@@ -568,3 +568,6 @@ body:has(.lb.open) .mbar, body:has(.lb.open) .fab{display:none}
 @media (max-width:720px){.map-box{aspect-ratio:4/3}}
 .rv-cta{margin-top:32px;justify-content:center}
 @media (max-width:720px){.rv-cta{margin-top:22px}}
+
+/* Google "G" logo in buttons */
+.btn .gbtn{flex:none;background:#fff;border-radius:50%;padding:3px;width:24px;height:24px;margin-left:-6px}
