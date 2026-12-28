@@ -10,7 +10,8 @@ November 2026 redesign so future work keeps them (or changes them on purpose).
 - Email: **weddings.theunposedstory@gmail.com**
 - Instagram: **@theunposedstory**
 - Google Business Profile: https://share.google/cvQrrWLizStUaVHD7 (linked in footer icon row, homepage rating,
-  Reviews page buttons, Contact map; in schema sameAs + hasMap)
+  Reviews page buttons, Contact map; in schema sameAs + hasMap). Direct review link ("Leave a review" buttons):
+  https://g.page/r/CQnMU70DTcOYEBM/review
 - Based in Mumbai; covers pan-India + destination weddings
 - Trust numbers used on site: 4.9 Google rating, 50+ weddings. Do NOT re-add
   "100% happy couples", "76 reviews" next to "50+ weddings", or a Clutch badge
