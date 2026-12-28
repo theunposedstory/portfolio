@@ -549,6 +549,7 @@ function setupBlog() { getBlogSheet_(); try { UrlFetchApp.fetch('https://api.git
 /* ======================= 5) Live Google reviews =======================
  * Every 6 hours the script reads your Google Business Profile (Places API, official) and stores your rating,
  * review count and up to 5 reviews (Google's limit). The website shows them via GET ?action=reviews.
+ * OPTIONAL paid/automatic route (needs Google Cloud billing). The FREE route is the 'Google Reviews' sheet below.
  * One-time setup: Project Settings → Script properties → add PLACES_API_KEY and PLACE_ID, then run setupReviews().
  */
 function setupReviews() {
@@ -575,11 +576,60 @@ function refreshReviews() {
                time: String(v.publishTime || '') };
     }).filter(function (v) { return v.text; }) };
   props.setProperty('REVIEWS_JSON', JSON.stringify(out));
+  CacheService.getScriptCache().remove('reviews_public');
   return out;
 }
+/* --- FREE option: reviews you copy into the "Google Reviews" sheet tab (no Google Cloud, no card) ---
+ * Columns: Date | Name | Stars (1-5) | Review text | Show on website? (Yes/No). Cells H1 = Google rating, H2 = total
+ * Google reviews. The website shows the newest visible rows (up to 9) within about 10 minutes. If the paid Places API
+ * is ever set up (setupReviews), its reviews are merged in automatically.
+ */
+var REVIEWS_SHEET = 'Google Reviews';
+function getReviewsSheet_() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sh = ss.getSheetByName(REVIEWS_SHEET);
+  if (!sh) {
+    sh = ss.insertSheet(REVIEWS_SHEET);
+    headerRow_(sh, ['Date', 'Name', 'Stars (1-5)', 'Review text (copy from Google)', 'Show on website? (Yes/No)'], [110, 180, 90, 560, 170]);
+    sh.getRange('A:A').setNumberFormat('dd mmm yyyy');
+    sh.getRange('E2:E1000').setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(['Yes', 'No'], true).build());
+    sh.getRange('C2:C1000').setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(['5', '4', '3', '2', '1'], true).build());
+    sh.getRange('G1:H2').setValues([['Google rating', 4.9], ['Total Google reviews', '']]);
+    sh.getRange('G1:G2').setFontWeight('bold');
+    sh.getRange('G4').setValue('Add each new Google review as a row (newest anywhere). The website updates within about 10 minutes.').setFontStyle('italic').setFontColor('#7A6F64');
+  }
+  return sh;
+}
+function setupReviewsSheet() { getReviewsSheet_(); }
+function sheetReviews_() {
+  var sh = getReviewsSheet_();
+  var rating = Number(sh.getRange('H1').getValue()) || 0, count = Number(sh.getRange('H2').getValue()) || 0;
+  var rows = sh.getLastRow() > 1 ? sh.getRange(2, 1, sh.getLastRow() - 1, 5).getValues() : [];
+  var list = rows.filter(function (r) { return r[1] && r[3] && String(r[4]).toLowerCase() !== 'no'; })
+    .map(function (r) {
+      var d = r[0] instanceof Date ? r[0] : (r[0] ? new Date(r[0]) : null);
+      return { name: String(r[1]).slice(0, 60), photo: '', profile: '', rating: Math.max(1, Math.min(5, Number(r[2]) || 5)),
+               text: String(r[3]).slice(0, 700), when: d && !isNaN(d) ? Utilities.formatDate(d, TIMEZONE, 'MMM yyyy') : '',
+               time: d && !isNaN(d) ? d.toISOString() : '' };
+    })
+    .sort(function (a, b) { return String(b.time).localeCompare(String(a.time)); });
+  return { rating: rating, count: count, reviews: list };
+}
 function publicReviews_() {
-  var j = PropertiesService.getScriptProperties().getProperty('REVIEWS_JSON');
-  return j ? JSON.parse(j) : { ok: false, error: 'Live reviews are not set up yet' };
+  var cache = CacheService.getScriptCache(), hit = cache.get('reviews_public');
+  if (hit) return JSON.parse(hit);
+  var api = null; try { api = JSON.parse(PropertiesService.getScriptProperties().getProperty('REVIEWS_JSON') || 'null'); } catch (x) {}
+  var sheet = { rating: 0, count: 0, reviews: [] }; try { sheet = sheetReviews_(); } catch (x) {}
+  var seen = {}, reviews = [];
+  sheet.reviews.concat(api && api.reviews || []).forEach(function (v) {
+    var k = String(v.name).toLowerCase() + '|' + String(v.text).slice(0, 40).toLowerCase();
+    if (!seen[k]) { seen[k] = 1; reviews.push(v); }
+  });
+  var out = { ok: !!(reviews.length || sheet.rating || (api && api.rating)), rating: (api && api.rating) || sheet.rating,
+              count: (api && api.count) || sheet.count, reviews: reviews.slice(0, 9) };
+  if (!out.ok) out.error = 'No reviews yet';
+  cache.put('reviews_public', JSON.stringify(out), 600);
+  return out;
 }
 
 /** Run from the editor if you forget your quotation PIN (the next PIN you enter becomes the new one). */

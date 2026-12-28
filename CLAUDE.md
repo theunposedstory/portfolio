@@ -145,6 +145,9 @@ November 2026 redesign so future work keeps them (or changes them on purpose).
   publishes new posts, git pull and re-run the build order to link them (posts otherwise only get links from /blog/).
 
 ## Live Google reviews (Dec 2026)
+- FREE route (owner's choice): sheet tab "Google Reviews" (Date | Name | Stars | Review | Show Yes/No; H1 rating, H2 count),
+  created by `setupReviewsSheet()`. Owner copies each new review in; `publicReviews_()` serves newest 9 (10-min cache),
+  merged with the optional paid Places API data below if ever configured.
 - Code.gs `refreshReviews()` reads the Business Profile via Places API (New) every 6 h (trigger made by `setupReviews()`),
   stores rating, count and up to 5 reviews in Script Property REVIEWS_JSON; public `GET ?action=reviews` serves it.
   Needs Script Properties PLACES_API_KEY + PLACE_ID (owner adds them; never in the repo).
