@@ -405,6 +405,15 @@ contact_main = f'''<section class="blog-hero">
     <p class="contact-area">Based in <b>Mumbai, Maharashtra</b> · Weddings across Mumbai, Thane, Navi Mumbai, Pune and destination weddings in India.</p>
   </div>
 </section>
+<section class="sec map-sec" aria-labelledby="map-h" style="padding-top:0">
+  <div class="wrap">
+    {sec_head('Where we work', 'Mumbai, Thane &amp; <em>Navi Mumbai</em>', 'map-h', '<p class="lead">We travel to your venue anywhere in Mumbai, Thane and Navi Mumbai at no travel charge, and across India for destination weddings.</p>')}
+    <div class="map-box">
+      <iframe title="Map of our service area: Mumbai, Thane and Navi Mumbai" src="https://maps.google.com/maps?q=Mumbai%2C%20Maharashtra%2C%20India&amp;z=10&amp;ie=UTF8&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+    </div>
+    <p class="map-links"><a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Mumbai%2C%20Maharashtra" target="_blank" rel="noopener">Open in Google Maps →</a></p>
+  </div>
+</section>
 ''' + ENQUIRY
 contact_graph = [{'@type': 'ContactPage', '@id': BASE + 'contact/#page', 'url': BASE + 'contact/', 'name': 'Contact The Unposed Story', 'about': {'@id': BIZ_ID}},
                  dict(BIZ_REF, contactPoint={'@type': 'ContactPoint', 'telephone': '+91-70452-78377', 'contactType': 'customer service',

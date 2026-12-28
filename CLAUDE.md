@@ -154,6 +154,8 @@ November 2026 redesign so future work keeps them (or changes them on purpose).
   lh3 images + Google Fonts), X-Frame-Options DENY / frame-ancestors 'none', HSTS and Permissions-Policy.
   Tested: site pages, enquiry form, quote PDF preview (pdf.js worker) and blog preview all work with 0 violations.
   **If you add any new external script/API/embed (YouTube, analytics…), add its host to the CSP or it will be blocked.**
+- Contact page has a Google Maps embed of the service area (Mumbai, query only — never the owner's home address);
+  CSP frame-src allows maps.google.com + www.google.com for it. Swap to the Business Profile place link once verified.
 - All user-supplied text (enquiries, gallery alt text, blog content) is escaped/sanitised before rendering.
 - Secrets live only in Apps Script Script Properties (PIN hash, GITHUB_TOKEN). Never commit secrets; the repo is public.
 - robots.txt explicitly allows AI crawlers. When moving to an own domain on Cloudflare, turn OFF "Block AI bots",
