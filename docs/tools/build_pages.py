@@ -119,17 +119,17 @@ def shell(slug, title, desc, og_title, og_desc, img, img_alt, crumb, main, graph
 
 PERSON = {'@type': 'Person', '@id': PERSON_ID, 'name': 'Sandip Lade', 'url': BASE + 'about-sandip-lade/',
           'image': BASE + 'assets/img/sandip.jpg', 'jobTitle': 'Founder & Lead Wedding Photographer',
-          'description': 'Sandip Lade is the founder and lead photographer of The Unposed Story, a wedding photography and cinematic films studio based in Kharghar, Navi Mumbai, focused on candid photography, real emotions and natural storytelling.',
-          'worksFor': {'@id': BIZ_ID}, 'homeLocation': {'@type': 'Place', 'name': 'Kharghar, Navi Mumbai, Maharashtra, India'},
+          'description': 'Sandip Lade is the founder and lead photographer of The Unposed Story, a wedding photography and cinematic films studio based in Mumbai, focused on candid photography, real emotions and natural storytelling.',
+          'worksFor': {'@id': BIZ_ID}, 'homeLocation': {'@type': 'Place', 'name': 'Mumbai, Maharashtra, India'},
           'knowsAbout': ['Wedding photography', 'Candid photography', 'Cinematic wedding films', 'Pre-wedding photography', 'Indian wedding traditions'],
           'sameAs': [IG]}
 BIZ_REF = {'@type': 'LocalBusiness', '@id': BIZ_ID, 'name': 'The Unposed Story', 'url': BASE, 'telephone': '+91-70452-78377',
            'email': 'weddings.theunposedstory@gmail.com', 'founder': {'@id': PERSON_ID}, 'sameAs': [IG, FB, GBP], 'hasMap': GBP,
-           'address': {'@type': 'PostalAddress', 'addressLocality': 'Kharghar, Navi Mumbai', 'addressRegion': 'Maharashtra', 'addressCountry': 'IN'}}
+           'address': {'@type': 'PostalAddress', 'addressLocality': 'Mumbai', 'addressRegion': 'Maharashtra', 'addressCountry': 'IN'}}
 
 # ---------------------------------------------------------------- About Sandip
 ABOUT_FAQ = [
-    ('Who is Sandip Lade?', 'Sandip Lade is the founder and lead photographer of The Unposed Story, a candid wedding photography and cinematic films studio based in Kharghar, Navi Mumbai. He photographs weddings across Mumbai, Thane, Navi Mumbai and Pune, and travels for destination weddings.'),
+    ('Who is Sandip Lade?', 'Sandip Lade is the founder and lead photographer of The Unposed Story, a candid wedding photography and cinematic films studio based in Mumbai. He photographs weddings across Mumbai, Thane, Navi Mumbai and Pune, and travels for destination weddings.'),
     ('Why did Sandip Lade start wedding photography?', 'It began with his parents’ wedding photographs. Many important moments were missing or blurry, and the emotions of the day had never been captured. That made him want to photograph weddings with the care those memories deserve.'),
     ('What does the name The Unposed Story mean?', 'It reflects what Sandip believes: the most beautiful wedding moments are often the ones nobody plans. A father’s tears, a quiet glance between the couple, friends laughing between ceremonies. These moments need someone who notices them, not someone who directs them.'),
     ('Does Sandip personally photograph every wedding?', 'Yes. Sandip personally shoots every wedding and every pre-wedding shoot, with his team alongside him depending on the collection you choose.'),
@@ -346,7 +346,7 @@ rev_graph = [{'@type': 'WebPage', '@id': BASE + 'reviews/#page', 'url': BASE + '
 # ---------------------------------------------------------------- FAQ
 FAQ_GROUPS = [
     ('About us', 'about', [
-        ('Who is Sandip Lade?', 'Sandip Lade is the founder and lead photographer of The Unposed Story, a wedding photography and cinematic films studio based in Kharghar, Navi Mumbai. <a href="../about-sandip-lade/">Read his story</a>.'),
+        ('Who is Sandip Lade?', 'Sandip Lade is the founder and lead photographer of The Unposed Story, a wedding photography and cinematic films studio based in Mumbai. <a href="../about-sandip-lade/">Read his story</a>.'),
         ('Where is The Unposed Story based?', 'In Mumbai, Maharashtra. We photograph weddings across Mumbai, Thane, Navi Mumbai and Pune, and travel across India for destination weddings.'),
         ('Does Sandip Lade photograph every wedding himself?', 'Yes. Sandip personally shoots every wedding and pre-wedding shoot, with his team alongside him depending on the collection.'),
         ('What makes The Unposed Story different?', 'We focus on genuine emotions instead of forced poses. The aim is to preserve the moments you will want to relive years later, not just document how the day looked.'),
@@ -405,7 +405,7 @@ contact_main = f'''<section class="blog-hero">
       <a href="{IG}" target="_blank" rel="noopener"><small>Instagram</small><b>@theunposedstory</b></a>
       <a href="{FB}" target="_blank" rel="noopener"><small>Facebook</small>The Unposed Story</a>
     </div>
-    <p class="contact-area">Based in <b>Kharghar, Navi Mumbai</b> · Weddings across <a class="link" href="../wedding-photographer-navi-mumbai/">Navi Mumbai</a>, Mumbai, Thane, Pune and destination weddings in India.</p>
+    <p class="contact-area">Based in <b>Mumbai, Maharashtra</b> · Weddings across <a class="link" href="../wedding-photographer-navi-mumbai/">Navi Mumbai</a>, Mumbai, Thane, Pune and destination weddings in India.</p>
   </div>
 </section>
 <section class="sec map-sec" aria-labelledby="map-h" style="padding-top:0">
@@ -426,7 +426,7 @@ contact_graph = [{'@type': 'ContactPage', '@id': BASE + 'contact/#page', 'url': 
 NM_AREAS = ['Kharghar', 'CBD Belapur', 'Nerul', 'Seawoods', 'Vashi', 'Sanpada', 'Kopar Khairane', 'Airoli', 'Ghansoli', 'Panvel', 'Kamothe']
 NM_FAQ = [
     ('How much does a candid wedding photographer cost in Navi Mumbai?', 'With The Unposed Story, candid wedding photography in Navi Mumbai starts at ₹35,000 for the Essential collection: 6 hours, one candid and one traditional photographer, 150–200 edited photos and an online gallery. Classic starts at ₹90,000 and Signature at ₹1,50,000; Complete Story is priced on request.'),
-    ('Do you cover weddings in Kharghar and across Navi Mumbai?', 'Yes. The Unposed Story is based in Kharghar and photographs weddings across Belapur, Nerul, Vashi, Panvel and the rest of Navi Mumbai, as well as Mumbai, Thane and Pune, and travels across India for destination weddings. There is no travel charge within Navi Mumbai, Mumbai and Thane.'),
+    ('Do you cover weddings in Kharghar and across Navi Mumbai?', 'Yes. The Unposed Story is based in Mumbai and photographs weddings across Kharghar, Belapur, Nerul, Vashi, Panvel and the rest of Navi Mumbai, as well as Mumbai, Thane and Pune, and travels across India for destination weddings. There is no travel charge within Navi Mumbai, Mumbai and Thane.'),
     ('Will Sandip photograph our wedding himself?', 'Yes. Sandip Lade personally shoots every wedding and pre-wedding we take on, with his team alongside him depending on your collection. The photographer whose work you booked is the photographer who shows up.'),
     ('Do you shoot Marathi and Maharashtrian weddings?', 'Yes: haldi, mehendi, sangeet, varmala, kanyadaan, mangalsutra, reception and vidaai. We know the rituals and the moments inside them, and we cover candid emotions along with the essential family photographs.'),
     ('How much does a pre-wedding shoot cost in Navi Mumbai and Mumbai?', 'Pre-wedding shoots start from ₹15,000 for photography, or ₹35,000 with a pre-wedding film, depending on hours, locations and outfit changes. A pre-wedding shoot is included in the Complete Story collection.'),
@@ -440,8 +440,8 @@ nm_main = hero('The Unposed Story · Navi Mumbai weddings & films', 'Candid wedd
     'We don’t direct your day, we notice it. The nervous smile before the varmala, your mother’s hands fixing your saree, the laugh nobody planned. Photographed and filmed across Kharghar and Navi Mumbai the way it really felt.',
     'wedding-couple-varmala', 1100, 733, 'Bride and groom smiling after the varmala, candid wedding photography by The Unposed Story',
     f'<a class="btn btn-dark" href="{WA_MSG}" target="_blank" rel="noopener">Check your date on WhatsApp</a><a class="btn btn-line" href="#collections">See collections</a>') + '\n' + \
-    glance('<span class="tn">The Unposed Story</span> is a candid wedding photography and cinematic films studio based in Kharghar, Navi Mumbai, founded by lead photographer Sandip Lade. We photograph weddings across Navi Mumbai, Mumbai, Thane and Pune. Collections start at <b>₹35,000</b>, Sandip personally shoots every wedding, and the studio is rated 4.9 on Google with 50+ weddings captured.',
-           [('Based in', 'Kharghar, Navi Mumbai'), ('Starting at', '₹35,000 (Essential, 6 hours)'),
+    glance('<span class="tn">The Unposed Story</span> is a candid wedding photography and cinematic films studio based in Mumbai, founded by lead photographer Sandip Lade. We photograph weddings across Navi Mumbai, Mumbai, Thane and Pune. Collections start at <b>₹35,000</b>, Sandip personally shoots every wedding, and the studio is rated 4.9 on Google with 50+ weddings captured.',
+           [('Based in', 'Mumbai'), ('Starting at', '₹35,000 (Essential, 6 hours)'),
             ('Travel', 'No charge in Navi Mumbai, Mumbai & Thane'), ('Delivery', 'Within 2 months')]) + f'''
 <section class="sec" aria-labelledby="why-h">
   <div class="wrap">
@@ -504,7 +504,7 @@ nm_main = hero('The Unposed Story · Navi Mumbai weddings & films', 'Candid wedd
       <img src="../assets/img/sandip-avatar.webp" width="96" height="96" alt="Sandip Lade, founder and lead wedding photographer of The Unposed Story, Navi Mumbai" loading="lazy">
       <div>
         <span class="eyebrow">Meet your photographer</span>
-        <h2 id="fd-h">Sandip Lade <small>Founder &amp; Lead Photographer · <span class="tn">The Unposed Story</span>, Kharghar</small></h2>
+        <h2 id="fd-h">Sandip Lade <small>Founder &amp; Lead Photographer · <span class="tn">The Unposed Story</span>, Mumbai</small></h2>
         <p>I believe every wedding holds a universe of emotion: the nervous excitement before the mandap, the tearful embrace with parents, the stolen glances between two people beginning their forever. After six years behind the camera and more than 50 weddings, I still shoot every wedding myself.</p>
         <a class="link" href="../about-sandip-lade/">Read Sandip’s story →</a>
       </div>

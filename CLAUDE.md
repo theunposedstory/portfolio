@@ -12,7 +12,7 @@ November 2026 redesign so future work keeps them (or changes them on purpose).
 - Google Business Profile: https://share.google/cvQrrWLizStUaVHD7 (linked in footer icon row, homepage rating,
   Reviews page buttons, Contact map; in schema sameAs + hasMap). Direct review link ("Leave a review" buttons):
   https://g.page/r/CQnMU70DTcOYEBM/review
-- Based in Kharghar, Navi Mumbai; covers Mumbai, Thane, Pune, pan-India + destination weddings
+- Based in Mumbai (owner changed back from Kharghar, 29 Dec 2026); covers Navi Mumbai (incl. Kharghar), Thane, Pune, pan-India + destination weddings
 - Trust numbers used on site: 4.9 Google rating, 50+ weddings. Do NOT re-add
   "100% happy couples", "76 reviews" next to "50+ weddings", or a Clutch badge
   (removed as credibility problems).
@@ -32,7 +32,7 @@ November 2026 redesign so future work keeps them (or changes them on purpose).
 | Pre-wedding shoot | from ₹15,000 photo / ₹35,000 with film | |
 - Priced per function day. No travel charge in Mumbai/Thane/Navi Mumbai; outstation travel + stay paid by the client.
 - Old names Silver/Gold/Platinum (₹69k/₹1.39L/₹1.89L) are retired; quote/app.js keeps them only as PRESETS aliases for old quotes.
-- **Base: Kharghar, Navi Mumbai** (owner-confirmed). No street address anywhere. Landing page `/wedding-photographer-navi-mumbai/`
+- **Base: Mumbai** (owner's final choice; do NOT write "based in Kharghar"). Kharghar appears only as a covered area. No street address anywhere. Landing page `/wedding-photographer-navi-mumbai/`
   (built in build_pages.py, NM_FAQ; linked from footer Services). Do not clone it for other suburbs.
 - **The repo is PUBLIC: never put the owner's internal costs, crew rates or margins in any file here.** Real costs live
   only in the private Google Sheet "Price list" (Code.gs/app.js keep generic sample costs).
