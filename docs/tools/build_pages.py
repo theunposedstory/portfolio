@@ -646,6 +646,7 @@ in_main = f"""<section class="im-hero">
   </div>
 </section>
 
+{blog_links.cards('../', blog_links.pick(('intimate', 'candid', 'cost')), heading='Planning a <em>small wedding</em>', hid='read-h')}
 <section class="im-quote" aria-label="What couples say">
   <img src="{_im('akshata-chaitanya-embrace', '')}" width="1080" height="760" alt="" loading="lazy">
   <div class="wrap">

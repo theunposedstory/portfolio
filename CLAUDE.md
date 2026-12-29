@@ -157,6 +157,9 @@ November 2026 redesign so future work keeps them (or changes them on purpose).
   NOT via the dashboard: the owner must add it to the Blog sheet with the same slug (and change the pre-wedding post's
   slug there) or the next dashboard publish rebuilds blog/index, blog/sitemap and feed without it.
 - Maharashtrian wedding guide /blog/maharashtrian-wedding-photography-mumbai/ (Dec 2026) was also published from the repo.
+- Also from the repo (29 Dec 2026): /blog/candid-vs-traditional-wedding-photography/ and /blog/intimate-wedding-photography-cost-mumbai/
+  (owner must click "Sync posts from website" once). The intimate page has its own journal block (intimate/candid/cost posts).
+  `_redirects` also 301s the guessed /blog/maharashtrian-wedding-photography-guide/ to the real post.
 - Blog tab has **"Sync posts from website"** (quote/blog.js syncFromSite): imports live posts missing from the Blog sheet
   (reads the rendered page back into a draft, then publishes it from the dashboard) and moves posts whose old address now
   redirects to the new slug. Owner clicks it once after any repo-side post; second run is a no-op.

@@ -131,7 +131,7 @@ PAGES = [
 
 def wa(text): return 'https://wa.me/' + WA + '?text=' + re.sub(r'[^A-Za-z0-9]', lambda m: '%%%02X' % ord(m.group()) if ord(m.group()) < 128 else m.group(), text)
 
-READS = {'wedding-photography': ('choose', 'wedding photographer'), 'pre-wedding-shoot': ('pre-wedding',),
+READS = {'wedding-photography': ('candid', 'choose', 'wedding photographer'), 'pre-wedding-shoot': ('pre-wedding',),
          'cinematic-wedding-films': ('film', 'choose'), 'haldi-bridal-photography': ('haldi', 'bridal', 'choose')}
 
 def page(p):

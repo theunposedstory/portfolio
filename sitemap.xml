@@ -49,7 +49,7 @@
     <image:image><image:loc>https://portfolio.theunposedstory.workers.dev/assets/img/prewedding-couple-walking-beach.webp</image:loc></image:image>
     <image:image><image:loc>https://portfolio.theunposedstory.workers.dev/assets/img/prewedding-sunflower-beach.webp</image:loc></image:image>
     <image:image><image:loc>https://portfolio.theunposedstory.workers.dev/assets/img/wedding-couple-varmala.webp</image:loc></image:image>
-    <image:image><image:loc>https://portfolio.theunposedstory.workers.dev/assets/img/bridal-jewellery-portrait.webp</image:loc></image:image>
+    <image:image><image:loc>https://portfolio.theunposedstory.workers.dev/assets/img/wedding-ceremony-laughter.webp</image:loc></image:image>
     <image:image><image:loc>https://portfolio.theunposedstory.workers.dev/assets/img/sandip-avatar.webp</image:loc></image:image>
   </url>
   <url>
@@ -62,7 +62,6 @@
     <image:image><image:loc>https://portfolio.theunposedstory.workers.dev/assets/img/couple-embrace-golden.webp</image:loc></image:image>
     <image:image><image:loc>https://portfolio.theunposedstory.workers.dev/assets/img/wedding-ceremony-laughter.webp</image:loc></image:image>
     <image:image><image:loc>https://portfolio.theunposedstory.workers.dev/assets/img/wedding-sindoor-ritual.webp</image:loc></image:image>
-    <image:image><image:loc>https://portfolio.theunposedstory.workers.dev/assets/img/bridal-jewellery-portrait.webp</image:loc></image:image>
     <image:image><image:loc>https://portfolio.theunposedstory.workers.dev/assets/img/sandip-avatar.webp</image:loc></image:image>
   </url>
   <url>
@@ -73,6 +72,7 @@
     <image:image><image:loc>https://portfolio.theunposedstory.workers.dev/assets/img/haldi-moments.webp</image:loc></image:image>
     <image:image><image:loc>https://portfolio.theunposedstory.workers.dev/assets/img/bride-celebration-portrait.webp</image:loc></image:image>
     <image:image><image:loc>https://portfolio.theunposedstory.workers.dev/assets/img/wedding-couple-varmala.webp</image:loc></image:image>
+    <image:image><image:loc>https://portfolio.theunposedstory.workers.dev/assets/img/wedding-ceremony-laughter.webp</image:loc></image:image>
     <image:image><image:loc>https://portfolio.theunposedstory.workers.dev/assets/img/sandip-avatar.webp</image:loc></image:image>
   </url>
   <url>
@@ -83,7 +83,7 @@
     <loc>https://portfolio.theunposedstory.workers.dev/wedding-photography-packages/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority>
     <image:image><image:loc>https://portfolio.theunposedstory.workers.dev/assets/img/royal-couple-portrait.webp</image:loc></image:image>
     <image:image><image:loc>https://portfolio.theunposedstory.workers.dev/assets/img/wedding-couple-varmala.webp</image:loc></image:image>
-    <image:image><image:loc>https://portfolio.theunposedstory.workers.dev/assets/img/bridal-jewellery-portrait.webp</image:loc></image:image>
+    <image:image><image:loc>https://portfolio.theunposedstory.workers.dev/assets/img/akshata-chaitanya-laughing.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://portfolio.theunposedstory.workers.dev/wedding-photography-portfolio/</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority>
@@ -124,7 +124,6 @@
     <image:image><image:loc>https://portfolio.theunposedstory.workers.dev/assets/img/wedding-couple-palace-portrait.webp</image:loc></image:image>
     <image:image><image:loc>https://portfolio.theunposedstory.workers.dev/assets/img/couple-embrace-golden.webp</image:loc></image:image>
     <image:image><image:loc>https://portfolio.theunposedstory.workers.dev/assets/img/haldi-celebration.webp</image:loc></image:image>
-    <image:image><image:loc>https://portfolio.theunposedstory.workers.dev/assets/img/bridal-jewellery-portrait.webp</image:loc></image:image>
     <image:image><image:loc>https://portfolio.theunposedstory.workers.dev/assets/img/sandip-avatar.webp</image:loc></image:image>
   </url>
   <url>
@@ -141,8 +140,11 @@
     <image:image><image:loc>https://portfolio.theunposedstory.workers.dev/assets/img/akshata-chaitanya-mehendi-touch.webp</image:loc></image:image>
     <image:image><image:loc>https://portfolio.theunposedstory.workers.dev/assets/img/akshata-chaitanya-embrace.webp</image:loc></image:image>
     <image:image><image:loc>https://portfolio.theunposedstory.workers.dev/assets/img/wedding-couple-palace-portrait.webp</image:loc></image:image>
+    <image:image><image:loc>https://portfolio.theunposedstory.workers.dev/assets/img/wedding-couple-varmala.webp</image:loc></image:image>
   </url>
   <url><loc>https://portfolio.theunposedstory.workers.dev/blog/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://portfolio.theunposedstory.workers.dev/blog/intimate-wedding-photography-cost-mumbai/</loc><lastmod>2026-12-29</lastmod><image:image><image:loc>https://portfolio.theunposedstory.workers.dev/assets/img/akshata-chaitanya-laughing.webp</image:loc></image:image></url>
+  <url><loc>https://portfolio.theunposedstory.workers.dev/blog/candid-vs-traditional-wedding-photography/</loc><lastmod>2026-12-29</lastmod><image:image><image:loc>https://portfolio.theunposedstory.workers.dev/assets/img/wedding-ceremony-laughter.webp</image:loc></image:image></url>
   <url><loc>https://portfolio.theunposedstory.workers.dev/blog/maharashtrian-wedding-photography-mumbai/</loc><lastmod>2026-12-29</lastmod><image:image><image:loc>https://portfolio.theunposedstory.workers.dev/assets/img/bridal-jewellery-portrait.webp</image:loc></image:image></url>
   <url><loc>https://portfolio.theunposedstory.workers.dev/blog/wedding-photography-cost-in-mumbai-and-navi-mumbai/</loc><lastmod>2026-12-29</lastmod><image:image><image:loc>https://portfolio.theunposedstory.workers.dev/assets/img/wedding-couple-varmala.webp</image:loc></image:image></url>
   <url><loc>https://portfolio.theunposedstory.workers.dev/blog/the-story-behind-the-unposed-story-why-i-photograph-weddings-this-way/</loc><lastmod>2026-12-26</lastmod><image:image><image:loc>https://portfolio.theunposedstory.workers.dev/assets/blog/the-unposed-story-uomb.webp</image:loc></image:image></url>
