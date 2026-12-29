@@ -5,7 +5,7 @@
 'use strict';
 var A = window.TUSApp; if (!A) return;
 var $ = A.$, esc = A.esc, toast = A.toast, busy = A.busy;
-var R = { list: null, dirty: false };
+var R = { list: null, wide: {}, dirty: false };
 var DEFAULT = ['DVkps0OATz6', 'DhX2rHrOkAu', 'DcVdEARtWl2'];
 
 function idOf(url) {
@@ -16,11 +16,12 @@ function load() {
   return fetch('../blog/reels/index.html', { cache: 'no-store' }).then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (t) {
     var m = t.match(/<script type="application\/json" id="reels-data">([\s\S]*?)<\/script>/);
     var d = m ? JSON.parse(m[1]) : null;
-    return d && d.reels ? d.reels.map(function (x) { return x.id; }) : DEFAULT.slice();
+    if (d && d.reels) { d.reels.forEach(function (x) { if (x.wide) R.wide[x.id] = true; }); return d.reels.map(function (x) { return x.id; }); }
+    return DEFAULT.slice();
   }).catch(function () { return DEFAULT.slice(); });
 }
 function page(ids) {
-  var data = JSON.stringify({ updated: new Date().toISOString(), reels: ids.map(function (i) { return { id: i, url: 'https://www.instagram.com/reel/' + i + '/' }; }) });
+  var data = JSON.stringify({ updated: new Date().toISOString(), reels: ids.map(function (i) { var o = { id: i, url: 'https://www.instagram.com/reel/' + i + '/' }; if (R.wide[i]) o.wide = true; return o; }) });
   return '<!doctype html>\n<html lang="en-IN"><head><meta charset="utf-8"><meta name="robots" content="noindex,follow">' +
     '<title>Reels | The Unposed Story</title><meta http-equiv="refresh" content="0; url=../../#reels">' +
     '<link rel="canonical" href="https://portfolio.theunposedstory.workers.dev/#reels">' +
@@ -35,7 +36,8 @@ function render() {
       '<a class="small" href="https://www.instagram.com/reel/' + esc(id) + '/" target="_blank" rel="noopener">instagram.com/reel/' + esc(id) + '/</a>' +
       '<div class="reel-act"><button class="btn btn-line btn-sm" data-mv="-1" data-i="' + i + '"' + (i ? '' : ' disabled') + '>↑ Up</button>' +
       '<button class="btn btn-line btn-sm" data-mv="1" data-i="' + i + '"' + (i < ids.length - 1 ? '' : ' disabled') + '>↓ Down</button>' +
-      '<button class="btn btn-line btn-sm" data-rm="' + i + '">Remove</button></div></div></li>';
+      '<button class="btn btn-line btn-sm" data-rm="' + i + '">Remove</button></div>' +
+      '<label class="small reel-wide"><input type="checkbox" data-wide="' + esc(id) + '"' + (R.wide[id] ? ' checked' : '') + '> Landscape video (wider than tall)</label></div></li>';
   }).join('') : '<li class="muted">No reels yet. Paste a link above.</li>';
   $('#reelPublish').disabled = !R.dirty;
   $('#reelState').textContent = R.dirty ? 'Changes not published yet' : 'Website is up to date';
@@ -61,6 +63,11 @@ function open() {
   $('#reelList').innerHTML = '<li class="muted">Loading…</li>';
   load().then(function (ids) { R.list = ids; render(); });
 }
+document.addEventListener('change', function (e) {
+  var c = e.target.closest('#reels [data-wide]'); if (!c) return;
+  if (c.checked) R.wide[c.dataset.wide] = true; else delete R.wide[c.dataset.wide];
+  R.dirty = true; render();
+});
 document.addEventListener('click', function (e) {
   var b = e.target.closest('#reels [data-mv], #reels [data-rm]'); if (!b) return;
   if (b.dataset.rm != null) { if (!confirm('Remove this reel from the website?')) return; R.list.splice(+b.dataset.rm, 1); }

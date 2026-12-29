@@ -33,19 +33,22 @@ def current():
     if p.exists():
         m = re.search(r'<script type="application/json" id="reels-data">(.*?)</script>', p.read_text(), re.S)
         if m:
-            ids = [x['id'] for x in json.loads(m.group(1)).get('reels', []) if re.fullmatch(r'[A-Za-z0-9_-]{5,40}', str(x.get('id', '')))]
+            ids = [(x['id'], bool(x.get('wide'))) for x in json.loads(m.group(1)).get('reels', []) if re.fullmatch(r'[A-Za-z0-9_-]{5,40}', str(x.get('id', '')))]
             if ids:
                 return ids
-    return [_id(u) for u in REELS]
+    return [(_id(u), False) for u in REELS]
 
 
 def html(limit=3, eyebrow='On Instagram', title='Watch our <em>reels</em>'):
     ids = current()[:limit]
+    # The iframe is cropped to the video only (Instagram's profile bar, likes and comment box are hidden):
+    # .reel-frame is 4:5 like Instagram's player; landscape reels ("wide") sit centred at 16:9 on a dark card.
     cards = ''.join(
-        f'<div class="reel"><iframe src="https://www.instagram.com/reel/{i}/embed/" title="Wedding reel by The Unposed Story on Instagram" '
+        f'<div class="reel"><div class="reel-frame{" wide" if wide else ""}"><div class="reel-crop">'
+        f'<iframe src="https://www.instagram.com/reel/{i}/embed/" title="Wedding reel by The Unposed Story on Instagram" '
         f'loading="lazy" scrolling="no" allow="autoplay; encrypted-media; picture-in-picture; clipboard-write" referrerpolicy="strict-origin-when-cross-origin"></iframe>'
-        f'<a class="link" href="https://www.instagram.com/reel/{i}/" target="_blank" rel="noopener">Watch on Instagram →</a></div>'
-        for i in ids)
+        f'</div></div><a class="link" href="https://www.instagram.com/reel/{i}/" target="_blank" rel="noopener">Watch on Instagram →</a></div>'
+        for i, wide in ids)
     follow = (f'<div class="reel-follow-row"><a class="btn btn-dark" href="{PROFILE}" target="_blank" rel="noopener">{IG_ICON} Follow @theunposedstory</a></div>')
     return f'''<section class="sec reels" id="reels" aria-labelledby="reels-h">
   <div class="wrap">

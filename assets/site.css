@@ -673,7 +673,10 @@ body:has(.lb.open) .mbar, body:has(.lb.open) .fab{display:none}
 /* Instagram reels section */
 .reel-row{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:start}
 .reel{display:flex;flex-direction:column;gap:12px}
-.reel iframe{display:block;width:100%;aspect-ratio:9/17.6;border:1px solid var(--line);border-radius:14px;background:#fff}
+.reel-frame{position:relative;aspect-ratio:4/5;overflow:hidden;border-radius:14px;background:var(--ink);box-shadow:0 24px 50px -34px rgba(30,26,23,.55)}
+.reel-crop{position:absolute;inset:0;overflow:hidden}
+.reel-frame iframe{position:absolute;left:0;top:-55px;width:100%;height:calc(100% + 400px);border:0;background:var(--ink)}
+.reel-frame.wide .reel-crop{inset:auto 0;top:50%;transform:translateY(-50%);aspect-ratio:16/8.9}
 .reel .link{align-self:flex-start;font-size:11px}
 .reel-follow-row{display:flex;justify-content:center;margin-top:30px}
 .reel-follow-row svg{width:18px;height:18px}

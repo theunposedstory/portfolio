@@ -386,3 +386,4 @@ html,body{overflow-x:hidden;max-width:100%}
 .reel-act{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .reel-item .pill{display:inline-block;font:600 11px var(--sans);padding:2px 8px;border-radius:999px;background:#E8EBD8;color:#3D4724;margin-left:4px}
 @media (max-width:600px){.reel-item iframe{width:96px}}
+.reel-wide{display:flex;align-items:center;gap:8px;margin-top:12px}
