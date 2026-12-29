@@ -142,7 +142,7 @@ about_main = hero('The story of Sandip Lade · Founder',
     'sandip', 1024, 1536, 'Sandip Lade, founder and lead photographer of The Unposed Story',
     f'<a class="btn btn-dark" href="{WA_MSG}" target="_blank" rel="noopener">Talk to Sandip</a><a class="btn btn-line" href="../wedding-photography-portfolio/">See my work</a>') + '\n' + \
     glance('Sandip Lade is the founder and lead photographer of The Unposed Story, a candid wedding photography and cinematic films studio in Mumbai. His work focuses on real emotions, natural moments and timeless storytelling.',
-           [('Based in', 'Kharghar, Navi Mumbai, Maharashtra'), ('Speciality', 'Candid wedding photography & cinematic films'),
+           [('Based in', 'Mumbai, Maharashtra'), ('Speciality', 'Candid wedding photography & cinematic films'),
             ('Experience', '50+ weddings, each shot personally'), ('Covers', 'Mumbai, Thane, Navi Mumbai, Pune & destination weddings')]) + '''
 <section class="sec" aria-labelledby="story-h">
   <div class="post-body" style="padding-top:0">
