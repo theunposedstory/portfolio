@@ -440,9 +440,9 @@ nm_main = hero('The Unposed Story · Navi Mumbai weddings & films', 'Candid wedd
     'We don’t direct your day, we notice it. The nervous smile before the varmala, your mother’s hands fixing your saree, the laugh nobody planned. Photographed and filmed across Kharghar and Navi Mumbai the way it really felt.',
     'wedding-couple-varmala', 1100, 733, 'Bride and groom smiling after the varmala, candid wedding photography by The Unposed Story',
     f'<a class="btn btn-dark" href="{WA_MSG}" target="_blank" rel="noopener">Check your date on WhatsApp</a><a class="btn btn-line" href="#collections">See collections</a>') + '\n' + \
-    glance('<span class="tn">The Unposed Story</span> is a candid wedding photography and cinematic films studio based in Mumbai, founded by lead photographer Sandip Lade. We photograph weddings across Navi Mumbai, Mumbai, Thane and Pune. Collections start at <b>₹35,000</b>, Sandip personally shoots every wedding, and the studio is rated 4.9 on Google with 50+ weddings captured.',
-           [('Based in', 'Mumbai'), ('Starting at', '₹35,000 (Essential, 6 hours)'),
-            ('Travel', 'No charge in Navi Mumbai, Mumbai & Thane'), ('Delivery', 'Within 2 months')]) + f'''
+    glance('<span class="tn">The Unposed Story</span> is a candid wedding photography and cinematic films studio based in Mumbai, founded by lead photographer Sandip Lade. We also provide our wedding photography and film services across Navi Mumbai, including Kharghar, Belapur, Nerul, Vashi and Panvel, with no travel charge, as well as Thane and Pune. Collections start at <b>₹35,000</b>, Sandip personally shoots every wedding, and the studio is rated 4.9 on Google with 50+ weddings captured.',
+           [('Based in', 'Mumbai'), ('Also serving', 'All of Navi Mumbai, incl. Kharghar'), ('Starting at', '₹35,000 (Essential, 6 hours)'),
+            ('Travel', 'No charge in Navi Mumbai, Mumbai & Thane')]) + f'''
 <section class="sec" aria-labelledby="why-h">
   <div class="wrap">
     {sec_head('Why candid, why us', 'Real moments. <em>Never posed.</em>', 'why-h', '<p class="lead">If you are searching for a wedding photographer in Kharghar or anywhere in Navi Mumbai, you are probably comparing portfolios, prices and reviews. This page gives you all three honestly.</p>')}
