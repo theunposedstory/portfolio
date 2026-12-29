@@ -214,6 +214,19 @@ pkg_main = hero('Wedding Photography Packages in Mumbai', 'Collections designed 
   </div>
 </section>
 
+<section class="sec" aria-labelledby="int-h" style="padding-top:0">
+  <div class="wrap">
+    <div class="founder">
+      <div>
+        <span class="eyebrow">Small celebrations</span>
+        <h2 id="int-h">Intimate weddings &amp; small celebrations</h2>
+        <p>Planning an intimate wedding, court marriage or small celebration in Mumbai? Our Essential collection from ₹35,000 covers 6 hours of candid photography: real moments, no poses.</p>
+        <div class="cta-row"><a class="btn btn-dark" href="{WA_MSG}" target="_blank" rel="noopener">Check your date on WhatsApp</a><a class="link" href="../intimate-wedding-photographer-mumbai/">Intimate wedding photography →</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="sec" aria-labelledby="choose-h" style="padding-top:0">
   <div class="wrap">
     {sec_head('Which one is right for you?', 'Choosing your <em>collection</em>', 'choose-h')}
@@ -355,6 +368,7 @@ FAQ_GROUPS = [
         ('What is the difference between candid and traditional wedding photography?', 'Traditional photography covers the rituals, the stage and posed family groups. Candid photography captures natural moments, reactions and emotions as they happen. Every collection includes both.'),
         ('How much does a wedding photographer cost in Mumbai?', 'With The Unposed Story, collections start at ₹35,000 for the Essential collection (6 hours). Classic starts at ₹90,000 and Signature at ₹1,50,000; Complete Story is priced on request. <a href="../wedding-photography-packages/">See all packages</a>.'),
         ('How long does delivery take?', 'Final edited photos, films and albums are delivered within 2 months at the most.'),
+        ('Do you photograph intimate weddings?', 'Yes. The Unposed Story is based in Mumbai and photographs <a href="../intimate-wedding-photographer-mumbai/">intimate weddings</a>, court marriages and small celebrations across Mumbai, Navi Mumbai, Thane and Pune, starting at ₹35,000.'),
         ('How many edited photos will we receive?', '150–200 in Essential, 250–300 in Classic, 400–500 in Signature and 600–700 in Complete Story, plus a complete raw image backup.'),
         ('Can you photograph several wedding functions?', 'Yes. Haldi, mehendi, sangeet, the wedding and the reception are each listed in your quotation with their date, venue and timing.'),
         ('Do you provide wedding albums?', 'Signature includes a 30-page premium album and Complete Story a 40-page luxury album. Extra albums can be added to any collection.'),
@@ -526,6 +540,83 @@ nm_graph = [{'@type': 'Service', '@id': BASE + 'wedding-photographer-navi-mumbai
              'offers': {'@type': 'Offer', 'price': '35000', 'priceCurrency': 'INR', 'description': 'Wedding collections from ₹35,000 (Essential, 6 hours)'}},
             faq_ld(NM_FAQ)]
 
+# ---------------------------------------------------------------- Intimate weddings landing page
+IN_FAQ = [
+    ('Do you photograph intimate weddings?', 'Yes. The Unposed Story is based in Mumbai and photographs intimate weddings and small celebrations across Mumbai, Navi Mumbai, Thane and Pune, starting at ₹35,000 with the Essential collection.'),
+    ('What counts as an intimate wedding?', 'Typically 20 to 100 guests, at home, a villa, a small hall or a boutique venue. If the focus is family and feeling present with each other, it is intimate to us.'),
+    ('Do you photograph court marriages?', 'Yes. We cover court marriage ceremonies and the small celebrations around them in Mumbai, Navi Mumbai, Thane and Pune.'),
+    ('What does intimate wedding photography cost in Mumbai?', 'Our Essential collection starts at ₹35,000 for 6 hours with one candid and one traditional photographer, 150–200 edited photos and an online gallery. Your final quote depends on hours, venue and whether you want film coverage.'),
+    ('Will Sandip photograph our intimate wedding himself?', 'Yes. Sandip Lade personally shoots every wedding we take on, whatever its size.'),
+    ('Do you travel outside Mumbai?', 'Yes. We are based in Mumbai, with no travel charge in Mumbai, Thane and Navi Mumbai, and we travel across India for destination weddings (travel and stay paid by the couple).'),
+    ('How early should we book?', 'Popular dates for 2026–27 book early, especially November to February. Message us on WhatsApp with your date and venue to check availability.'),
+]
+_in_figs = [re.sub(r'(src|srcset|data-full)="assets/', r'\1="../assets/', fg).replace(', assets/', ', ../assets/')
+            for fg in re.findall(r'<figure class="g-item" data-cat="(?:wedding|bridal)">.*?</figure>', home, re.S)][:6]
+in_main = hero('Intimate Wedding Photographer in Mumbai', 'Intimate weddings, <em>real moments</em>',
+    'Small guest list. Big feelings. We photograph your wedding exactly as it feels: close, unposed and beautifully yours, with the people who matter most.',
+    'couple-embrace-mandap', 733, 1100, 'Intimate wedding photographer in Mumbai: bride and groom embracing at the mandap',
+    f'<a class="btn btn-dark" href="{WA_MSG}" target="_blank" rel="noopener">Check your date</a><a class="btn btn-line" href="#work">View our work</a>') + '\n' + \
+    glance('<span class="tn">The Unposed Story</span> is a candid wedding photography and cinematic films studio based in Mumbai, founded by Sandip Lade. We photograph intimate weddings, court marriages and small celebrations across Mumbai, Navi Mumbai, Thane and Pune, starting at <b>₹35,000</b> for 6 hours of candid coverage. 50+ weddings, rated 4.9 on Google.',
+           [('Best for', 'Intimate weddings, court marriages, small celebrations'), ('Starting at', '₹35,000 (Essential, 6 hours)'),
+            ('Based in', 'Mumbai'), ('Your photographer', 'Sandip Lade, every wedding')]) + f'''
+<section class="sec" aria-labelledby="ap-h">
+  <div class="wrap">
+    {sec_head('Our approach', 'For weddings that feel like <em>family at home</em>', 'ap-h', '<p class="lead">Intimate does not mean small in emotion. It means fewer guests, more presence, and a day that unfolds at your pace. With no stage queue and no crowd, we have time for the moments that matter.</p>')}
+    <div class="incl">
+      <div class="incl-card"><h3>Candid portraits</h3><p>Soft, honest and unhurried. No stiff posing, just the two of you being yourselves.</p></div>
+      <div class="incl-card"><h3>Family, up close</h3><p>The tears, the laughter and the little rituals, with every person in the room, not just the stage.</p></div>
+      <div class="incl-card"><h3>Details &amp; heirlooms</h3><p>Your mother’s jewellery, the mehendi, the handwritten vows: everything that makes your day yours.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="work" aria-labelledby="work-h" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head"><div><span class="eyebrow">Real moments</span><h2 class="h2" id="work-h">Small guest list, <em>big emotions</em></h2></div>
+      <a class="link" href="../wedding-photography-portfolio/">See the full portfolio →</a></div>
+    <div class="gallery" data-only="wedding bridal">
+{chr(10).join(_in_figs)}
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="collections" aria-labelledby="pk-h">
+  <div class="wrap">
+    {sec_head('Simple, honest pricing', 'Intimate weddings <em>from ₹35,000</em>', 'pk-h', '<p class="lead">For most intimate weddings and court marriages, the <b>Essential</b> collection is all you need: 6 hours, a candid and a traditional photographer, 150–200 edited photos. Want a film too? Classic and Signature add video. See the <a class="link" href="../blog/wedding-photography-cost-in-mumbai-and-navi-mumbai/">wedding photography cost guide</a> or <a class="link" href="../wedding-photography-packages/">compare collections in detail →</a></p>')}
+    {PKG_GRID}
+  </div>
+</section>
+
+<section class="sec process" aria-labelledby="pr-h">
+  <div class="wrap">
+    {sec_head('How it works', 'From hello to <em>heirloom</em>', 'pr-h', '<p class="lead">Based in Mumbai, we cover intimate weddings across Mumbai, Thane, Pune and <a class="link" href="../wedding-photographer-navi-mumbai/">Navi Mumbai</a> with no travel charge in Mumbai, Thane and Navi Mumbai.</p>')}
+    {STEPS}
+  </div>
+</section>
+
+<section class="sec reviews" aria-labelledby="rv-h">
+  <div class="wrap">
+    {sec_head('Loved by our couples', 'What couples <em>say</em>', 'rv-h')}
+    <div class="rv-grid">{''.join(REVIEWS[:3])}</div>
+    <div class="cta-row rv-cta"><a class="btn btn-dark" href="{WA_MSG}" target="_blank" rel="noopener">Chat on WhatsApp</a><a class="btn btn-line" href="../reviews/">See more reviews</a></div>
+  </div>
+</section>
+
+<section class="sec faq" aria-labelledby="faq-h">
+  <div class="wrap faq-grid">
+    <div><span class="eyebrow">Intimate weddings</span><h2 class="h2" id="faq-h">Your questions, <em>answered</em></h2>
+      <p class="lead" style="margin-top:18px">Planning something small and personal? More answers in our <a class="link" href="../frequently-asked-questions/">FAQs</a>, or WhatsApp Sandip.</p></div>
+    <div>{faq_html(IN_FAQ)}</div>
+  </div>
+</section>
+''' + ENQUIRY
+in_graph = [{'@type': 'Service', '@id': BASE + 'intimate-wedding-photographer-mumbai/#service', 'name': 'Intimate wedding photography in Mumbai',
+             'serviceType': 'Wedding photography', 'provider': BIZ_REF, 'url': BASE + 'intimate-wedding-photographer-mumbai/',
+             'description': 'Candid photography for intimate weddings, court marriages and small celebrations.',
+             'areaServed': [{'@type': 'City', 'name': n} for n in ['Mumbai', 'Navi Mumbai', 'Thane', 'Pune']],
+             'offers': {'@type': 'Offer', 'price': '35000', 'priceCurrency': 'INR', 'description': 'Essential collection from ₹35,000 (6 hours)'}},
+            faq_ld(IN_FAQ)]
+
 NEW_PAGES = [
     ('about-sandip-lade', 'Sandip Lade, Wedding Photographer | The Unposed Story',
      'Meet Sandip Lade, founder of The Unposed Story, Mumbai: his personal journey, his candid wedding photography style and his promise to keep how your day felt.',
@@ -551,6 +642,10 @@ NEW_PAGES = [
      'Candid wedding photography and films in Navi Mumbai & Kharghar by Sandip Lade, The Unposed Story. From ₹35,000, 50+ weddings, 4.9 on Google.',
      'Candid Wedding Photographer in Navi Mumbai | The Unposed Story', 'Real moments, never posed. Wedding photography and cinematic films across Kharghar, Navi Mumbai, Mumbai, Thane and Pune. Collections from ₹35,000.',
      'wedding-couple-varmala.webp', 'Bride and groom smiling after the varmala, The Unposed Story', 'Navi Mumbai', nm_main, nm_graph, 'website', PKG_SCRIPT),
+    ('intimate-wedding-photographer-mumbai', 'Intimate Wedding Photographer in Mumbai | The Unposed Story',
+     'Intimate weddings, court marriages and small celebrations in Mumbai, Navi Mumbai, Thane & Pune. Candid photography by Sandip Lade from ₹35,000.',
+     'Intimate Wedding Photographer in Mumbai | The Unposed Story', 'Small guest list, big feelings. Candid photography for intimate weddings and court marriages, from ₹35,000.',
+     'couple-embrace-mandap.webp', 'Bride and groom embracing at an intimate wedding, The Unposed Story', 'Intimate weddings', in_main, in_graph, 'website', PKG_SCRIPT),
     ('contact', 'Contact The Unposed Story | Wedding Photographer Mumbai',
      'Contact Sandip Lade at The Unposed Story: WhatsApp or call +91 70452 78377. Candid wedding photography and films in Mumbai, Thane, Navi Mumbai and Pune.',
      'Let’s Talk About Your Wedding | The Unposed Story', 'WhatsApp, call or email Sandip Lade for wedding photography and films in Mumbai and beyond.',

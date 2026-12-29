@@ -21,7 +21,7 @@ def rootify(s, R='{{R}}'):
     s = re.sub(r'(src|srcset|href|data-full)="assets/', r'\1="' + R + 'assets/', s)
     s = re.sub(r', assets/', ', ' + R + 'assets/', s)
     s = s.replace('href="./"', 'href="' + R + '"')
-    s = re.sub(r'href="(wedding-photography|pre-wedding-shoot|cinematic-wedding-films|haldi-bridal-photography|blog|about-sandip-lade|wedding-photography-packages|wedding-photography-portfolio|reviews|frequently-asked-questions|contact|wedding-photographer-navi-mumbai)/"', r'href="' + R + r'\1/"', s)
+    s = re.sub(r'href="(wedding-photography|pre-wedding-shoot|cinematic-wedding-films|haldi-bridal-photography|blog|about-sandip-lade|wedding-photography-packages|wedding-photography-portfolio|reviews|frequently-asked-questions|contact|wedding-photographer-navi-mumbai|intimate-wedding-photographer-mumbai)/"', r'href="' + R + r'\1/"', s)
     s = re.sub(r'href="#(?!")', 'href="' + R + '#', s)
     return s
 

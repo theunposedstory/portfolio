@@ -12,7 +12,7 @@ BASE = 'https://portfolio.theunposedstory.workers.dev/'
 PAGES = [('', '1.0'), ('wedding-photography/', '0.8'), ('pre-wedding-shoot/', '0.8'),
          ('cinematic-wedding-films/', '0.8'), ('haldi-bridal-photography/', '0.8'),
          ('about-sandip-lade/', '0.8'), ('wedding-photography-packages/', '0.8'), ('wedding-photography-portfolio/', '0.7'),
-         ('reviews/', '0.6'), ('frequently-asked-questions/', '0.6'), ('contact/', '0.6'), ('wedding-photographer-navi-mumbai/', '0.8')]
+         ('reviews/', '0.6'), ('frequently-asked-questions/', '0.6'), ('contact/', '0.6'), ('wedding-photographer-navi-mumbai/', '0.8'), ('intimate-wedding-photographer-mumbai/', '0.8')]
 SKIP = re.compile(r'(logo|favicon|icon-|apple-touch)', re.I)
 today = datetime.date.today().isoformat()
 

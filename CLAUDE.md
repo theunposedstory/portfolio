@@ -34,6 +34,9 @@ November 2026 redesign so future work keeps them (or changes them on purpose).
 - Old names Silver/Gold/Platinum (₹69k/₹1.39L/₹1.89L) are retired; quote/app.js keeps them only as PRESETS aliases for old quotes.
 - **Base: Mumbai** (owner's final choice; do NOT write "based in Kharghar"). Kharghar appears only as a covered area. No street address anywhere. Landing page `/wedding-photographer-navi-mumbai/`
   (built in build_pages.py, NM_FAQ; linked from footer Services). Do not clone it for other suburbs.
+- Intimate weddings (Dec 2026): `/intimate-wedding-photographer-mumbai/` (build_pages.py IN_FAQ/in_main), 5th homepage service card
+  (`.svc-wide`), Packages section "Intimate weddings & small celebrations", FAQ question. Uses Essential ₹35,000 as the
+  starting point: never publish a separate cheaper intimate price.
 - **The repo is PUBLIC: never put the owner's internal costs, crew rates or margins in any file here.** Real costs live
   only in the private Google Sheet "Price list" (Code.gs/app.js keep generic sample costs).
 - Old prices (₹55k / ₹85k / ₹1.35L, pre-wedding ₹12k) are retired.
