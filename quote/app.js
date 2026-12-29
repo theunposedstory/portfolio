@@ -31,11 +31,12 @@ var DELIV = [
 ];
 var PRESETS = {
   Essential: { team: { candid: 1, trad: 1, cine: 0, tradVideo: 0, drone: 'No' }, deliv: { photos: '150–200', raw: true, gallery: true } },
-  Silver:    { team: { candid: 1, trad: 1, cine: 0, tradVideo: 1, drone: 'No' }, deliv: { photos: '250–300', raw: true, gallery: true, teaser: true, fullVideo: true } },
-  Gold:      { team: { candid: 1, trad: 1, cine: 2, tradVideo: 0, drone: 'Yes, as per schedule' }, deliv: { photos: '400–500', raw: true, gallery: true, album: '1 premium album, 30 pages', teaser: true, film: true } },
-  Platinum:  { team: { candid: 1, trad: 1, cine: 1, tradVideo: 1, drone: 'No' }, deliv: { photos: '600–700', raw: true, gallery: true, album: '1 luxury album, 40 pages', teaser: true, film: true, fullVideo: true } },
+  Classic:   { team: { candid: 1, trad: 1, cine: 0, tradVideo: 1, drone: 'No' }, deliv: { photos: '250–300', raw: true, gallery: true, teaser: true, fullVideo: true } },
+  Signature: { team: { candid: 1, trad: 1, cine: 2, tradVideo: 0, drone: 'Yes, as per schedule' }, deliv: { photos: '400–500', raw: true, gallery: true, album: '1 premium album, 30 pages', teaser: true, film: true } },
+  'Complete Story': { team: { candid: 1, trad: 1, cine: 1, tradVideo: 1, drone: 'No' }, deliv: { photos: '600–700', raw: true, gallery: true, album: '1 luxury album, 40 pages', teaser: true, film: true, fullVideo: true } },
   Custom:    { team: { candid: 0, trad: 0, cine: 0, tradVideo: 0, drone: 'No' }, deliv: {} }
 };
+PRESETS.Silver = PRESETS.Classic; PRESETS.Gold = PRESETS.Signature; PRESETS.Platinum = PRESETS['Complete Story']; // old names (quotes made before Dec 2026)
 var DEFAULT_TERMS = [
   'Booking confirmation: Dates are reserved only after the agreed booking advance is received.',
   'Advance payment: The booking advance is non-refundable on cancellation by the client, as the team and dates are reserved exclusively.',
@@ -266,7 +267,7 @@ function blankQuote() {
   var q = {
     no: null, status: 'Draft', ref: '', client: { name: '', partner: '', phone: '', email: '', date: '', venue: '', guests: '' },
     events: EVENT_PRESETS.map(function (n) { return { on: n === 'Wedding ceremony', name: n, date: '', venue: '', timing: n === 'Wedding ceremony' ? 'Full day' : '' }; }),
-    pkg: 'Gold', days: 1, customPkg: { name: '', price: '', cost: '', inclusions: '' }, addons: {}, custom: [], travel: { charge: 0, cost: 0 }, extraCosts: [],
+    pkg: 'Signature', days: 1, customPkg: { name: '', price: '', cost: '', inclusions: '' }, addons: {}, custom: [], travel: { charge: 0, cost: 0 }, extraCosts: [],
     team: {}, deliv: {}, delivMode: 'Google Drive cloud link + USB pen drive',
     budget: '', discount: { type: 'amt', value: '' }, round: '500', plan: '30-50-20',
     quoteDate: today(), validDays: 7, notes: '', internal: '', terms: DEFAULT_TERMS.slice(), payments: []
@@ -1044,9 +1045,9 @@ $('#galUploadBtn').onclick = function () {
 var Demo = (function () {
   var prices = [
     { type: 'Package', name: 'Essential', inclusions: ['6 hours coverage', '1 candid + 1 traditional photographer', '150–200 edited photos', 'Online gallery'], price: 35000, cost: 13000, costConfirmed: false },
-    { type: 'Package', name: 'Silver', inclusions: ['8 hours coverage', '2 photographers + 1 videographer', '250–300 edited photos', 'Highlights reel', 'Online gallery'], price: 69000, cost: 26000, costConfirmed: false },
-    { type: 'Package', name: 'Gold', inclusions: ['10 hours coverage', '2 photographers + 2 cinematographers', '400–500 edited photos', 'Cinematic wedding film', 'Drone aerial coverage', '30-page premium album'], price: 139000, cost: 52000, costConfirmed: false },
-    { type: 'Package', name: 'Platinum', inclusions: ['12–14 hours full coverage', '2 photographers + 2 videographers', '600–700 edited photos', 'Cinematic wedding film', 'Pre-wedding shoot included', '40-page luxury album'], price: 189000, cost: 82000, costConfirmed: false },
+    { type: 'Package', name: 'Classic', inclusions: ['8 hours coverage', '2 photographers + 1 videographer', '250–300 edited photos', 'Highlights reel', 'Online gallery'], price: 90000, cost: 26000, costConfirmed: false },
+    { type: 'Package', name: 'Signature', inclusions: ['10 hours coverage', '2 photographers + 2 cinematographers', '400–500 edited photos', 'Cinematic wedding film', 'Drone aerial coverage', '30-page premium album'], price: 150000, cost: 52000, costConfirmed: false },
+    { type: 'Package', name: 'Complete Story', inclusions: ['12–14 hours full coverage', '2 photographers + 2 videographers', '600–700 edited photos', 'Cinematic wedding film', 'Pre-wedding shoot included', '40-page luxury album'], price: 189000, cost: 82000, costConfirmed: false },
     { type: 'Add-on', name: 'Drone coverage', inclusions: ['Aerial photos and video'], price: 5000, cost: 3000 },
     { type: 'Add-on', name: 'Instagram reel', inclusions: ['Short vertical edit'], price: 3000, cost: 1200 },
     { type: 'Add-on', name: 'Extra album', inclusions: ['Additional printed album'], price: 8000, cost: 5000 },
@@ -1056,8 +1057,8 @@ var Demo = (function () {
     { type: 'Add-on', name: 'Luxury album', inclusions: ['Premium album upgrade'], price: 10000, cost: 7000 }
   ];
   var enquiries = [
-    { ref: 'TUS-482913', status: 'New', name: 'Priya Sharma', partner: 'Rohan Mehta', phone: '+91 98200 12345', email: 'priya@example.com', date: '2027-02-14', location: 'Thane, The Lalit', package: 'Gold', guests: '200–500', message: 'Haldi, sangeet and wedding over 3 days.' },
-    { ref: 'TUS-377120', status: 'Contacted', name: 'Sneha Patil', partner: 'Amit Joshi', phone: '9867012345', email: '', date: '2026-12-20', location: 'Pune', package: 'Silver', guests: '100–200', message: '' }
+    { ref: 'TUS-482913', status: 'New', name: 'Priya Sharma', partner: 'Rohan Mehta', phone: '+91 98200 12345', email: 'priya@example.com', date: '2027-02-14', location: 'Thane, The Lalit', package: 'Signature', guests: '200–500', message: 'Haldi, sangeet and wedding over 3 days.' },
+    { ref: 'TUS-377120', status: 'Contacted', name: 'Sneha Patil', partner: 'Amit Joshi', phone: '9867012345', email: '', date: '2026-12-20', location: 'Pune', package: 'Classic', guests: '100–200', message: '' }
   ];
   var store = {}, seq = 0, rseq = 0, gal = [];
   function summary(q) { var t = q.totals || {}; var paid = (q.payments || []).filter(function (p) { return p.status !== 'Void'; }).reduce(function (s, p) { return s + p.amount; }, 0);

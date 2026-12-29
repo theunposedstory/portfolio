@@ -119,17 +119,17 @@ def shell(slug, title, desc, og_title, og_desc, img, img_alt, crumb, main, graph
 
 PERSON = {'@type': 'Person', '@id': PERSON_ID, 'name': 'Sandip Lade', 'url': BASE + 'about-sandip-lade/',
           'image': BASE + 'assets/img/sandip.jpg', 'jobTitle': 'Founder & Lead Wedding Photographer',
-          'description': 'Sandip Lade is the founder and lead photographer of The Unposed Story, a Mumbai-based wedding photography and cinematic films studio focused on candid photography, real emotions and natural storytelling.',
-          'worksFor': {'@id': BIZ_ID}, 'homeLocation': {'@type': 'Place', 'name': 'Mumbai, Maharashtra, India'},
+          'description': 'Sandip Lade is the founder and lead photographer of The Unposed Story, a wedding photography and cinematic films studio based in Kharghar, Navi Mumbai, focused on candid photography, real emotions and natural storytelling.',
+          'worksFor': {'@id': BIZ_ID}, 'homeLocation': {'@type': 'Place', 'name': 'Kharghar, Navi Mumbai, Maharashtra, India'},
           'knowsAbout': ['Wedding photography', 'Candid photography', 'Cinematic wedding films', 'Pre-wedding photography', 'Indian wedding traditions'],
           'sameAs': [IG]}
 BIZ_REF = {'@type': 'LocalBusiness', '@id': BIZ_ID, 'name': 'The Unposed Story', 'url': BASE, 'telephone': '+91-70452-78377',
            'email': 'weddings.theunposedstory@gmail.com', 'founder': {'@id': PERSON_ID}, 'sameAs': [IG, FB, GBP], 'hasMap': GBP,
-           'address': {'@type': 'PostalAddress', 'addressLocality': 'Mumbai', 'addressRegion': 'Maharashtra', 'addressCountry': 'IN'}}
+           'address': {'@type': 'PostalAddress', 'addressLocality': 'Kharghar, Navi Mumbai', 'addressRegion': 'Maharashtra', 'addressCountry': 'IN'}}
 
 # ---------------------------------------------------------------- About Sandip
 ABOUT_FAQ = [
-    ('Who is Sandip Lade?', 'Sandip Lade is the founder and lead photographer of The Unposed Story, a candid wedding photography and cinematic films studio based in Mumbai. He photographs weddings across Mumbai, Thane, Navi Mumbai and Pune, and travels for destination weddings.'),
+    ('Who is Sandip Lade?', 'Sandip Lade is the founder and lead photographer of The Unposed Story, a candid wedding photography and cinematic films studio based in Kharghar, Navi Mumbai. He photographs weddings across Mumbai, Thane, Navi Mumbai and Pune, and travels for destination weddings.'),
     ('Why did Sandip Lade start wedding photography?', 'It began with his parents’ wedding photographs. Many important moments were missing or blurry, and the emotions of the day had never been captured. That made him want to photograph weddings with the care those memories deserve.'),
     ('What does the name The Unposed Story mean?', 'It reflects what Sandip believes: the most beautiful wedding moments are often the ones nobody plans. A father’s tears, a quiet glance between the couple, friends laughing between ceremonies. These moments need someone who notices them, not someone who directs them.'),
     ('Does Sandip personally photograph every wedding?', 'Yes. Sandip personally shoots every wedding and every pre-wedding shoot, with his team alongside him depending on the collection you choose.'),
@@ -142,7 +142,7 @@ about_main = hero('The story of Sandip Lade · Founder',
     'sandip', 1024, 1536, 'Sandip Lade, founder and lead photographer of The Unposed Story',
     f'<a class="btn btn-dark" href="{WA_MSG}" target="_blank" rel="noopener">Talk to Sandip</a><a class="btn btn-line" href="../wedding-photography-portfolio/">See my work</a>') + '\n' + \
     glance('Sandip Lade is the founder and lead photographer of The Unposed Story, a candid wedding photography and cinematic films studio in Mumbai. His work focuses on real emotions, natural moments and timeless storytelling.',
-           [('Based in', 'Mumbai, Maharashtra'), ('Speciality', 'Candid wedding photography & cinematic films'),
+           [('Based in', 'Kharghar, Navi Mumbai, Maharashtra'), ('Speciality', 'Candid wedding photography & cinematic films'),
             ('Experience', '50+ weddings, each shot personally'), ('Covers', 'Mumbai, Thane, Navi Mumbai, Pune & destination weddings')]) + '''
 <section class="sec" aria-labelledby="story-h">
   <div class="post-body" style="padding-top:0">
@@ -192,8 +192,8 @@ about_graph = [{'@type': 'AboutPage', '@id': BASE + 'about-sandip-lade/#page', '
 
 # ---------------------------------------------------------------- Packages
 PKG_FAQ = [
-    ('What is the starting price for wedding photography with The Unposed Story?', 'Collections start at ₹35,000 with the Essential collection: 6 hours of coverage, one candid and one traditional photographer, 150–200 edited photos and an online gallery. Silver starts at ₹69,000, Gold at ₹1,39,000 and Platinum at ₹1,89,000; your final quote depends on your dates, hours and venue.'),
-    ('What is the difference between Silver, Gold and Platinum?', 'Silver (8 hours) adds a videographer and a highlights reel. Gold (10 hours) is our signature collection with two cinematographers, a cinematic wedding film, drone coverage and a 30-page premium album. Platinum (12–14 hours) is the complete story, with a cinematic film, a pre-wedding shoot and a 40-page luxury album.'),
+    ('What is the starting price for wedding photography with The Unposed Story?', 'Collections start at ₹35,000 with the Essential collection: 6 hours of coverage, one candid and one traditional photographer, 150–200 edited photos and an online gallery. Classic starts at ₹90,000 and Signature at ₹1,50,000; Complete Story is priced on request; your final quote depends on your dates, hours and venue.'),
+    ('What is the difference between Classic, Signature and Complete Story?', 'Classic (8 hours) adds a videographer and a highlights reel. Signature (10 hours) is our most-loved collection with two cinematographers, a cinematic wedding film, drone coverage and a 30-page premium album. Complete Story (12–14 hours) is the full celebration, with a cinematic film, a pre-wedding shoot and a 40-page luxury album.'),
     ('Can we customise a wedding package?', 'Yes. Every quote is tailored to your functions, dates, hours and venue, and you can add drone coverage, Instagram reels, extra albums, a makeup artist, costume styling or an extra location.'),
     ('Are travel and accommodation included?', 'There is no travel charge for weddings in Mumbai, Thane and Navi Mumbai. For weddings elsewhere, travel and stay are paid by the couple and listed clearly in your quotation.'),
     ('How do we confirm our wedding date?', 'WhatsApp +91 70452 78377 with your date and city. We confirm availability within 24 hours and send a detailed quotation; your date is reserved once the booking advance is received.'),
@@ -204,7 +204,7 @@ pkg_main = hero('Wedding Photography Packages in Mumbai', 'Collections designed 
     'Every wedding is different. Some are intimate, others bring together several days of traditions, family and celebration. Our collections balance candid photography, traditional coverage and cinematic films, and every quote is tailored to your day.',
     'royal-couple-portrait', 733, 1100, 'Bride and groom portrait in a royal palace-style set',
     '<a class="btn btn-dark" href="#collections">Compare collections</a><a class="btn btn-line" href="#enquire">Check your date</a>') + '\n' + \
-    glance('Wedding collections by The Unposed Story start at <b>₹35,000</b> (Essential, 6 hours) and include professional editing and an online gallery. Silver, Gold and Platinum add video, cinematic films, drone coverage and premium albums.',
+    glance('Wedding collections by The Unposed Story start at <b>₹35,000</b> (Essential, 6 hours) and include professional editing and an online gallery. Classic, Signature and Complete Story add video, cinematic films, drone coverage and premium albums.',
            [('Starting at', '₹35,000 (Essential, 6 hours)'), ('Coverage', '6 to 14 hours per day'),
             ('Every collection', 'Professional editing + online gallery'), ('Areas', 'Mumbai, Thane, Navi Mumbai, Pune & destination')]) + f'''
 <section class="sec" id="collections" aria-labelledby="pk-h">
@@ -219,9 +219,9 @@ pkg_main = hero('Wedding Photography Packages in Mumbai', 'Collections designed 
     {sec_head('Which one is right for you?', 'Choosing your <em>collection</em>', 'choose-h')}
     <div class="incl">
       <div class="incl-card"><h3>Essential</h3><p>An intimate ceremony or a single function, photographed candidly and traditionally in 6 hours.</p></div>
-      <div class="incl-card"><h3>Silver</h3><p>You want video too: a videographer and a highlights reel alongside two photographers.</p></div>
-      <div class="incl-card"><h3>Gold</h3><p>Our signature experience: a cinematic wedding film, drone coverage and a premium album.</p></div>
-      <div class="incl-card"><h3>Platinum</h3><p>The complete story across a long day, with a pre-wedding shoot and a luxury album.</p></div>
+      <div class="incl-card"><h3>Classic</h3><p>You want video too: a videographer and a highlights reel alongside two photographers.</p></div>
+      <div class="incl-card"><h3>Signature</h3><p>Our signature experience: a cinematic wedding film, drone coverage and a premium album.</p></div>
+      <div class="incl-card"><h3>Complete Story</h3><p>The complete story across a long day, with a pre-wedding shoot and a luxury album.</p></div>
       <div class="incl-card"><h3>Add-ons</h3><p>Drone coverage, Instagram reels, extra albums, makeup artist, costume styling and extra locations.</p></div>
       <div class="incl-card"><h3>Not sure?</h3><p>Tell us your functions and guest count on WhatsApp. Sandip will suggest the right coverage.</p></div>
     </div>
@@ -250,9 +250,9 @@ pkg_graph = [{'@type': 'Service', '@id': BASE + 'wedding-photography-packages/#s
               'areaServed': [{'@type': 'City', 'name': n} for n in ['Mumbai', 'Thane', 'Navi Mumbai', 'Pune']],
               'hasOfferCatalog': {'@type': 'OfferCatalog', 'name': 'Wedding collections', 'itemListElement': [
                   {'@type': 'Offer', 'name': 'Essential collection (6 hours)', 'price': '35000', 'priceCurrency': 'INR', 'description': '1 candid + 1 traditional photographer, 150–200 edited photos, online gallery'},
-                  {'@type': 'Offer', 'name': 'Silver collection (8 hours)', 'price': '69000', 'priceCurrency': 'INR', 'description': '2 photographers + 1 videographer, 250–300 edited photos, highlights reel'},
-                  {'@type': 'Offer', 'name': 'Gold collection (10 hours)', 'price': '139000', 'priceCurrency': 'INR', 'description': '2 photographers + 2 cinematographers, 400–500 edited photos, cinematic film, drone, 30-page album'},
-                  {'@type': 'Offer', 'name': 'Platinum collection (12–14 hours)', 'price': '189000', 'priceCurrency': 'INR', 'description': '2 photographers + 2 videographers, 600–700 edited photos, cinematic film, pre-wedding shoot, 40-page album'}]}},
+                  {'@type': 'Offer', 'name': 'Classic collection (8 hours)', 'price': '90000', 'priceCurrency': 'INR', 'description': '2 photographers + 1 videographer, 250–300 edited photos, highlights reel'},
+                  {'@type': 'Offer', 'name': 'Signature collection (10 hours)', 'price': '150000', 'priceCurrency': 'INR', 'description': '2 photographers + 2 cinematographers, 400–500 edited photos, cinematic film, drone, 30-page album'},
+                  {'@type': 'Offer', 'name': 'Complete Story collection (12–14 hours)', 'priceCurrency': 'INR', 'description': '2 photographers + 2 videographers, 600–700 edited photos, cinematic film, pre-wedding shoot, 40-page album'}]}},
              faq_ld(PKG_FAQ)]
 
 # ---------------------------------------------------------------- Portfolio
@@ -282,10 +282,10 @@ port_main = f'''<section class="blog-hero">
     {sec_head('Inside the portfolio', 'Four kinds of <em>stories</em>', 'inside-h')}
     <div class="incl">
       <div class="incl-card"><h3><a href="../wedding-photography/">Weddings</a></h3><p>Candid moments and complete traditional coverage of every ritual: the varmala, pheras, sindoor and the family around you. Sandip personally photographs every wedding, across Mumbai, Thane, Navi Mumbai, Pune and destination venues.</p></div>
-      <div class="incl-card"><h3><a href="../pre-wedding-shoot/">Pre-wedding shoots</a></h3><p>Relaxed sessions at beaches, heritage forts and golden-hour spots around Mumbai, with gentle direction instead of stiff poses. Pre-wedding shoots start from ₹15,000, or are included in Platinum.</p></div>
+      <div class="incl-card"><h3><a href="../pre-wedding-shoot/">Pre-wedding shoots</a></h3><p>Relaxed sessions at beaches, heritage forts and golden-hour spots around Mumbai, with gentle direction instead of stiff poses. Pre-wedding shoots start from ₹15,000, or are included in Complete Story.</p></div>
       <div class="incl-card"><h3><a href="../haldi-bridal-photography/">Haldi &amp; mehendi</a></h3><p>The colour, the laughter and the teasing: haldi, mehendi and sangeet photographed as they happen, along with the elders, cousins and family groups.</p></div>
       <div class="incl-card"><h3><a href="../haldi-bridal-photography/">Bridal portraits</a></h3><p>Calm, comfortable portraits in soft light that bring out the bride’s jewellery, outfit and personality, with no forced smiles.</p></div>
-      <div class="incl-card"><h3><a href="../cinematic-wedding-films/">Wedding films</a></h3><p>Teasers, cinematic highlight films, full event videos and Instagram reels, with drone coverage in the Gold collection.</p></div>
+      <div class="incl-card"><h3><a href="../cinematic-wedding-films/">Wedding films</a></h3><p>Teasers, cinematic highlight films, full event videos and Instagram reels, with drone coverage in the Signature collection.</p></div>
       <div class="incl-card"><h3>Your full gallery</h3><p>Every couple receives edited photos in an online gallery to share with family, delivered within 2 months at the most.</p></div>
     </div>
   </div>
@@ -346,27 +346,27 @@ rev_graph = [{'@type': 'WebPage', '@id': BASE + 'reviews/#page', 'url': BASE + '
 # ---------------------------------------------------------------- FAQ
 FAQ_GROUPS = [
     ('About us', 'about', [
-        ('Who is Sandip Lade?', 'Sandip Lade is the founder and lead photographer of The Unposed Story, a Mumbai-based wedding photography and cinematic films studio. <a href="../about-sandip-lade/">Read his story</a>.'),
+        ('Who is Sandip Lade?', 'Sandip Lade is the founder and lead photographer of The Unposed Story, a wedding photography and cinematic films studio based in Kharghar, Navi Mumbai. <a href="../about-sandip-lade/">Read his story</a>.'),
         ('Where is The Unposed Story based?', 'In Mumbai, Maharashtra. We photograph weddings across Mumbai, Thane, Navi Mumbai and Pune, and travel across India for destination weddings.'),
         ('Does Sandip Lade photograph every wedding himself?', 'Yes. Sandip personally shoots every wedding and pre-wedding shoot, with his team alongside him depending on the collection.'),
         ('What makes The Unposed Story different?', 'We focus on genuine emotions instead of forced poses. The aim is to preserve the moments you will want to relive years later, not just document how the day looked.'),
         ('How do we book The Unposed Story?', 'WhatsApp Sandip on +91 70452 78377 or send the <a href="../contact/">enquiry form</a> with your date, venue and functions. We reply within 24 hours.')]),
     ('Wedding photography', 'wedding', [
         ('What is the difference between candid and traditional wedding photography?', 'Traditional photography covers the rituals, the stage and posed family groups. Candid photography captures natural moments, reactions and emotions as they happen. Every collection includes both.'),
-        ('How much does a wedding photographer cost in Mumbai?', 'With The Unposed Story, collections start at ₹35,000 for the Essential collection (6 hours). Silver starts at ₹69,000, Gold at ₹1,39,000 and Platinum at ₹1,89,000. <a href="../wedding-photography-packages/">See all packages</a>.'),
+        ('How much does a wedding photographer cost in Mumbai?', 'With The Unposed Story, collections start at ₹35,000 for the Essential collection (6 hours). Classic starts at ₹90,000 and Signature at ₹1,50,000; Complete Story is priced on request. <a href="../wedding-photography-packages/">See all packages</a>.'),
         ('How long does delivery take?', 'Final edited photos, films and albums are delivered within 2 months at the most.'),
-        ('How many edited photos will we receive?', '150–200 in Essential, 250–300 in Silver, 400–500 in Gold and 600–700 in Platinum, plus a complete raw image backup.'),
+        ('How many edited photos will we receive?', '150–200 in Essential, 250–300 in Classic, 400–500 in Signature and 600–700 in Complete Story, plus a complete raw image backup.'),
         ('Can you photograph several wedding functions?', 'Yes. Haldi, mehendi, sangeet, the wedding and the reception are each listed in your quotation with their date, venue and timing.'),
-        ('Do you provide wedding albums?', 'Gold includes a 30-page premium album and Platinum a 40-page luxury album. Extra albums can be added to any collection.'),
+        ('Do you provide wedding albums?', 'Signature includes a 30-page premium album and Complete Story a 40-page luxury album. Extra albums can be added to any collection.'),
         ('How early should we book a wedding photographer?', 'For peak-season dates, about 3 months ahead. If your date is sooner, message us and we’ll tell you honestly whether we’re available.')]),
     ('Pre-wedding shoots', 'prewedding', [
         ('What are the best pre-wedding shoot locations in Mumbai?', 'Marine Drive, Bandra Bandstand and Bandra Fort, Worli Sea Face, Juhu Beach and the Fort–Kala Ghoda heritage area, plus day trips to Lonavala, Karnala or Alibaug. <a href="../blog/">Read our location guide</a>.'),
-        ('How much does a pre-wedding shoot cost?', 'Pre-wedding shoots start from ₹15,000 for photography or ₹35,000 with a film, and one is included in the Platinum collection. Share your date and locations on WhatsApp for an exact quote.'),
+        ('How much does a pre-wedding shoot cost?', 'Pre-wedding shoots start from ₹15,000 for photography or ₹35,000 with a film, and one is included in the Complete Story collection. Share your date and locations on WhatsApp for an exact quote.'),
         ('We are camera-shy. Will the shoot still work?', 'Yes. Our style is candid: simple prompts and real moments, never stiff poses.'),
         ('Can you arrange makeup, styling or a second location?', 'Yes. A makeup artist, costume styling and an extra location are available as add-ons.')]),
     ('Cinematic wedding films', 'films', [
         ('What is included in your wedding films?', 'Depending on the collection: a cinematic teaser, a highlight film, a full traditional event video and Instagram reels. <a href="../cinematic-wedding-films/">See wedding films</a>.'),
-        ('Is drone coverage available?', 'Yes. Drone coverage is included in Gold and can be added to other collections.'),
+        ('Is drone coverage available?', 'Yes. Drone coverage is included in Signature and can be added to other collections.'),
         ('How are the final films delivered?', 'Within 2 months at the most, through a Google Drive link and a USB pen drive.')]),
     ('Haldi, mehendi & bridal', 'haldi', [
         ('Do you photograph haldi and mehendi ceremonies?', 'Yes, candidly, with all the colour and laughter, plus traditional coverage of family and rituals.'),
@@ -405,7 +405,7 @@ contact_main = f'''<section class="blog-hero">
       <a href="{IG}" target="_blank" rel="noopener"><small>Instagram</small><b>@theunposedstory</b></a>
       <a href="{FB}" target="_blank" rel="noopener"><small>Facebook</small>The Unposed Story</a>
     </div>
-    <p class="contact-area">Based in <b>Mumbai, Maharashtra</b> · Weddings across Mumbai, Thane, Navi Mumbai, Pune and destination weddings in India.</p>
+    <p class="contact-area">Based in <b>Kharghar, Navi Mumbai</b> · Weddings across <a class="link" href="../wedding-photographer-navi-mumbai/">Navi Mumbai</a>, Mumbai, Thane, Pune and destination weddings in India.</p>
   </div>
 </section>
 <section class="sec map-sec" aria-labelledby="map-h" style="padding-top:0">
@@ -422,13 +422,117 @@ contact_graph = [{'@type': 'ContactPage', '@id': BASE + 'contact/#page', 'url': 
                  dict(BIZ_REF, contactPoint={'@type': 'ContactPoint', 'telephone': '+91-70452-78377', 'contactType': 'customer service',
                                              'email': 'weddings.theunposedstory@gmail.com', 'areaServed': 'IN', 'availableLanguage': ['English', 'Hindi', 'Marathi']})]
 
+# ---------------------------------------------------------------- Navi Mumbai & Kharghar landing page
+NM_AREAS = ['Kharghar', 'CBD Belapur', 'Nerul', 'Seawoods', 'Vashi', 'Sanpada', 'Kopar Khairane', 'Airoli', 'Ghansoli', 'Panvel', 'Kamothe']
+NM_FAQ = [
+    ('How much does a candid wedding photographer cost in Navi Mumbai?', 'With The Unposed Story, candid wedding photography in Navi Mumbai starts at ₹35,000 for the Essential collection: 6 hours, one candid and one traditional photographer, 150–200 edited photos and an online gallery. Classic starts at ₹90,000 and Signature at ₹1,50,000; Complete Story is priced on request.'),
+    ('Do you cover weddings in Kharghar and across Navi Mumbai?', 'Yes. The Unposed Story is based in Kharghar and photographs weddings across Belapur, Nerul, Vashi, Panvel and the rest of Navi Mumbai, as well as Mumbai, Thane and Pune, and travels across India for destination weddings. There is no travel charge within Navi Mumbai, Mumbai and Thane.'),
+    ('Will Sandip photograph our wedding himself?', 'Yes. Sandip Lade personally shoots every wedding and pre-wedding we take on, with his team alongside him depending on your collection. The photographer whose work you booked is the photographer who shows up.'),
+    ('Do you shoot Marathi and Maharashtrian weddings?', 'Yes: haldi, mehendi, sangeet, varmala, kanyadaan, mangalsutra, reception and vidaai. We know the rituals and the moments inside them, and we cover candid emotions along with the essential family photographs.'),
+    ('How much does a pre-wedding shoot cost in Navi Mumbai and Mumbai?', 'Pre-wedding shoots start from ₹15,000 for photography, or ₹35,000 with a pre-wedding film, depending on hours, locations and outfit changes. A pre-wedding shoot is included in the Complete Story collection.'),
+    ('Is drone coverage included?', 'Drone aerial coverage is included in the Signature collection and available as an add-on with other collections, subject to venue and local permissions.'),
+    ('How long does delivery take?', 'Final edited photos, films and albums are delivered within 2 months at the most, with an online gallery that is easy to share with family.'),
+    ('How do we book The Unposed Story for our Navi Mumbai wedding?', 'Send your wedding date, venue and city on WhatsApp to +91 70452 78377 or through the enquiry form. We reply within 24 hours to confirm availability and set up a consultation call. Peak November to February dates book early, so enquire as soon as your venue is fixed.'),
+]
+_nm_figs = [re.sub(r'(src|srcset|data-full)="assets/', r'\1="../assets/', fg).replace(', assets/', ', ../assets/')
+            for fg in re.findall(r'<figure class="g-item" data-cat="(?:wedding|haldi)">.*?</figure>', home, re.S)][:6]
+nm_main = hero('The Unposed Story · Navi Mumbai weddings & films', 'Candid wedding photographer <em>in Navi Mumbai</em>',
+    'We don’t direct your day, we notice it. The nervous smile before the varmala, your mother’s hands fixing your saree, the laugh nobody planned. Photographed and filmed across Kharghar and Navi Mumbai the way it really felt.',
+    'wedding-couple-varmala', 1100, 733, 'Bride and groom smiling after the varmala, candid wedding photography by The Unposed Story',
+    f'<a class="btn btn-dark" href="{WA_MSG}" target="_blank" rel="noopener">Check your date on WhatsApp</a><a class="btn btn-line" href="#collections">See collections</a>') + '\n' + \
+    glance('<span class="tn">The Unposed Story</span> is a candid wedding photography and cinematic films studio based in Kharghar, Navi Mumbai, founded by lead photographer Sandip Lade. We photograph weddings across Navi Mumbai, Mumbai, Thane and Pune. Collections start at <b>₹35,000</b>, Sandip personally shoots every wedding, and the studio is rated 4.9 on Google with 50+ weddings captured.',
+           [('Based in', 'Kharghar, Navi Mumbai'), ('Starting at', '₹35,000 (Essential, 6 hours)'),
+            ('Travel', 'No charge in Navi Mumbai, Mumbai & Thane'), ('Delivery', 'Within 2 months')]) + f'''
+<section class="sec" aria-labelledby="why-h">
+  <div class="wrap">
+    {sec_head('Why candid, why us', 'Real moments. <em>Never posed.</em>', 'why-h', '<p class="lead">If you are searching for a wedding photographer in Kharghar or anywhere in Navi Mumbai, you are probably comparing portfolios, prices and reviews. This page gives you all three honestly.</p>')}
+    <div class="incl">
+      <div class="incl-card"><h3>Sandip shoots your wedding himself</h3><p>Not a random team member. The photographer whose work you saw is the photographer who shows up, with his team alongside him depending on your collection.</p></div>
+      <div class="incl-card"><h3>Candid + traditional, together</h3><p>Real emotions and the family and ritual photographs your parents will frame. You never have to choose.</p></div>
+      <div class="incl-card"><h3>Photo + film, one team</h3><p>Cinematic wedding films, highlights reels and drone coverage without coordinating three different vendors.</p></div>
+      <div class="incl-card"><h3>Clear starting prices</h3><p>No “DM for price”. Collections from ₹35,000 are listed below; your final quote depends only on dates, hours and venue.</p></div>
+      <div class="incl-card"><h3>Fast, honest replies</h3><p>Send your date and city on WhatsApp and we reply within 24 hours.</p></div>
+      <div class="incl-card"><h3>Delivered within 2 months</h3><p>Hand-edited photos in an online gallery, plus your film and album as per your collection.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="area-h" style="padding-top:0">
+  <div class="wrap">
+    {sec_head('Areas we cover', 'Across <em>Navi Mumbai</em> and beyond', 'area-h', '<p class="lead">We photograph weddings, engagements, haldi, mehendi, sangeet and receptions across Navi Mumbai, including ' + ', '.join(NM_AREAS[:-1]) + ' and ' + NM_AREAS[-1] + ', as well as Mumbai, Thane and Pune, and destination weddings across India. Banquet hall, lawn, hotel, society hall or your family home: the venue changes, the moments don’t.</p>')}
+    <div class="bchips">{''.join(f'<span class="bchip">{a}</span>' for a in NM_AREAS)}</div>
+  </div>
+</section>
+
+<section class="sec" id="work" aria-labelledby="work-h" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head"><div><span class="eyebrow">Recent work</span><h2 class="h2" id="work-h">Weddings, <em>unposed</em></h2></div>
+      <a class="link" href="../wedding-photography-portfolio/">See the full portfolio →</a></div>
+    <div class="gallery" data-only="wedding haldi">
+{chr(10).join(_nm_figs)}
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="collections" aria-labelledby="pk-h">
+  <div class="wrap">
+    {sec_head('Collections & prices', 'Wedding collections <em>from ₹35,000</em>', 'pk-h', '<p class="lead">Every collection includes professional editing and online gallery delivery. Send your dates, hours and venue on WhatsApp for an exact quote within 24 hours. <a class="link" href="../wedding-photography-packages/">Compare collections in detail →</a></p>')}
+    {PKG_GRID}
+  </div>
+</section>
+
+{blog_links.cards('../', blog_links.pick(('cost', 'price', 'choose', 'navi')), heading='Planning your <em>wedding</em>', hid='read-h')}
+
+<section class="sec process" aria-labelledby="pr-h">
+  <div class="wrap">
+    {sec_head('How it works', 'From hello to <em>heirloom</em>', 'pr-h', '<p class="lead">Peak wedding dates from November to February book early in Navi Mumbai. If your venue is fixed, check your date now.</p>')}
+    {STEPS}
+  </div>
+</section>
+
+<section class="sec reviews" aria-labelledby="rv-h">
+  <div class="wrap">
+    {sec_head('Loved by our couples', 'What couples <em>say</em>', 'rv-h')}
+    <div class="rv-grid">{''.join(REVIEWS[:3])}</div>
+    <div class="cta-row rv-cta"><a class="btn btn-dark" href="{GBP}" target="_blank" rel="noopener">Read all reviews on Google</a><a class="btn btn-line" href="../reviews/">See more reviews</a></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="fd-h" style="padding-top:0">
+  <div class="wrap">
+    <div class="founder">
+      <img src="../assets/img/sandip-avatar.webp" width="96" height="96" alt="Sandip Lade, founder and lead wedding photographer of The Unposed Story, Navi Mumbai" loading="lazy">
+      <div>
+        <span class="eyebrow">Meet your photographer</span>
+        <h2 id="fd-h">Sandip Lade <small>Founder &amp; Lead Photographer · <span class="tn">The Unposed Story</span>, Kharghar</small></h2>
+        <p>I believe every wedding holds a universe of emotion: the nervous excitement before the mandap, the tearful embrace with parents, the stolen glances between two people beginning their forever. After six years behind the camera and more than 50 weddings, I still shoot every wedding myself.</p>
+        <a class="link" href="../about-sandip-lade/">Read Sandip’s story →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec faq" aria-labelledby="faq-h">
+  <div class="wrap faq-grid">
+    <div><span class="eyebrow">Navi Mumbai weddings</span><h2 class="h2" id="faq-h">Questions <em>couples ask</em></h2>
+      <p class="lead" style="margin-top:18px">More questions? See all <a class="link" href="../frequently-asked-questions/">FAQs</a> or WhatsApp Sandip.</p></div>
+    <div>{faq_html(NM_FAQ)}</div>
+  </div>
+</section>
+''' + ENQUIRY
+nm_graph = [{'@type': 'Service', '@id': BASE + 'wedding-photographer-navi-mumbai/#service', 'name': 'Candid wedding photography in Navi Mumbai & Kharghar',
+             'serviceType': 'Wedding photography', 'provider': BIZ_REF, 'url': BASE + 'wedding-photographer-navi-mumbai/',
+             'areaServed': [{'@type': 'City', 'name': n} for n in ['Navi Mumbai', 'Kharghar', 'Mumbai', 'Thane', 'Pune']],
+             'offers': {'@type': 'Offer', 'price': '35000', 'priceCurrency': 'INR', 'description': 'Wedding collections from ₹35,000 (Essential, 6 hours)'}},
+            faq_ld(NM_FAQ)]
+
 NEW_PAGES = [
     ('about-sandip-lade', 'Sandip Lade, Wedding Photographer | The Unposed Story',
      'Meet Sandip Lade, founder of The Unposed Story, Mumbai: his personal journey, his candid wedding photography style and his promise to keep how your day felt.',
      'The Story Behind the Lens – Sandip Lade', 'A journey that began with missing wedding memories and became a passion for preserving the emotions that matter most.',
      'sandip.jpg', 'Sandip Lade, founder of The Unposed Story', 'About Sandip', about_main, about_graph, 'profile', ''),
     ('wedding-photography-packages', 'Wedding Photography Packages in Mumbai | The Unposed Story',
-     'Wedding photography packages in Mumbai from ₹35,000. Compare Essential, Silver, Gold and Platinum: candid photography, cinematic films, drone and albums.',
+     'Wedding photography packages in Mumbai from ₹35,000. Compare Essential, Classic, Signature and Complete Story: candid photos, films, drone and albums.',
      'Find the Wedding Collection That Tells Your Story', 'Photography and cinematic film collections for celebrations of every size, from ₹35,000.',
      'royal-couple-portrait.webp', 'Bride and groom portrait by The Unposed Story', 'Packages', pkg_main, pkg_graph, 'website', PKG_SCRIPT),
     ('wedding-photography-portfolio', 'Wedding Photography Portfolio Mumbai | The Unposed Story',
@@ -443,6 +547,10 @@ NEW_PAGES = [
      'Answers about The Unposed Story and Sandip Lade: wedding photography prices in Mumbai, candid vs traditional, pre-wedding shoots, films and booking.',
      'Wedding Photography Questions, Answered | The Unposed Story', 'Prices, packages, pre-wedding shoots, films and booking: everything couples ask Sandip Lade.',
      'hero-couple-sunset.webp', 'The Unposed Story wedding photography', 'FAQ', faq_main, faq_graph, 'website', ''),
+    ('wedding-photographer-navi-mumbai', 'Candid Wedding Photographer in Navi Mumbai & Kharghar',
+     'Candid wedding photography and films in Navi Mumbai & Kharghar by Sandip Lade, The Unposed Story. From ₹35,000, 50+ weddings, 4.9 on Google.',
+     'Candid Wedding Photographer in Navi Mumbai | The Unposed Story', 'Real moments, never posed. Wedding photography and cinematic films across Kharghar, Navi Mumbai, Mumbai, Thane and Pune. Collections from ₹35,000.',
+     'wedding-couple-varmala.webp', 'Bride and groom smiling after the varmala, The Unposed Story', 'Navi Mumbai', nm_main, nm_graph, 'website', PKG_SCRIPT),
     ('contact', 'Contact The Unposed Story | Wedding Photographer Mumbai',
      'Contact Sandip Lade at The Unposed Story: WhatsApp or call +91 70452 78377. Candid wedding photography and films in Mumbai, Thane, Navi Mumbai and Pune.',
      'Let’s Talk About Your Wedding | The Unposed Story', 'WhatsApp, call or email Sandip Lade for wedding photography and films in Mumbai and beyond.',
