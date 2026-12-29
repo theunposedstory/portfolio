@@ -543,6 +543,7 @@ a.bchip{display:inline-flex;align-items:center}
 .anchor-alias{display:block;position:relative;top:-90px;visibility:hidden}
 @media (max-width:720px){
   .hero .arch{aspect-ratio:auto;height:min(30vh,260px)}
+  .hero .arch img{object-position:50% 16%}
   .hero-grid>div:first-child{display:flex;flex-direction:column}
   .hero h1{order:1}
   .hero .cta-row{order:2;margin-top:16px}
