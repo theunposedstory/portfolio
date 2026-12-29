@@ -143,6 +143,13 @@ November 2026 redesign so future work keeps them (or changes them on purpose).
 - Sitemap lastmod is honest: build_sitemap.py stores a content hash per page in `docs/tools/lastmod.json` and only moves
   a page's date when its content really changes (commit that file). Blog post dates come from the post's modified date.
   Google ignores IndexNow and the Indexing API is only for jobs/livestreams: rely on sitemaps + internal links.
+- Auto-rebuild: `.github/workflows/blog-rebuild.yml` runs the full build order whenever blog/** changes on main (dashboard
+  publish) and commits the result, so new posts reach sitemap.xml and the journal links within a few minutes.
+- Slug moves: `_redirects` (Cloudflare static assets) holds real 301s. The pre-wedding post moved to
+  /blog/best-pre-wedding-shoot-locations-in-mumbai/ (old truncated slug 301s; a redirect stub stays at the old path).
+- Cost guide /blog/wedding-photography-cost-in-mumbai-and-navi-mumbai/ was published from the repo (rendered with blog.js),
+  NOT via the dashboard: the owner must add it to the Blog sheet with the same slug (and change the pre-wedding post's
+  slug there) or the next dashboard publish rebuilds blog/index, blog/sitemap and feed without it.
 - Empty blog listing is `noindex` until the first post is published.
 - Internal links to posts: `docs/tools/blog_links.py` reads published posts from blog/*/index.html and writes a
   "From the journal" block on the homepage (between <!--JOURNAL-START/END--> markers), on each service page (most

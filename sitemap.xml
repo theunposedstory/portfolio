@@ -41,6 +41,7 @@
     <image:image><image:loc>https://portfolio.theunposedstory.workers.dev/assets/img/beach-session-white-lift.webp</image:loc></image:image>
     <image:image><image:loc>https://portfolio.theunposedstory.workers.dev/assets/img/prewedding-couple-walking-beach.webp</image:loc></image:image>
     <image:image><image:loc>https://portfolio.theunposedstory.workers.dev/assets/img/prewedding-sunflower-beach.webp</image:loc></image:image>
+    <image:image><image:loc>https://portfolio.theunposedstory.workers.dev/assets/img/wedding-couple-varmala.webp</image:loc></image:image>
     <image:image><image:loc>https://portfolio.theunposedstory.workers.dev/assets/img/sandip-avatar.webp</image:loc></image:image>
   </url>
   <url>
@@ -59,6 +60,7 @@
     <image:image><image:loc>https://portfolio.theunposedstory.workers.dev/assets/img/bride-outdoor-portrait.webp</image:loc></image:image>
     <image:image><image:loc>https://portfolio.theunposedstory.workers.dev/assets/img/haldi-moments.webp</image:loc></image:image>
     <image:image><image:loc>https://portfolio.theunposedstory.workers.dev/assets/img/bride-celebration-portrait.webp</image:loc></image:image>
+    <image:image><image:loc>https://portfolio.theunposedstory.workers.dev/assets/img/wedding-couple-varmala.webp</image:loc></image:image>
     <image:image><image:loc>https://portfolio.theunposedstory.workers.dev/assets/img/sandip-avatar.webp</image:loc></image:image>
   </url>
   <url>
@@ -68,6 +70,7 @@
   <url>
     <loc>https://portfolio.theunposedstory.workers.dev/wedding-photography-packages/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority>
     <image:image><image:loc>https://portfolio.theunposedstory.workers.dev/assets/img/royal-couple-portrait.webp</image:loc></image:image>
+    <image:image><image:loc>https://portfolio.theunposedstory.workers.dev/assets/img/wedding-couple-varmala.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://portfolio.theunposedstory.workers.dev/wedding-photography-portfolio/</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority>
@@ -106,8 +109,9 @@
     <image:image><image:loc>https://portfolio.theunposedstory.workers.dev/assets/img/haldi-moments.webp</image:loc></image:image>
     <image:image><image:loc>https://portfolio.theunposedstory.workers.dev/assets/img/sandip-avatar.webp</image:loc></image:image>
   </url>
-  <url><loc>https://portfolio.theunposedstory.workers.dev/blog/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://portfolio.theunposedstory.workers.dev/blog/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://portfolio.theunposedstory.workers.dev/blog/wedding-photography-cost-in-mumbai-and-navi-mumbai/</loc><lastmod>2026-12-29</lastmod><image:image><image:loc>https://portfolio.theunposedstory.workers.dev/assets/img/wedding-couple-varmala.webp</image:loc></image:image></url>
   <url><loc>https://portfolio.theunposedstory.workers.dev/blog/the-story-behind-the-unposed-story-why-i-photograph-weddings-this-way/</loc><lastmod>2026-12-26</lastmod><image:image><image:loc>https://portfolio.theunposedstory.workers.dev/assets/blog/the-unposed-story-uomb.webp</image:loc></image:image></url>
   <url><loc>https://portfolio.theunposedstory.workers.dev/blog/how-to-choose-a-wedding-photographer-in-mumbai/</loc><lastmod>2026-11-27</lastmod><image:image><image:loc>https://portfolio.theunposedstory.workers.dev/assets/blog/bride-and-groom-portrait-by-a-mumbai-wedding-photographer-th-wrp8.webp</image:loc></image:image></url>
-  <url><loc>https://portfolio.theunposedstory.workers.dev/blog/best-pre-wedding-shoot-locations-in-mumbai-and-near-mumbai-a-photographer-s-guid/</loc><lastmod>2026-11-21</lastmod><image:image><image:loc>https://portfolio.theunposedstory.workers.dev/assets/blog/best-pre-wedding-shoot-locations-in-mumbai-and-near-mumbai-a-fwi2.webp</image:loc></image:image></url>
+  <url><loc>https://portfolio.theunposedstory.workers.dev/blog/best-pre-wedding-shoot-locations-in-mumbai/</loc><lastmod>2026-11-21</lastmod><image:image><image:loc>https://portfolio.theunposedstory.workers.dev/assets/blog/best-pre-wedding-shoot-locations-in-mumbai-and-near-mumbai-a-fwi2.webp</image:loc></image:image></url>
 </urlset>

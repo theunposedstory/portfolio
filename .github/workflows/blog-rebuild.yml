@@ -1,0 +1,35 @@
+# When a blog post is published, unpublished or renamed from the dashboard (Apps Script commits to blog/**),
+# rebuild the site so the new post is in sitemap.xml, the homepage/service-page "From the journal" links and llms.txt-free pages.
+# Commits made with GITHUB_TOKEN do not trigger this workflow again, so there is no loop.
+name: Rebuild after blog publish
+on:
+  push:
+    branches: [main]
+    paths: ['blog/**']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: { group: blog-rebuild, cancel-in-progress: false }
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Build pages, links and sitemap
+        run: |
+          python3 docs/tools/build_service_pages.py
+          python3 docs/tools/build_pages.py
+          python3 docs/tools/stamp_assets.py
+          python3 docs/tools/stamp_assets.py
+          python3 docs/tools/build_sitemap.py
+          git checkout -- docs/tools/__pycache__/ 2>/dev/null || true
+      - name: Commit if anything changed
+        run: |
+          git config user.name "site-rebuild-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet && { echo "Nothing to update"; exit 0; }
+          git commit -m "Auto-rebuild after blog publish: sitemap + journal links"
+          git push
