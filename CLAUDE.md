@@ -174,7 +174,9 @@ November 2026 redesign so future work keeps them (or changes them on purpose).
 - Dashboard **Reels** tab (`/quote/#reels`, quote/reels.js): owner pastes reel links, reorders, "Publish to website" commits
   `blog/reels/index.html` (noindex redirect page holding the list as JSON `#reels-data`) via the existing blogCommit action,
   so no Apps Script change was needed. Reels are cropped to the video only (`.reel-frame`: iframe shifted up 55px to hide
-  Instagram's profile bar; likes/comments cut off); landscape reels have `wide:true` (dashboard tick-box) and sit 16:9 on a dark card. That push runs blog-rebuild.yml; reels.py `current()` reads the file (REELS is the fallback).
+  Instagram's profile bar; likes/comments cut off); landscape reels have `wide:true` (dashboard tick-box) and sit 16:9 on a dark card.
+- Speed: reel iframes use `data-src` and site.js loads each only when it is ~200px from the screen. site.js also runs the
+  gallery/reviews Apps Script fetches after page load when idle, and skips them while the local cache is fresh (20 min / 6 h). That push runs blog-rebuild.yml; reels.py `current()` reads the file (REELS is the fallback).
 
 ## Live Google reviews (Dec 2026)
 - FREE route (owner's choice): sheet tab "Google Reviews" (Date | Name | Stars | Review | Show Yes/No; H1 rating, H2 count),

@@ -2,6 +2,7 @@
 (function(){
   var WA_NUMBER='917045278377';
   var WA_ICON='<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.6-.1 1.1Z"/></svg>';
+  function later(fn){var go=function(){(window.requestIdleCallback||function(f){setTimeout(f,300);})(fn,{timeout:3000});};if(document.readyState==='complete')go();else window.addEventListener('load',go);}
   var SCRIPT_URL='https://script.google.com/macros/s/AKfycbxP-3ltz0mBmBnDnUFkeQ4KlkK_xcUX2dJFTFVVB-EA2caPNK7STnhctf4Tt08qNO9iew/exec';
 
   // Header border on scroll
@@ -53,11 +54,12 @@
   }
   if(gallery){
     try{renderUploads(JSON.parse(localStorage.getItem('tus_gal')||'null'));}catch(e){}
-    fetch(SCRIPT_URL+'?action=gallery').then(function(r){return r.json();}).then(function(d){
+    var galT=+(localStorage.getItem('tus_gal_t')||0);
+    if(Date.now()-galT>20*6e4)later(function(){fetch(SCRIPT_URL+'?action=gallery').then(function(r){return r.json();}).then(function(d){
       if(!d||!d.ok)return;
-      try{localStorage.setItem('tus_gal',JSON.stringify(d.items));}catch(e){}
+      try{localStorage.setItem('tus_gal',JSON.stringify(d.items));localStorage.setItem('tus_gal_t',String(Date.now()));}catch(e){}
       renderUploads(d.items);
-    }).catch(function(){});
+    }).catch(function(){})});
   }
 
   // Lightbox (finds photos at open time, so uploaded ones are included)
@@ -108,12 +110,12 @@
     rvBox.querySelectorAll('.rv-card:not(.live)').forEach(function(el){el.hidden=true;});
   }
   if(document.querySelector('.rating, .rating-line')){
-    try{var c=JSON.parse(localStorage.getItem('tus_rv')||'null');if(c&&Date.now()-c.t<6*36e5)renderReviews(c.d);}catch(e){}
-    fetch(SCRIPT_URL+'?action=reviews').then(function(r){return r.json();}).then(function(d){
+    var rvFresh=false;try{var c=JSON.parse(localStorage.getItem('tus_rv')||'null');if(c&&Date.now()-c.t<6*36e5){renderReviews(c.d);rvFresh=true;}}catch(e){}
+    if(!rvFresh)later(function(){fetch(SCRIPT_URL+'?action=reviews').then(function(r){return r.json();}).then(function(d){
       if(!d||!d.ok)return;
       try{localStorage.setItem('tus_rv',JSON.stringify({t:Date.now(),d:d}));}catch(e){}
       renderReviews(d);
-    }).catch(function(){});
+    }).catch(function(){})});
   }
 
   var track=document.querySelector('.rv-track');
@@ -123,6 +125,14 @@
       track.scrollBy({left:b.dataset.rv==='next'?step:-step,behavior:'smooth'});
     });
   });
+
+  // Instagram reels: load each player only when it is close to the screen (saves ~0.5–1 MB per reel on first load)
+  var igs=document.querySelectorAll('iframe[data-src]');
+  if(igs.length){
+    var loadIg=function(f){if(f.dataset.src){f.src=f.dataset.src;f.removeAttribute('data-src');}};
+    if('IntersectionObserver' in window){var igo=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){loadIg(e.target);igo.unobserve(e.target);}});},{rootMargin:'200px 0px'});igs.forEach(function(f){igo.observe(f);});}
+    else igs.forEach(loadIg);
+  }
 
   // Reveal on scroll
   if('IntersectionObserver' in window){

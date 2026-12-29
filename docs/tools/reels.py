@@ -45,8 +45,8 @@ def html(limit=3, eyebrow='On Instagram', title='Watch our <em>reels</em>'):
     # .reel-frame is 4:5 like Instagram's player; landscape reels ("wide") sit centred at 16:9 on a dark card.
     cards = ''.join(
         f'<div class="reel"><div class="reel-frame{" wide" if wide else ""}"><div class="reel-crop">'
-        f'<iframe src="https://www.instagram.com/reel/{i}/embed/" title="Wedding reel by The Unposed Story on Instagram" '
-        f'loading="lazy" scrolling="no" allow="autoplay; encrypted-media; picture-in-picture; clipboard-write" referrerpolicy="strict-origin-when-cross-origin"></iframe>'
+        f'<iframe data-src="https://www.instagram.com/reel/{i}/embed/" title="Wedding reel by The Unposed Story on Instagram" '
+        f'scrolling="no" allow="autoplay; encrypted-media; picture-in-picture; clipboard-write" referrerpolicy="strict-origin-when-cross-origin"></iframe>'
         f'</div></div><a class="link" href="https://www.instagram.com/reel/{i}/" target="_blank" rel="noopener">Watch on Instagram →</a></div>'
         for i, wide in ids)
     follow = (f'<div class="reel-follow-row"><a class="btn btn-dark" href="{PROFILE}" target="_blank" rel="noopener">{IG_ICON} Follow @theunposedstory</a></div>')

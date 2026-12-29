@@ -690,3 +690,7 @@ body:has(.lb.open) .mbar, body:has(.lb.open) .fab{display:none}
   .reel{flex:0 0 78%;scroll-snap-align:center}
   .reel-follow{min-height:420px}
 }
+/* tighter gap: reels follow a gallery section */
+.sec + .reels{padding-top:0}
+.sec:has(+ .reels){padding-bottom:clamp(40px,5vw,64px)}
+.reels{padding-bottom:clamp(56px,7vw,96px)}
