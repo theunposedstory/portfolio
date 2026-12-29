@@ -659,6 +659,100 @@ function rebuildAll() {
   }).then(function (r) { busy(false); toast(r.ok ? 'All posts rebuilt. Live in about a minute.' : (r.error || 'Rebuild failed'), 4500); })
     .catch(function (e) { busy(false); if (e.message !== 'expired') toast('Rebuild failed: ' + e.message, 4500); });
 }
+/* One-click "Sync posts from website": brings the Blog sheet in line with what is live on the site.
+ * 1) a post whose live address now redirects (slug changed on the site) gets the new slug, then is re-published there;
+ * 2) a live post that is not in the sheet yet (published outside the dashboard) is imported and published from here.
+ * Uses only blogList/blogGet/blogSave/blogPublish, so no Apps Script change is needed. */
+function unrender(html) {                       // turn a rendered post body back into editor HTML
+  var d = document.createElement('div'); d.innerHTML = html || '';
+  $$('img', d).forEach(function (im) {
+    var src = (im.getAttribute('src') || '').replace(/^(\.\.\/)+/, '/');
+    im.setAttribute('src', src);
+    ['srcset', 'sizes', 'loading', 'decoding'].forEach(function (k) { im.removeAttribute(k); });
+  });
+  $$('a', d).forEach(function (a) {
+    var h = a.getAttribute('href') || '';
+    if (/^(\.\.\/)+/.test(h)) a.setAttribute('href', h.replace(/^(\.\.\/)+/, '/'));
+    if (/^https?:/i.test(h)) { a.removeAttribute('target'); a.removeAttribute('rel'); }
+  });
+  $$('h2', d).forEach(function (h) { h.removeAttribute('id'); });
+  return d.innerHTML.trim();
+}
+function fromPage(slug, t) {                    // read a live post page into a post object
+  var d = new DOMParser().parseFromString(t, 'text/html');
+  var g = JSON.parse((d.querySelector('script[type="application/ld+json"]') || {}).textContent || '{}')['@graph'] || [];
+  var art = g.filter(function (n) { return n['@type'] === 'BlogPosting'; })[0] || {};
+  var ci = d.querySelector('.post-cover img'), csrc = ci ? (ci.getAttribute('src') || '').replace(/^(\.\.\/)+/, '/') : '';
+  var title = ((d.querySelector('h1') || {}).textContent || '').trim(), tt = ((d.querySelector('title') || {}).textContent || '').trim();
+  return { id: '', status: 'Draft', title: title, seoTitle: tt === title + ' | The Unposed Story' ? '' : tt, slug: slug,
+    desc: ((d.querySelector('.post-dek') || {}).textContent || art.description || '').trim(),
+    keyword: art.keywords || '', category: art.articleSection || '',
+    cover: csrc && csrc.indexOf('hero-couple-sunset') < 0 ? { src: csrc, w: +ci.getAttribute('width') || 1600, h: +ci.getAttribute('height') || 1067, alt: ci.getAttribute('alt') || '' } : null,
+    answer: ((d.querySelector('.post-answer p') || {}).textContent || '').trim(),
+    html: unrender((d.querySelector('.prose') || {}).innerHTML || ''),
+    faqs: $$('.post-faq details', d).map(function (x) { return { q: ((x.querySelector('summary') || {}).textContent || '').trim(), a: ((x.querySelector('p') || {}).textContent || '').trim() }; }),
+    published: art.datePublished || nowIso(), modified: art.dateModified || art.datePublished || nowIso() };
+}
+function publishSynced(post) {                   // same files as a normal publish
+  post.status = 'Published'; post.pending = false; post.words = wordCount(plain(post.html));
+  var list = listWith(post);
+  var files = [{ path: 'blog/' + post.slug + '/index.html', content: renderPost(post, list, '../../') }].concat(indexFiles(list));
+  if (post.liveSlug && post.liveSlug !== post.slug) files.push({ path: 'blog/' + post.liveSlug + '/index.html', content: renderRedirect(post) });
+  return A.api('blogPublish', { post: post, files: files }).then(function (r) {
+    if (!r.ok) throw new Error(r.error || 'publish failed');
+    upsert(r.post); return r.post;
+  });
+}
+function syncFromSite() {
+  if (!confirm('Bring your Blog list in line with the live website? Posts published or renamed outside the dashboard will be added here.')) return;
+  busy(true, 'Checking the website…');
+  var done = [], base = '../blog/';
+  fetch(base + 'sitemap.xml', { cache: 'no-store' }).then(function (r) { return r.text(); }).then(function (xml) {
+    var live = (xml.match(/\/blog\/([a-z0-9-]+)\/<\/loc>/g) || []).map(function (m) { return m.replace(/^\/blog\//, '').replace(/\/<\/loc>$/, ''); });
+    var mine = (B.posts || []).filter(isPublished);
+    var renames = mine.filter(function (m) { return live.indexOf(m.liveSlug || m.slug) < 0; });
+    return renames.reduce(function (p, m) {
+      return p.then(function () {
+        return fetch(base + (m.liveSlug || m.slug) + '/', { cache: 'no-store' }).then(function (r) { return r.text(); }).then(function (t) {
+          var to = (t.match(/http-equiv="refresh" content="0; url=[^"]*\/blog\/([a-z0-9-]+)\//) || [])[1];
+          if (!to || live.indexOf(to) < 0) return;
+          return A.api('blogGet', { id: m.id }).then(function (g) {
+            if (!g.ok) return;
+            var post = g.post; post.slug = to; post.modified = nowIso();
+            return fetch(base + to + '/', { cache: 'no-store' }).then(function (r) { return r.text(); }).then(function (t2) {
+              var lp = fromPage(to, t2);              // the live page holds the latest wording (e.g. new package names)
+              if (lp.html) { post.html = lp.html; post.faqs = lp.faqs; post.answer = lp.answer || post.answer; post.desc = lp.desc || post.desc; }
+              return publishSynced(post);
+            }).then(function () { done.push('moved “' + post.title + '” to /blog/' + to + '/'); });
+          });
+        });
+      });
+    }, Promise.resolve()).then(function () {
+      var known = (B.posts || []).map(function (m) { return m.liveSlug || m.slug; });
+      var missing = live.filter(function (sl) { return known.indexOf(sl) < 0; });
+      return missing.reduce(function (p, sl) {
+        return p.then(function () {
+          return fetch(base + sl + '/', { cache: 'no-store' }).then(function (r) { return r.text(); }).then(function (t) {
+            if (/http-equiv="refresh"/.test(t)) return;
+            var post = fromPage(sl, t);
+            if (!post.title || !post.html) return;
+            return A.api('blogSave', { post: post }).then(function (r) {
+              if (!r.ok) throw new Error(r.error || 'save failed');
+              var full = Object.assign(post, r.post);
+              return publishSynced(full).then(function () { done.push('added “' + full.title + '”'); });
+            });
+          });
+        });
+      }, Promise.resolve());
+    });
+  }).then(function () {
+    busy(false); renderList();
+    toast(done.length ? 'Synced: ' + done.join('; ') + '. Live in about a minute.' : 'Everything already matches the website.', 7000);
+  }).catch(function (e) {
+    busy(false); renderList();
+    if (e.message !== 'expired') toast('Sync stopped: ' + e.message + (done.length ? ' (done: ' + done.join('; ') + ')' : ''), 7000);
+  });
+}
 function connect(e) {
   e.preventDefault();
   var tok = $('#ghToken').value.trim(); if (!tok) return;
@@ -727,6 +821,7 @@ function wire() {
   $('#ghForm').addEventListener('submit', connect);
   $('#ghCheck').onclick = checkConnection;
   $('#rebuildAll').onclick = rebuildAll;
+  if ($('#syncSite')) $('#syncSite').onclick = syncFromSite;
   window.addEventListener('beforeunload', function (e) { if (B.dirty && !$('#blogEd').hidden) { e.preventDefault(); e.returnValue = ''; } });
   document.addEventListener('keydown', function (e) {
     if ((e.ctrlKey || e.metaKey) && e.key === 's' && !$('#blogEd').hidden && !$('#blog').hidden) { e.preventDefault(); save().catch(function () {}); }

@@ -150,6 +150,10 @@ November 2026 redesign so future work keeps them (or changes them on purpose).
 - Cost guide /blog/wedding-photography-cost-in-mumbai-and-navi-mumbai/ was published from the repo (rendered with blog.js),
   NOT via the dashboard: the owner must add it to the Blog sheet with the same slug (and change the pre-wedding post's
   slug there) or the next dashboard publish rebuilds blog/index, blog/sitemap and feed without it.
+- Maharashtrian wedding guide /blog/maharashtrian-wedding-photography-mumbai/ (Dec 2026) was also published from the repo.
+- Blog tab has **"Sync posts from website"** (quote/blog.js syncFromSite): imports live posts missing from the Blog sheet
+  (reads the rendered page back into a draft, then publishes it from the dashboard) and moves posts whose old address now
+  redirects to the new slug. Owner clicks it once after any repo-side post; second run is a no-op.
 - Empty blog listing is `noindex` until the first post is published.
 - Internal links to posts: `docs/tools/blog_links.py` reads published posts from blog/*/index.html and writes a
   "From the journal" block on the homepage (between <!--JOURNAL-START/END--> markers), on each service page (most
