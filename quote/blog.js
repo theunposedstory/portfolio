@@ -713,8 +713,12 @@ function syncFromSite() {
     var renames = mine.filter(function (m) { return live.indexOf(m.liveSlug || m.slug) < 0; });
     return renames.reduce(function (p, m) {
       return p.then(function () {
-        return fetch(base + (m.liveSlug || m.slug) + '/', { cache: 'no-store' }).then(function (r) { return r.text(); }).then(function (t) {
-          var to = (t.match(/http-equiv="refresh" content="0; url=[^"]*\/blog\/([a-z0-9-]+)\//) || [])[1];
+        var hop = '';
+        return fetch(base + (m.liveSlug || m.slug) + '/', { cache: 'no-store' }).then(function (r) {
+          hop = (String(r.url || '').match(/\/blog\/([a-z0-9-]+)\/?$/) || [])[1] || '';   // a real 301 is followed silently
+          return r.text();
+        }).then(function (t) {
+          var to = (t.match(/http-equiv="refresh" content="0; url=[^"]*\/blog\/([a-z0-9-]+)\//) || [])[1] || (hop !== (m.liveSlug || m.slug) ? hop : '');
           if (!to || live.indexOf(to) < 0) return;
           return A.api('blogGet', { id: m.id }).then(function (g) {
             if (!g.ok) return;
@@ -736,6 +740,12 @@ function syncFromSite() {
             if (/http-equiv="refresh"/.test(t)) return;
             var post = fromPage(sl, t);
             if (!post.title || !post.html) return;
+            var tn = function (x) { return String(x || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(); };
+            var twin = (B.posts || []).filter(function (m) { return tn(m.title) === tn(post.title); })[0];
+            if (twin) {                                // already in the sheet: never duplicate
+              if (isPublished(twin) || twin.slug !== sl) return;
+              return publishSynced(Object.assign(post, { id: twin.id })).then(function () { done.push('published “' + post.title + '”'); });   // a draft left by an earlier, unfinished sync
+            }
             return A.api('blogSave', { post: post }).then(function (r) {
               if (!r.ok) throw new Error(r.error || 'save failed');
               var full = Object.assign(post, r.post);
