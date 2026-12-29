@@ -10,6 +10,7 @@ Build order: build_service_pages.py -> build_pages.py -> stamp_assets.py -> buil
 import json, re, sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import blog_links
+import reels
 from build_service_pages import (ROOT, BASE, home, cut, up, esc, wa, HEADER, FOOTER, FAB, MBAR, STEPS, FIG_HTML,
                                  PAGES as SERVICES)
 
@@ -631,6 +632,8 @@ in_main = f"""<section class="im-hero">
     </div>
   </div>
 </section>
+
+{reels.html(eyebrow="Reels", title="Small weddings, <em>big emotions</em>")}
 
 <section class="sec faq im-faq" aria-labelledby="faq-h">
   <div class="wrap faq-grid">

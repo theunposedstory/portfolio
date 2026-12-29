@@ -166,6 +166,15 @@ November 2026 redesign so future work keeps them (or changes them on purpose).
   relevant posts first) and on Packages. It runs inside build_service_pages.py / build_pages.py — so after the owner
   publishes new posts, git pull and re-run the build order to link them (posts otherwise only get links from /blog/).
 
+## Instagram reels (Dec 2026)
+- "Watch our reels" section on the homepage (between <!--REELS-START/END-->, after the portfolio) and the intimate page.
+  Links live in `docs/tools/reels.py` REELS (newest first, first 3 shown + Follow card); build_service_pages.py / build_pages.py
+  write them. Reels play in Instagram's own embed iframe (`/reel/<id>/embed/`, lazy-loaded); CSP frame-src allows
+  https://www.instagram.com. Automatic sync would need the Instagram Graph API (Business account + token): not set up.
+- Dashboard **Reels** tab (`/quote/#reels`, quote/reels.js): owner pastes reel links, reorders, "Publish to website" commits
+  `blog/reels/index.html` (noindex redirect page holding the list as JSON `#reels-data`) via the existing blogCommit action,
+  so no Apps Script change was needed. That push runs blog-rebuild.yml; reels.py `current()` reads the file (REELS is the fallback).
+
 ## Live Google reviews (Dec 2026)
 - FREE route (owner's choice): sheet tab "Google Reviews" (Date | Name | Stars | Review | Show Yes/No; H1 rating, H2 count),
   created by `setupReviewsSheet()`. Owner copies each new review in; `publicReviews_()` serves newest 9 (10-min cache),

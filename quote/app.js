@@ -179,6 +179,7 @@ function route() {
   var h = location.hash.replace('#', '');
   $$('.tabs a').forEach(function (a) { a.classList.toggle('on', (h === '' || h === 'dashboard') ? a.dataset.tab === 'dashboard' : a.dataset.tab === h.split('/')[0]); });
   if (h === 'gallery') { showView('gallery'); return openGallery(); }
+  if (h === 'reels') { showView('reels'); if (window.TUSReels) return window.TUSReels.open(); window.__reelsPending = 1; return; }
   if (h === 'blog' || h.indexOf('blog/') === 0) { showView('blog'); if (window.TUSBlog) return window.TUSBlog.open(h); window.__blogPending = h; return; }
   if (h.indexOf('q/') === 0) return openQuote(decodeURIComponent(h.slice(2)));
   if (h.indexOf('enq/') === 0) return newQuote(decodeURIComponent(h.slice(4)));
@@ -186,7 +187,7 @@ function route() {
   showView('dashboard'); renderDashboard();
 }
 function showView(v) {
-  $('#dashboard').hidden = v !== 'dashboard'; $('#editor').hidden = v !== 'editor'; $('#gallery').hidden = v !== 'gallery'; $('#blog').hidden = v !== 'blog';
+  $('#dashboard').hidden = v !== 'dashboard'; $('#editor').hidden = v !== 'editor'; $('#gallery').hidden = v !== 'gallery'; $('#blog').hidden = v !== 'blog'; if ($('#reels')) $('#reels').hidden = v !== 'reels';
   window.scrollTo(0, 0);
 }
 window.addEventListener('beforeunload', function (e) { if (S.dirty) { e.preventDefault(); e.returnValue = ''; } });

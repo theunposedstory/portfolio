@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=b4db3d99">
+<link rel="stylesheet" href="app.css?v=25d3d9e9">
 </head>
 <body>
 
@@ -40,6 +40,7 @@
         <a href="#dashboard" data-tab="dashboard">Dashboard</a>
         <a href="#gallery" data-tab="gallery">Gallery</a>
         <a href="#blog" data-tab="blog">Blog</a>
+        <a href="#reels" data-tab="reels">Reels</a>
         <a href="#new" data-tab="editor" class="tab-new">+ New quote</a>
       </nav>
       <div class="top-actions">
@@ -112,6 +113,26 @@
       <section class="panel">
         <div class="panel-head"><h3>On your website</h3><div class="chips" id="galChips"></div></div>
         <div id="galGrid" class="gal-grid"></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- REELS -->
+  <main id="reels" class="view" hidden>
+    <div class="wrap">
+      <div class="view-head">
+        <div><p class="eyebrow">Website</p><h2>Instagram reels</h2></div>
+        <a class="btn btn-line" href="../#reels" target="_blank" rel="noopener">View on website</a>
+      </div>
+      <section class="card">
+        <h3>Add a reel</h3>
+        <p class="small muted">On Instagram open the reel → ⋯ → <b>Copy link</b>, paste it here. New reels go to the top; the first 3 show on the homepage and the Intimate Weddings page.</p>
+        <div class="reel-add"><input id="reelUrl" type="url" inputmode="url" placeholder="https://www.instagram.com/reel/…" aria-label="Instagram reel link"><button class="btn btn-dark" id="reelAdd" type="button">Add reel</button></div>
+      </section>
+      <section class="panel">
+        <div class="panel-head"><h3>Your reels</h3><div><span class="small muted" id="reelState"></span> <button class="btn btn-dark" id="reelPublish" type="button" disabled>Publish to website</button></div></div>
+        <ul id="reelList" class="reel-list"></ul>
+        <p class="small muted" style="margin:10px 0 0">Publishing uses the same website connection as the Blog tab. The website updates in about 3 minutes.</p>
       </section>
     </div>
   </main>
@@ -448,8 +469,9 @@
 
 
 
-<script src="app.js?v=f98ca1a9"></script>
-<script src="blog-chrome.js?v=a8c26604"></script>
+<script src="app.js?v=f4a426f7"></script>
+<script src="blog-chrome.js?v=38fd23b2"></script>
 <script src="blog.js?v=4508f1cf"></script>
+<script src="reels.js?v=5cf2e634"></script>
 </body>
 </html>

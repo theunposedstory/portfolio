@@ -15,7 +15,7 @@ if s != o: f.write_text(s); print('stamped quote/blog-chrome.js')
 
 V = {'assets/site.css': h('assets/site.css'), 'assets/site.js': h('assets/site.js'),
      'quote/app.css': h('quote/app.css'), 'quote/app.js': h('quote/app.js'),
-     'quote/blog.js': h('quote/blog.js'), 'quote/blog-chrome.js': h('quote/blog-chrome.js')}
+     'quote/blog.js': h('quote/blog.js'), 'quote/reels.js': h('quote/reels.js'), 'quote/blog-chrome.js': h('quote/blog-chrome.js')}
 SKIP = ('quote', 'docs', 'node_modules', '.git')
 pages = ['index.html', 'quote/index.html'] + [str(p.relative_to(ROOT)) for p in ROOT.glob('**/index.html')
                                               if p.relative_to(ROOT).parts[0] not in SKIP]

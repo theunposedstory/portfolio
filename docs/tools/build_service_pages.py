@@ -7,6 +7,7 @@ Pages are written to <slug>/index.html. Re-run after changing the header, footer
 import html, json, re, pathlib, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import blog_links
+import reels
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 BASE = 'https://portfolio.theunposedstory.workers.dev/'
@@ -281,6 +282,7 @@ def page(p):
 
 def main():
     blog_links.home()                         # homepage 'From the journal' block (latest posts)
+    reels.home(str(ROOT / 'index.html'))      # homepage 'Watch our reels' block (docs/tools/reels.py)
     for p in PAGES:
         d = ROOT / p['slug']; d.mkdir(exist_ok=True)
         (d / 'index.html').write_text(page(p))

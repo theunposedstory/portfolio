@@ -374,3 +374,15 @@ html,body{overflow-x:hidden;max-width:100%}
 }
 @media (max-width:720px){.tabs{gap:2px}.tabs a{white-space:nowrap;padding:8px 8px;font-size:12px}#sheetLink{display:none}.top-brand img{height:28px}.top-in{gap:6px}.icon-btn{padding:0 10px}}
 @media (max-width:370px){.top-brand{display:none}}
+
+/* Reels tab */
+.reel-add{display:flex;gap:10px;flex-wrap:wrap}
+.reel-add input{flex:1 1 280px;min-height:46px}
+.reel-list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.reel-item{display:flex;gap:16px;align-items:flex-start;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.reel-item iframe{width:150px;aspect-ratio:9/16;border:0;border-radius:8px;background:#eee;flex:none}
+.reel-item b{display:block;margin-bottom:4px}
+.reel-item a{word-break:break-all}
+.reel-act{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.reel-item .pill{display:inline-block;font:600 11px var(--sans);padding:2px 8px;border-radius:999px;background:#E8EBD8;color:#3D4724;margin-left:4px}
+@media (max-width:600px){.reel-item iframe{width:96px}}
