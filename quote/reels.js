@@ -6,7 +6,7 @@
 var A = window.TUSApp; if (!A) return;
 var $ = A.$, esc = A.esc, toast = A.toast, busy = A.busy;
 var R = { list: null, dirty: false };
-var DEFAULT = ['DhX2rHrOkAu', 'DcVdEARtWl2'];
+var DEFAULT = ['DVkps0OATz6', 'DhX2rHrOkAu', 'DcVdEARtWl2'];
 
 function idOf(url) {
   var m = String(url || '').match(/instagram\.com\/(?:[A-Za-z0-9_.]+\/)?(?:reel|reels|p)\/([A-Za-z0-9_-]{5,40})/);

@@ -8,6 +8,7 @@ Reels play inside Instagram's own embed player; _headers allows frames from www.
 import re
 
 REELS = [  # newest first; any instagram.com/reel/<id>/ link works (tracking parameters are ignored)
+    'https://www.instagram.com/reel/DVkps0OATz6/',
     'https://www.instagram.com/reel/DhX2rHrOkAu/',
     'https://www.instagram.com/reel/DcVdEARtWl2/',
 ]
@@ -45,15 +46,13 @@ def html(limit=3, eyebrow='On Instagram', title='Watch our <em>reels</em>'):
         f'loading="lazy" scrolling="no" allow="autoplay; encrypted-media; picture-in-picture; clipboard-write" referrerpolicy="strict-origin-when-cross-origin"></iframe>'
         f'<a class="link" href="https://www.instagram.com/reel/{i}/" target="_blank" rel="noopener">Watch on Instagram →</a></div>'
         for i in ids)
-    follow = (f'<a class="reel reel-follow" href="{PROFILE}" target="_blank" rel="noopener">{IG_ICON}'
-              '<b>@theunposedstory</b><span>Real weddings, candid moments and behind-the-scenes reels by Sandip Lade.</span>'
-              '<span class="btn btn-dark">Follow on Instagram</span></a>')
+    follow = (f'<div class="reel-follow-row"><a class="btn btn-dark" href="{PROFILE}" target="_blank" rel="noopener">{IG_ICON} Follow @theunposedstory</a></div>')
     return f'''<section class="sec reels" id="reels" aria-labelledby="reels-h">
   <div class="wrap">
     <div class="sec-head"><div><span class="eyebrow">{eyebrow}</span><h2 class="h2" id="reels-h">{title}</h2>
-      <p class="lead">Short films from real weddings, straight from our Instagram. Tap play to watch here.</p></div>
-      <a class="link" href="{PROFILE}" target="_blank" rel="noopener">Follow @theunposedstory →</a></div>
-    <div class="reel-row">{cards}{follow}</div>
+      <p class="lead">Short films from real weddings, straight from our Instagram. Tap play to watch here.</p></div></div>
+    <div class="reel-row">{cards}</div>
+    {follow}
   </div>
 </section>'''
 

@@ -675,6 +675,8 @@ body:has(.lb.open) .mbar, body:has(.lb.open) .fab{display:none}
 .reel{display:flex;flex-direction:column;gap:12px}
 .reel iframe{display:block;width:100%;aspect-ratio:9/17.6;border:1px solid var(--line);border-radius:14px;background:#fff}
 .reel .link{align-self:flex-start;font-size:11px}
+.reel-follow-row{display:flex;justify-content:center;margin-top:30px}
+.reel-follow-row svg{width:18px;height:18px}
 .reel-follow{align-self:stretch;justify-content:center;align-items:center;text-align:center;gap:14px;padding:36px 28px;border:1px solid var(--line);border-radius:14px;background:var(--sand);color:var(--ink);text-decoration:none}
 .reel-follow svg{color:var(--gold-d)}
 .reel-follow b{font:400 28px/1.1 var(--serif)}
@@ -682,6 +684,6 @@ body:has(.lb.open) .mbar, body:has(.lb.open) .fab{display:none}
 @media (max-width:720px){
   .reel-row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:0 -20px;padding:0 20px 6px;scrollbar-width:none}
   .reel-row::-webkit-scrollbar{display:none}
-  .reel{flex:0 0 80%;scroll-snap-align:center}
+  .reel{flex:0 0 78%;scroll-snap-align:center}
   .reel-follow{min-height:420px}
 }
