@@ -666,3 +666,6 @@ body:has(.lb.open) .mbar, body:has(.lb.open) .fab{display:none}
 }
 
 .svc-wide .ph img{object-position:50% 15%!important}
+.nav a{white-space:nowrap}
+@media (max-width:1320px){.nav{gap:22px}.nav a:not(.btn){font-size:13px;letter-spacing:.04em}}
+@media (max-width:1180px){.nav{gap:16px}.nav .btn{padding:0 18px}}
