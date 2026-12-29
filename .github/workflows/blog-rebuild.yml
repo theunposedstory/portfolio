@@ -7,6 +7,8 @@ on:
     branches: [main]
     paths: ['blog/**']
   workflow_dispatch:
+env:
+  PYTHONDONTWRITEBYTECODE: "1"
 permissions:
   contents: write
 concurrency: { group: blog-rebuild, cancel-in-progress: false }
