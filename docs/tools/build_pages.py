@@ -420,7 +420,7 @@ contact_main = f'''<section class="blog-hero">
       <a href="{IG}" target="_blank" rel="noopener"><small>Instagram</small><b>@theunposedstory</b></a>
       <a href="{FB}" target="_blank" rel="noopener"><small>Facebook</small>The Unposed Story</a>
     </div>
-    <p class="contact-area">Based in <b>Mumbai, Maharashtra</b> · Weddings across <a class="link" href="../wedding-photographer-navi-mumbai/">Navi Mumbai</a>, Mumbai, Thane, Pune and destination weddings in India.</p>
+    <p class="contact-area">Based in <b>Mumbai, Maharashtra</b> · Weddings across Mumbai, <a href="../wedding-photographer-navi-mumbai/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Navi Mumbai</a>, Thane, Pune and destination weddings in India.</p>
   </div>
 </section>
 <section class="sec map-sec" aria-labelledby="map-h" style="padding-top:0">
@@ -516,7 +516,7 @@ nm_main = hero('The Unposed Story · Navi Mumbai weddings & films', 'Candid wedd
 <section class="sec" aria-labelledby="fd-h" style="padding-top:0">
   <div class="wrap">
     <div class="founder">
-      <img src="../assets/img/sandip-avatar.webp" width="96" height="96" alt="Sandip Lade, founder and lead wedding photographer of The Unposed Story, Navi Mumbai" loading="lazy">
+      <img src="../assets/img/sandip-avatar.webp" width="96" height="96" alt="Sandip Lade, founder and lead wedding photographer of The Unposed Story, Mumbai" loading="lazy">
       <div>
         <span class="eyebrow">Meet your photographer</span>
         <h2 id="fd-h">Sandip Lade <small>Founder &amp; Lead Photographer · <span class="tn">The Unposed Story</span>, Mumbai</small></h2>
@@ -604,9 +604,9 @@ in_main = f"""<section class="im-hero">
       <span class="im-note" aria-hidden="true">every glance matters</span>
     </div>
     <div class="im-cards">
-      <figure><img src="{_im('akshata-chaitanya-mehendi-touch')}" width="512" height="640" alt="Akshata touches Chaitanya’s face with her mehendi hands" loading="lazy"><figcaption><b>Candid portraits</b>Soft, honest and unhurried</figcaption></figure>
-      <figure><img src="{_im('akshata-chaitanya-embrace')}" width="640" height="450" alt="Chaitanya kisses Akshata’s forehead in a warm embrace" loading="lazy" style="object-position:56% 50%"><figcaption><b>Warmth, up close</b>The hugs, the laughter and the little rituals</figcaption></figure>
-      <figure><img src="{_im('akshata-chaitanya-rings-kiss')}" width="512" height="640" alt="Akshata and Chaitanya share a kiss while showing their rings" loading="lazy"><figcaption><b>Details &amp; heirlooms</b>Rings, mehendi, bangles: everything that makes your day yours</figcaption></figure>
+      <figure><img src="{_im('bride-celebration-portrait')}" width="360" height="640" alt="Candid portrait of a smiling bride at her wedding celebration" loading="lazy"><figcaption><b>Candid portraits</b>Soft, honest and unhurried</figcaption></figure>
+      <figure><img src="{_im('wedding-ceremony-laughter')}" width="640" height="465" alt="Bride and groom laughing with family during the wedding ceremony" loading="lazy"><figcaption><b>Warmth, up close</b>The hugs, the laughter and the little rituals</figcaption></figure>
+      <figure><img src="{_im('bridal-jewellery-portrait')}" width="426" height="640" alt="Bride wearing traditional Maharashtrian jewellery" loading="lazy"><figcaption><b>Details &amp; heirlooms</b>Rings, mehendi, bangles: everything that makes your day yours</figcaption></figure>
     </div>
   </div>
 </section>

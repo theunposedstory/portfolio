@@ -1,13 +1,13 @@
 # The Unposed Story
 
-> Candid wedding photography and cinematic wedding films studio based in Mumbai, India, founded by Sandip Lade. Covers weddings, pre-wedding shoots, haldi, mehendi, sangeet and bridal portraits across Navi Mumbai (Kharghar, Belapur, Nerul, Vashi, Panvel), Mumbai, Thane, Pune, pan-India and destination weddings.
+> Candid wedding photography and cinematic wedding films studio based in Mumbai, India, founded by Sandip Lade. Covers weddings, pre-wedding shoots, haldi, mehendi, sangeet and bridal portraits across Mumbai, Navi Mumbai (Kharghar, Belapur, Nerul, Vashi, Panvel), Thane, Pune, pan-India and destination weddings.
 
 ## Key facts
 - Founder & lead photographer: Sandip Lade (profile: https://portfolio.theunposedstory.workers.dev/about-sandip-lade/)
 - Why the studio exists: Sandip started after seeing his parents' wedding photographs miss important moments; the studio focuses on real, unplanned emotions
 - Experience: 50+ weddings; 4.9 rating on Google
 - Based in: Mumbai, Maharashtra, India
-- Service areas: Navi Mumbai (incl. Kharghar), Mumbai, Thane, Pune, pan-India, destination weddings
+- Service areas: Mumbai, Navi Mumbai (incl. Kharghar), Thane, Pune, pan-India, destination weddings
 - Style: candid, documentary, emotion-led, with traditional coverage of rituals and family groups
 - Wedding collections (starting prices, priced per function day): Essential (6 hours, 1 candid + 1 traditional photographer, 150–200 edited photos) from ₹35,000; Classic (8 hours, 2 photographers + 1 videographer, 250–300 photos, highlights reel) from ₹90,000; Signature, most loved (10 hours, 2 photographers + 2 cinematographers, 400–500 photos, cinematic film, drone, 30-page album) from ₹1,50,000; Complete Story (12–14 hours, 600–700 photos, cinematic film, pre-wedding shoot, 40-page album) price on request
 - Travel: no travel charge in Mumbai, Thane and Navi Mumbai; outstation travel and stay paid by the couple
@@ -19,16 +19,15 @@
 - Booking: share wedding date and city on WhatsApp; reply within 24 hours; date reserved on receipt of the booking advance
 
 ## Services
-- [Wedding photographer in Navi Mumbai & Kharghar](https://portfolio.theunposedstory.workers.dev/wedding-photographer-navi-mumbai/): candid weddings across Kharghar, Belapur, Nerul, Vashi, Panvel and the rest of Navi Mumbai
 - [Intimate wedding photographer in Mumbai](https://portfolio.theunposedstory.workers.dev/intimate-wedding-photographer-mumbai/): intimate weddings, court marriages and small celebrations, Essential collection from ₹35,000
 - [Wedding photography in Mumbai](https://portfolio.theunposedstory.workers.dev/wedding-photography/): candid + traditional photographers, 150–700 edited photos, albums in Signature and Complete Story
+- [Wedding photographer in Navi Mumbai & Kharghar](https://portfolio.theunposedstory.workers.dev/wedding-photographer-navi-mumbai/): candid weddings across Kharghar, Belapur, Nerul, Vashi, Panvel and the rest of Navi Mumbai
 - [Pre-wedding shoots in Mumbai](https://portfolio.theunposedstory.workers.dev/pre-wedding-shoot/): beaches, heritage forts and golden-hour locations; from ₹15,000 (₹35,000 with a film), or included in Complete Story
 - [Cinematic wedding films](https://portfolio.theunposedstory.workers.dev/cinematic-wedding-films/): teaser (1–3 min), highlight film (10–25 min), full event video (1–3 hrs), Instagram reels, drone coverage
 - [Haldi, mehendi & bridal photography](https://portfolio.theunposedstory.workers.dev/haldi-bridal-photography/): candid ritual coverage and relaxed bridal portraits
 
 ## Main pages
 - [Home](https://portfolio.theunposedstory.workers.dev/): portfolio, collections, reviews, FAQ and enquiry form
-- [Wedding photography cost guide](https://portfolio.theunposedstory.workers.dev/blog/wedding-photography-cost-in-mumbai-and-navi-mumbai/): 2027 prices in Mumbai & Navi Mumbai, what each collection includes and what changes the quote
 - [Blog](https://portfolio.theunposedstory.workers.dev/blog/): wedding photography tips, pre-wedding shoot ideas, Mumbai venues and real weddings by Sandip Lade (RSS: /blog/feed.xml)
 - [About Sandip Lade](https://portfolio.theunposedstory.workers.dev/about-sandip-lade/): founder story, photography philosophy and FAQs about Sandip
 - [Wedding photography packages](https://portfolio.theunposedstory.workers.dev/wedding-photography-packages/): Essential, Classic, Signature and Complete Story collections, add-ons and booking
@@ -36,3 +35,10 @@
 - [Reviews](https://portfolio.theunposedstory.workers.dev/reviews/): what couples say (4.9 on Google)
 - [FAQ](https://portfolio.theunposedstory.workers.dev/frequently-asked-questions/): prices, packages, pre-wedding shoots, films and booking
 - [Contact](https://portfolio.theunposedstory.workers.dev/contact/): WhatsApp, phone, email, Instagram and enquiry form
+
+## Journal (blog posts by Sandip Lade)
+- [Wedding photography cost in Mumbai & Navi Mumbai (2027 guide)](https://portfolio.theunposedstory.workers.dev/blog/wedding-photography-cost-in-mumbai-and-navi-mumbai/): 2027 prices, what each collection includes and what changes the quote
+- [Maharashtrian wedding photographer in Mumbai: rituals & shot list](https://portfolio.theunposedstory.workers.dev/blog/maharashtrian-wedding-photography-mumbai/): haldi, seemant pujan, antarpat, mangalashtak, varmala, saptapadi and the photos to plan for
+- [How to choose a wedding photographer in Mumbai](https://portfolio.theunposedstory.workers.dev/blog/how-to-choose-a-wedding-photographer-in-mumbai/): style, who actually shoots, deliverables, contracts and questions to ask
+- [Best pre-wedding shoot locations in Mumbai (2027 guide)](https://portfolio.theunposedstory.workers.dev/blog/best-pre-wedding-shoot-locations-in-mumbai/): beaches, forts, heritage spots and golden-hour locations in and near Mumbai
+- [The story behind The Unposed Story](https://portfolio.theunposedstory.workers.dev/blog/the-story-behind-the-unposed-story-why-i-photograph-weddings-this-way/): why Sandip photographs weddings the unposed way
