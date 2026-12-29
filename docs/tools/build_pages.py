@@ -550,29 +550,81 @@ IN_FAQ = [
     ('Do you travel outside Mumbai?', 'Yes. We are based in Mumbai, with no travel charge in Mumbai, Thane and Navi Mumbai, and we travel across India for destination weddings (travel and stay paid by the couple).'),
     ('How early should we book?', 'Popular dates for 2026–27 book early, especially November to February. Message us on WhatsApp with your date and venue to check availability.'),
 ]
-_in_figs = [re.sub(r'(src|srcset|data-full)="assets/', r'\1="../assets/', fg).replace(', assets/', ', ../assets/')
-            for fg in re.findall(r'<figure class="g-item" data-cat="(?:wedding|bridal)">.*?</figure>', home, re.S)][:6]
-in_main = hero('Intimate Wedding Photographer in Mumbai', 'Intimate weddings, <em>real moments</em>',
-    'Small guest list. Big feelings. We photograph your wedding exactly as it feels: close, unposed and beautifully yours, with the people who matter most.',
-    'couple-embrace-mandap', 733, 1100, 'Intimate wedding photographer in Mumbai: bride and groom embracing at the mandap',
-    f'<a class="btn btn-dark" href="{WA_MSG}" target="_blank" rel="noopener">Check your date</a><a class="btn btn-line" href="#work">View our work</a>') + '\n' + \
-    glance('<span class="tn">The Unposed Story</span> is a candid wedding photography and cinematic films studio based in Mumbai, founded by Sandip Lade. We photograph intimate weddings, court marriages and small celebrations across Mumbai, Navi Mumbai, Thane and Pune, starting at <b>₹35,000</b> for 6 hours of candid coverage. 50+ weddings, rated 4.9 on Google.',
-           [('Best for', 'Intimate weddings, court marriages, small celebrations'), ('Starting at', '₹35,000 (Essential, 6 hours)'),
-            ('Based in', 'Mumbai'), ('Your photographer', 'Sandip Lade, every wedding')]) + f'''
-<section class="sec" aria-labelledby="ap-h">
-  <div class="wrap">
-    {sec_head('Our approach', 'For weddings that feel like <em>family at home</em>', 'ap-h', '<p class="lead">Intimate does not mean small in emotion. It means fewer guests, more presence, and a day that unfolds at your pace. With no stage queue and no crowd, we have time for the moments that matter.</p>')}
-    <div class="incl">
-      <div class="incl-card"><h3>Candid portraits</h3><p>Soft, honest and unhurried. No stiff posing, just the two of you being yourselves.</p></div>
-      <div class="incl-card"><h3>Family, up close</h3><p>The tears, the laughter and the little rituals, with every person in the room, not just the stage.</p></div>
-      <div class="incl-card"><h3>Details &amp; heirlooms</h3><p>Your mother’s jewellery, the mehendi, the handwritten vows: everything that makes your day yours.</p></div>
+AK_PHOTOS = [('akshata-chaitanya-laughing', 880, 1100, 512, 360, 'Akshata and Chaitanya laughing together, candid moment at their intimate celebration in Mumbai'), ('akshata-chaitanya-rings-kiss', 880, 1100, 512, 360, 'Akshata and Chaitanya share a kiss while showing their rings and mehendi'), ('akshata-chaitanya-mehendi-touch', 880, 1100, 512, 360, 'Akshata gently touches Chaitanya’s face with her mehendi hands'), ('akshata-chaitanya-rings-closeup', 880, 1100, 512, 360, 'Close-up of Akshata and Chaitanya’s rings, green bangles and mehendi'), ('akshata-chaitanya-embrace', 1080, 760, 640, 450, 'Chaitanya kisses Akshata’s forehead in a warm embrace on stage')]
+def _ak_fig(n, w, h, sw, xw, alt):
+    return (f'<figure class="g-item" data-cat="wedding"><img src="../assets/img/{n}-sm.webp" srcset="../assets/img/{n}-xs.webp {xw}w, ../assets/img/{n}-sm.webp {sw}w, ../assets/img/{n}.webp {w}w" '
+            f'sizes="(max-width:720px) 50vw, 33vw" data-full="../assets/img/{n}.webp" width="{w}" height="{h}" alt="{alt}" loading="lazy" decoding="async">'
+            f'<figcaption><small>Akshata &amp; Chaitanya</small>{alt}</figcaption></figure>')
+_in_figs = [_ak_fig(*p) for p in AK_PHOTOS] + [re.sub(r'(src|srcset|data-full)="assets/', r'\1="../assets/', fg).replace(', assets/', ', ../assets/')
+            for fg in re.findall(r'<figure class="g-item" data-cat="wedding">.*?</figure>', home, re.S) if 'akshata-' not in fg][:1]
+def _im(n, sz='sm'):
+    return f'../assets/img/{n}-{sz}.webp' if sz else f'../assets/img/{n}.webp'
+_IC = {  # simple line icons (stroke uses currentColor)
+    'heart': '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+    'camera': '<path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13.5" r="3.5"/>',
+    'user': '<circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/>',
+    'pin': '<path d="M12 21s-6-6.2-6-11a6 6 0 0 1 12 0c0 4.8-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/>'}
+def _icon(k): return f'<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">{_IC[k]}</svg>'
+in_main = f"""<section class="im-hero">
+  <div class="wrap im-hero-grid">
+    <div class="im-copy">
+      <h1><span class="eyebrow">Intimate Wedding Photographer in Mumbai</span><span class="display">Intimate weddings, <br>real <em>moments</em></span></h1>
+      <p class="lead">Small guest list. Big feelings. We photograph your wedding exactly as it feels: close, unposed and beautifully yours, with the people who matter most.</p>
+      <div class="im-ctas"><a class="btn btn-dark" href="{WA_MSG}" target="_blank" rel="noopener">Check your date <span aria-hidden="true">→</span></a><a class="link" href="#collections">See collections <span aria-hidden="true">↓</span></a></div>
+      <div class="im-proof">
+        <span class="im-faces" aria-hidden="true"><img src="{_im('akshata-chaitanya-mehendi-touch', 'xs')}" width="44" height="44" alt=""><img src="{_im('akshata-chaitanya-rings-kiss', 'xs')}" width="44" height="44" alt=""><img src="{_im('akshata-chaitanya-embrace', 'xs')}" width="44" height="44" alt=""></span>
+        <span><span class="im-stars" aria-hidden="true">★★★★★</span> <b>4.9</b><small>Rated by our couples on Google</small></span>
+      </div>
+      <dl class="im-stats"><div><dt>50+</dt><dd>Weddings captured</dd></div><div><dt>Sandip</dt><dd>Shoots every wedding</dd></div><div><dt>Mumbai</dt><dd>Based · travel anywhere</dd></div></dl>
+    </div>
+    <div class="im-art">
+      <img class="im-main" src="{_im('akshata-chaitanya-laughing', '')}" srcset="{_im('akshata-chaitanya-laughing')} 512w, {_im('akshata-chaitanya-laughing', '')} 880w" sizes="(max-width:720px) 100vw, 560px" width="880" height="1100" alt="Intimate wedding photographer in Mumbai: Akshata and Chaitanya laughing together" fetchpriority="high">
+      <figure class="im-pola"><img src="{_im('akshata-chaitanya-rings-closeup')}" width="512" height="640" alt="Akshata and Chaitanya’s rings, green bangles and mehendi" loading="lazy"><figcaption>Akshata &amp; Chaitanya</figcaption></figure>
+      <span class="im-badge" aria-hidden="true"><span>Small guests</span><i>✦</i><span>Big emotions</span></span>
     </div>
   </div>
 </section>
 
-<section class="sec" id="work" aria-labelledby="work-h" style="padding-top:0">
+<section class="im-strip" aria-label="Why couples choose us">
+  <div class="wrap im-strip-grid">
+    <div>{_icon('heart')}<b>Unobtrusive &amp; natural</b><span>No stiff posing, just real joy</span></div>
+    <div>{_icon('camera')}<b>Photos &amp; cinematic films</b><span>One team for your whole day</span></div>
+    <div>{_icon('user')}<b>Sandip shoots every wedding</b><span>The photographer you meet</span></div>
+    <div>{_icon('pin')}<b>Based in Mumbai</b><span>Navi Mumbai, Thane, Pune &amp; beyond</span></div>
+  </div>
+</section>
+
+<section class="sec im-approach" aria-labelledby="ap-h">
   <div class="wrap">
-    <div class="sec-head"><div><span class="eyebrow">Real moments</span><h2 class="h2" id="work-h">Small guest list, <em>big emotions</em></h2></div>
+    <div class="im-center">
+      <span class="eyebrow">Our approach</span>
+      <h2 class="h2" id="ap-h">For weddings that feel like <em>family at home</em></h2>
+      <p class="lead">Intimate does not mean small in emotion. It means fewer guests, more presence, and a day that unfolds at your pace. With no stage queue and no crowd, we have time for the moments that matter.</p>
+      <span class="im-note" aria-hidden="true">every glance matters</span>
+    </div>
+    <div class="im-cards">
+      <figure><img src="{_im('akshata-chaitanya-mehendi-touch')}" width="512" height="640" alt="Akshata touches Chaitanya’s face with her mehendi hands" loading="lazy"><figcaption><b>Candid portraits</b>Soft, honest and unhurried</figcaption></figure>
+      <figure><img src="{_im('akshata-chaitanya-embrace')}" width="640" height="450" alt="Chaitanya kisses Akshata’s forehead in a warm embrace" loading="lazy"><figcaption><b>Warmth, up close</b>The hugs, the laughter and the little rituals</figcaption></figure>
+      <figure><img src="{_im('akshata-chaitanya-rings-kiss')}" width="512" height="640" alt="Akshata and Chaitanya share a kiss while showing their rings" loading="lazy"><figcaption><b>Details &amp; heirlooms</b>Rings, mehendi, bangles: everything that makes your day yours</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec im-price" id="collections" aria-labelledby="pk-h">
+  <div class="wrap">
+    <div class="im-center">
+      <span class="eyebrow">Investment</span>
+      <h2 class="h2" id="pk-h">Simple, honest <em>pricing</em></h2>
+      <p class="lead">For most intimate weddings and court marriages, the <b>Essential</b> collection is all you need: 6 hours, a candid and a traditional photographer, 150–200 edited photos. Want a film too? Classic and Signature add video. Read the <a class="link" href="../blog/wedding-photography-cost-in-mumbai-and-navi-mumbai/">wedding photography cost guide</a> or <a class="link" href="../wedding-photography-packages/">compare collections</a>.</p>
+    </div>
+    {PKG_GRID}
+  </div>
+</section>
+
+<section class="sec" id="work" aria-labelledby="work-h">
+  <div class="wrap">
+    <div class="sec-head"><div><span class="eyebrow">Akshata &amp; Chaitanya</span><h2 class="h2" id="work-h">Small guest list, <em>big emotions</em></h2>
+      <p class="lead">Real smiles, real moments: Akshata and Chaitanya’s celebration, just as it felt.</p></div>
       <a class="link" href="../wedding-photography-portfolio/">See the full portfolio →</a></div>
     <div class="gallery" data-only="wedding bridal">
 {chr(10).join(_in_figs)}
@@ -580,36 +632,26 @@ in_main = hero('Intimate Wedding Photographer in Mumbai', 'Intimate weddings, <e
   </div>
 </section>
 
-<section class="sec" id="collections" aria-labelledby="pk-h">
-  <div class="wrap">
-    {sec_head('Simple, honest pricing', 'Intimate weddings <em>from ₹35,000</em>', 'pk-h', '<p class="lead">For most intimate weddings and court marriages, the <b>Essential</b> collection is all you need: 6 hours, a candid and a traditional photographer, 150–200 edited photos. Want a film too? Classic and Signature add video. See the <a class="link" href="../blog/wedding-photography-cost-in-mumbai-and-navi-mumbai/">wedding photography cost guide</a> or <a class="link" href="../wedding-photography-packages/">compare collections in detail →</a></p>')}
-    {PKG_GRID}
-  </div>
-</section>
-
-<section class="sec process" aria-labelledby="pr-h">
-  <div class="wrap">
-    {sec_head('How it works', 'From hello to <em>heirloom</em>', 'pr-h', '<p class="lead">Based in Mumbai, we cover intimate weddings across Mumbai, Thane, Pune and <a class="link" href="../wedding-photographer-navi-mumbai/">Navi Mumbai</a> with no travel charge in Mumbai, Thane and Navi Mumbai.</p>')}
-    {STEPS}
-  </div>
-</section>
-
-<section class="sec reviews" aria-labelledby="rv-h">
-  <div class="wrap">
-    {sec_head('Loved by our couples', 'What couples <em>say</em>', 'rv-h')}
-    <div class="rv-grid">{''.join(REVIEWS[:3])}</div>
-    <div class="cta-row rv-cta"><a class="btn btn-dark" href="{WA_MSG}" target="_blank" rel="noopener">Chat on WhatsApp</a><a class="btn btn-line" href="../reviews/">See more reviews</a></div>
-  </div>
-</section>
-
-<section class="sec faq" aria-labelledby="faq-h">
+<section class="sec faq im-faq" aria-labelledby="faq-h">
   <div class="wrap faq-grid">
-    <div><span class="eyebrow">Intimate weddings</span><h2 class="h2" id="faq-h">Your questions, <em>answered</em></h2>
-      <p class="lead" style="margin-top:18px">Planning something small and personal? More answers in our <a class="link" href="../frequently-asked-questions/">FAQs</a>, or WhatsApp Sandip.</p></div>
+    <div>
+      <span class="eyebrow">Good to know</span><h2 class="h2" id="faq-h">Your questions, <em>answered</em></h2>
+      <p class="lead" style="margin-top:18px">Planning something small and personal? We love it. Here is what couples usually ask before booking. More in our <a class="link" href="../frequently-asked-questions/">FAQs</a>.</p>
+      <a class="im-chat" href="{WA_MSG}" target="_blank" rel="noopener"><img src="{_im('akshata-chaitanya-rings-kiss', 'xs')}" width="360" height="450" alt="" loading="lazy"><span><b>Still unsure?</b>Let’s chat over chai.<u>Message Sandip →</u></span></a>
+    </div>
     <div>{faq_html(IN_FAQ)}</div>
   </div>
 </section>
-''' + ENQUIRY
+
+<section class="im-quote" aria-label="What couples say">
+  <img src="{_im('akshata-chaitanya-embrace', '')}" width="1080" height="760" alt="" loading="lazy">
+  <div class="wrap">
+    <span class="im-stars" aria-hidden="true">★★★★★</span>
+    <blockquote>“Sandip and his team did an amazing job capturing our wedding. Every photo feels alive. Truly grateful for such beautiful memories.”</blockquote>
+    <p>Google review · <a href="../reviews/">Read more reviews</a></p>
+  </div>
+</section>
+""" + ENQUIRY
 in_graph = [{'@type': 'Service', '@id': BASE + 'intimate-wedding-photographer-mumbai/#service', 'name': 'Intimate wedding photography in Mumbai',
              'serviceType': 'Wedding photography', 'provider': BIZ_REF, 'url': BASE + 'intimate-wedding-photographer-mumbai/',
              'description': 'Candid photography for intimate weddings, court marriages and small celebrations.',
@@ -645,7 +687,7 @@ NEW_PAGES = [
     ('intimate-wedding-photographer-mumbai', 'Intimate Wedding Photographer in Mumbai | The Unposed Story',
      'Intimate weddings, court marriages and small celebrations in Mumbai, Navi Mumbai, Thane & Pune. Candid photography by Sandip Lade from ₹35,000.',
      'Intimate Wedding Photographer in Mumbai | The Unposed Story', 'Small guest list, big feelings. Candid photography for intimate weddings and court marriages, from ₹35,000.',
-     'couple-embrace-mandap.webp', 'Bride and groom embracing at an intimate wedding, The Unposed Story', 'Intimate weddings', in_main, in_graph, 'website', PKG_SCRIPT),
+     'akshata-chaitanya-laughing.webp', 'Akshata and Chaitanya laughing together, photographed by The Unposed Story', 'Intimate weddings', in_main, in_graph, 'website', PKG_SCRIPT),
     ('contact', 'Contact The Unposed Story | Wedding Photographer Mumbai',
      'Contact Sandip Lade at The Unposed Story: WhatsApp or call +91 70452 78377. Candid wedding photography and films in Mumbai, Thane, Navi Mumbai and Pune.',
      'Let’s Talk About Your Wedding | The Unposed Story', 'WhatsApp, call or email Sandip Lade for wedding photography and films in Mumbai and beyond.',

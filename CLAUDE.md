@@ -37,6 +37,9 @@ November 2026 redesign so future work keeps them (or changes them on purpose).
 - Intimate weddings (Dec 2026): `/intimate-wedding-photographer-mumbai/` (build_pages.py IN_FAQ/in_main), 5th homepage service card
   (`.svc-wide`), Packages section "Intimate weddings & small celebrations", FAQ question. Uses Essential ₹35,000 as the
   starting point: never publish a separate cheaper intimate price.
+  ONLY this page has its own editorial layout (owner's choice; `.im-*` classes in site.css: hero with polaroid + badge on
+  desktop only, icon strip, approach cards, sand pricing band, FAQ + chat card, review band). All other pages keep the normal design. Photos: Akshata & Chaitanya
+  (`assets/img/akshata-chaitanya-*`): hero + gallery on the intimate page, 3 in the homepage gallery, intimate service card.
 - **The repo is PUBLIC: never put the owner's internal costs, crew rates or margins in any file here.** Real costs live
   only in the private Google Sheet "Price list" (Code.gs/app.js keep generic sample costs).
 - Old prices (₹55k / ₹85k / ₹1.35L, pre-wedding ₹12k) are retired.
