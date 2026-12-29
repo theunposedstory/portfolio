@@ -460,7 +460,7 @@ nm_main = hero('The Unposed Story · Navi Mumbai weddings & films', 'Candid wedd
 <section class="sec" aria-labelledby="area-h" style="padding-top:0">
   <div class="wrap">
     {sec_head('Areas we cover', 'Across <em>Navi Mumbai</em> and beyond', 'area-h', '<p class="lead">We photograph weddings, engagements, haldi, mehendi, sangeet and receptions across Navi Mumbai, including ' + ', '.join(NM_AREAS[:-1]) + ' and ' + NM_AREAS[-1] + ', as well as Mumbai, Thane and Pune, and destination weddings across India. Banquet hall, lawn, hotel, society hall or your family home: the venue changes, the moments don’t.</p>')}
-    <div class="bchips">{''.join(f'<span class="bchip">{a}</span>' for a in NM_AREAS)}</div>
+    <ul class="area-chips" aria-label="Navi Mumbai areas we cover">{''.join(f'<li>{a}</li>' for a in NM_AREAS)}</ul>
   </div>
 </section>
 

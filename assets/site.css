@@ -577,3 +577,8 @@ body:has(.lb.open) .mbar, body:has(.lb.open) .fab{display:none}
 .rv-who{display:inline-flex;align-items:center;gap:8px;text-transform:none;letter-spacing:.02em;font-weight:600;color:var(--ink-2)}
 .rv-who img{width:28px;height:28px;border-radius:50%;object-fit:cover}
 .rv-who a{color:inherit}
+
+/* Navi Mumbai page: areas we cover (labels, not buttons) */
+.area-chips{list-style:none;margin:26px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.area-chips li{display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 18px;border:1px solid var(--line);background:var(--paper);border-radius:999px;font:600 13px/1 var(--sans);color:var(--ink-2);letter-spacing:.02em}
+@media (max-width:720px){.area-chips{gap:8px}.area-chips li{height:36px;padding:0 14px;font-size:12.5px}}
