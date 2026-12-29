@@ -41,12 +41,12 @@ esc = html.escape
 
 PAGES = [
   dict(slug='wedding-photography', cat='wedding', nav='Wedding Photography',
-    title='Candid Wedding Photography in Mumbai | The Unposed Story', og='Your Wedding, Exactly as It Felt | The Unposed Story',
-    desc='Candid and traditional wedding photography in Mumbai by Sandip Lade. Every ritual and emotion, in Mumbai, Thane, Navi Mumbai, Pune and beyond. From ₹35,000.',
-    eyebrow='Candid Wedding Photographer in Mumbai', display='Your wedding, <em>exactly as it felt.</em>',
+    title='Wedding Photographer in Mumbai | The Unposed Story', og='Your Wedding, Exactly as It Felt | The Unposed Story',
+    desc='Wedding photographer in Mumbai: candid and traditional photography by Sandip Lade across Mumbai, Thane, Navi Mumbai and Pune. Collections from ₹35,000.',
+    eyebrow='Wedding Photographer in Mumbai', display='Your wedding, <em>exactly as it felt.</em>',
     lead='Candid and traditional wedding photography by Sandip Lade and team. Every ritual, every glance, every happy tear, across Mumbai, Thane, Navi Mumbai, Pune and destination weddings.',
     hero=('royal-couple-portrait', 733, 1100, 'Bride and groom portrait in a royal palace-style set'),
-    answer='The Unposed Story photographs weddings in Mumbai with a candid photographer and a traditional photographer together, so you get natural, emotional moments and complete coverage of rituals and family groups.',
+    answer='As a wedding photographer in Mumbai, The Unposed Story photographs every wedding with a candid photographer and a traditional photographer together, so you get natural, emotional moments and complete coverage of rituals and family groups.',
     glance=[('Coverage', 'Candid + traditional photographers, 6 to 14 hours per day'), ('Areas', 'Mumbai, Thane, Navi Mumbai, Pune, pan-India & destination'),
             ('Starting at', '₹35,000 (Essential collection, 6 hours)'), ('You receive', '150–700 edited photos, online gallery; albums in Signature & Complete Story')],
     included=[('Candid photography', 'Emotional, unposed moments: the laughter, the nerves, the quiet glances.'),
@@ -55,10 +55,12 @@ PAGES = [
               ('Edited photos & gallery', 'Colour-corrected, retouched photos in an online gallery to share with family.'),
               ('Premium albums', '30-page premium album in Signature; 40-page luxury album in Complete Story.'),
               ('Drone coverage', 'Aerial photos and video of the venue and grand entries (Signature, or as an add-on).')],
-    faqs=[('How much does a candid wedding photographer cost in Mumbai?', 'Our wedding collections start at ₹35,000 for the Essential collection: 6 hours of coverage, one candid and one traditional photographer, 150–200 edited photos and an online gallery. Classic starts at ₹90,000 and Signature at ₹1,50,000; Complete Story is priced on request. Your final quote depends on dates, hours and venue.'),
+    faqs=[('How much does a wedding photographer cost in Mumbai?', 'Our wedding collections start at ₹35,000 for the Essential collection: 6 hours of coverage, one candid and one traditional photographer, 150–200 edited photos and an online gallery. Classic starts at ₹90,000 and Signature at ₹1,50,000; Complete Story is priced on request. Your final quote depends on dates, hours and venue.'),
           ('Will Sandip photograph our wedding himself?', 'Yes. Sandip Lade personally shoots every wedding and pre-wedding we take on, with his team alongside him depending on your collection.'),
           ('How long does delivery take?', 'Final edited photos, films and albums are delivered within 2 months at the most.'),
           ('Do you shoot candid or traditional wedding photos?', 'Both. Every collection includes a candid photographer for natural, emotional moments and a traditional photographer for rituals, stage and family group photos.'),
+          ('Do you photograph Maharashtrian weddings?', 'Yes. We regularly photograph Maharashtrian weddings in Mumbai: haldi, mehendi, sangeet, varmala, kanyadaan, mangalsutra, reception and vidaai. We know the rituals and the moments inside them, so we capture the candid emotions as well as the essential family photographs.'),
+          ('Do you shoot engagements and roka ceremonies?', 'Yes. We photograph engagements, ring ceremonies and roka functions in Mumbai and Navi Mumbai, either on their own or as part of your wedding collection. Share the date and venue on WhatsApp for a quote.'),
           ('How many photos will we receive?', 'It depends on the collection: 150–200 edited photos in Essential, 250–300 in Classic, 400–500 in Signature and 600–700 in Complete Story, plus a complete raw image backup.'),
           ('Do you travel outside Mumbai for weddings?', 'Yes. We regularly cover Thane, Navi Mumbai and Pune, and travel across India and abroad for destination weddings. Outstation travel and stay are charged separately.'),
           ('How do we book our wedding date?', 'WhatsApp +91 70452 78377 with your date and city. We confirm availability within 24 hours, send a detailed quotation, and your date is reserved once the booking advance is received.')]),
@@ -86,11 +88,12 @@ PAGES = [
     title='Cinematic Wedding Films in Mumbai | The Unposed Story', og='Your Wedding. Your People. Your Film. | The Unposed Story',
     desc='Cinematic wedding films, teasers, highlight films, full event video and Instagram reels in Mumbai, with drone coverage. Photo + video collections from ₹90,000.',
     eyebrow='Cinematic Wedding Films in Mumbai', display='Relive it like <em>your own movie.</em>',
-    lead='Cinematic wedding films, teasers and reels that keep the sound, movement and emotion of your day, filmed by our cinematographers alongside our photographers.',
+    lead='Wedding videographer in Mumbai for cinematic wedding films, teasers and reels that keep the sound, movement and emotion of your day, filmed by our cinematographers alongside our photographers.',
     hero=('wedding-couple-varmala', 733, 1100, 'Bride and groom smiling after the varmala'),
     answer='The Unposed Story films weddings with cinematic and traditional videographers, delivering a short teaser, a 10–25 minute highlight film, full event documentation and Instagram reels.',
     glance=[('Formats', 'Teaser (1–3 min), highlight film (10–25 min), full event video (1–3 hrs), reels'), ('In collections', 'Highlights reel in Classic; cinematic film in Signature & Complete Story'),
             ('Starting at', 'Photo + video from ₹90,000'), ('Delivery', 'Within 2 months, via Google Drive link + USB pen drive')],
+    inc_h='Wedding videography in Mumbai, <em>made cinematic</em>',
     included=[('Cinematic teaser', 'A 1–3 minute trailer made for social media and quick sharing.'),
               ('Highlight film', 'A 10–25 minute story of your day with licensed music and sound design.'),
               ('Full event video', 'Traditional documentation of rituals, stage and speeches (1–3 hours).'),
@@ -99,6 +102,7 @@ PAGES = [
               ('High-definition footage', 'Creative angles and camera movement, filmed in high definition.')],
     faqs=[('What is the difference between a teaser, a highlight film and a full video?', 'The teaser is a 1–3 minute trailer for social media. The highlight film is a 10–25 minute cinematic story of your day. The full event video is 1–3 hours of traditional documentation of every ritual and speech.'),
           ('Which collections include a wedding film?', 'Classic includes a highlights reel. Signature and Complete Story include a full cinematic wedding film, and Signature also includes drone coverage. Reels can be added to any collection.'),
+          ('Are you a wedding videographer in Mumbai?', 'Yes. Our wedding videographers and cinematographers film weddings across Mumbai, Thane, Navi Mumbai and Pune, alongside our photographers, so you have one team for photos and films. Traditional video covers every ritual, and cinematic films tell the story of your day.'),
           ('How much does wedding videography cost in Mumbai?', 'Photo + video collections start at ₹90,000 (Classic: 2 photographers + 1 videographer). Signature with two cinematographers, a cinematic film, drone coverage and an album starts at ₹1,50,000.'),
           ('Do you offer drone shots?', 'Yes. Drone aerial coverage is included in Signature and can be added to other collections, subject to venue permissions.'),
           ('How will we receive our films?', 'Final films are delivered through a Google Drive link and on a USB pen drive.')]),
@@ -196,7 +200,7 @@ def page(p):
 
 <section class="sec" aria-labelledby="inc-h">
   <div class="wrap">
-    <div class="sec-head"><div><span class="eyebrow">What’s included</span><h2 class="h2" id="inc-h">Everything you need, <em>nothing forced</em></h2></div></div>
+    <div class="sec-head"><div><span class="eyebrow">What’s included</span><h2 class="h2" id="inc-h">{p.get('inc_h', 'Everything you need, <em>nothing forced</em>')}</h2></div></div>
     <div class="incl">{''.join(f'<div class="incl-card rv-in"><h3>{esc(t)}</h3><p>{esc(d)}</p></div>' for t, d in p['included'])}</div>
   </div>
 </section>
