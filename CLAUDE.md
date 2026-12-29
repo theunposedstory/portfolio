@@ -140,6 +140,9 @@ November 2026 redesign so future work keeps them (or changes them on purpose).
   answer box, auto table of contents from H2s, author box (Sandip, `assets/img/sandip-avatar.webp`), related posts, CTA.
 - **Because Apps Script commits to `main`, always `git pull` before committing locally.** After a header/footer
   change: build_service_pages.py → stamp_assets.py, push, then Blog tab → "Rebuild all live posts".
+- Sitemap lastmod is honest: build_sitemap.py stores a content hash per page in `docs/tools/lastmod.json` and only moves
+  a page's date when its content really changes (commit that file). Blog post dates come from the post's modified date.
+  Google ignores IndexNow and the Indexing API is only for jobs/livestreams: rely on sitemaps + internal links.
 - Empty blog listing is `noindex` until the first post is published.
 - Internal links to posts: `docs/tools/blog_links.py` reads published posts from blog/*/index.html and writes a
   "From the journal" block on the homepage (between <!--JOURNAL-START/END--> markers), on each service page (most
