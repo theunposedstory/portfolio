@@ -604,7 +604,7 @@ in_main = f"""<section class="im-hero">
     </div>
     <div class="im-cards">
       <figure><img src="{_im('akshata-chaitanya-mehendi-touch')}" width="512" height="640" alt="Akshata touches Chaitanya’s face with her mehendi hands" loading="lazy"><figcaption><b>Candid portraits</b>Soft, honest and unhurried</figcaption></figure>
-      <figure><img src="{_im('akshata-chaitanya-embrace')}" width="640" height="450" alt="Chaitanya kisses Akshata’s forehead in a warm embrace" loading="lazy"><figcaption><b>Warmth, up close</b>The hugs, the laughter and the little rituals</figcaption></figure>
+      <figure><img src="{_im('akshata-chaitanya-embrace')}" width="640" height="450" alt="Chaitanya kisses Akshata’s forehead in a warm embrace" loading="lazy" style="object-position:56% 50%"><figcaption><b>Warmth, up close</b>The hugs, the laughter and the little rituals</figcaption></figure>
       <figure><img src="{_im('akshata-chaitanya-rings-kiss')}" width="512" height="640" alt="Akshata and Chaitanya share a kiss while showing their rings" loading="lazy"><figcaption><b>Details &amp; heirlooms</b>Rings, mehendi, bangles: everything that makes your day yours</figcaption></figure>
     </div>
   </div>
