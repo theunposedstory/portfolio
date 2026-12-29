@@ -36,7 +36,7 @@ function norm(s) { return String(s || '').toLowerCase().replace(/[’']/g, '').r
 function has(hay, kw) { kw = norm(kw); return !!kw && (' ' + norm(hay) + ' ').indexOf(' ' + kw + ' ') >= 0; }
 function nowIso() { return new Date().toISOString(); }
 function fmt(iso) { if (!iso) return ''; var d = new Date(iso); return isNaN(d) ? '' : d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }); }
-function seoTitle(p) { return (p.seoTitle || '').trim() || ((p.title || '').trim() + ' | The Unposed Story'); }
+function seoTitle(p) { var t = (p.seoTitle || '').trim() || (p.title || '').trim(); return /the unposed story/i.test(t) ? t : t + ' | The Unposed Story'; }
 function readMins(w) { return Math.max(1, Math.round(w / 200)); }
 function clone(o) { return JSON.parse(JSON.stringify(o)); }
 function blank() { return { id: '', status: 'Draft', title: '', seoTitle: '', slug: '', desc: '', keyword: '', category: '', cover: null, answer: '', html: '', faqs: [], words: 0, score: 0 }; }
@@ -169,7 +169,7 @@ function ctaBlock(R, topic) {
 function card(m, R, big) {
   var c = coverOf(m), s = c.src;
   return '<article class="bcard' + (big ? ' bcard-lg' : '') + '" data-cat="' + escA(slugify(m.category)) + '">' +
-    '<a class="bcard-ph" href="' + R + 'blog/' + m.slug + '/" tabindex="-1" aria-hidden="true"><img src="' + R + (c.fallback ? s.slice(1) : smOf(s).slice(1)) + '" width="' + (c.w || 800) + '" height="' + (c.h || 533) + '" alt="" loading="lazy" decoding="async"></a>' +
+    '<a class="bcard-ph" href="' + R + 'blog/' + m.slug + '/" tabindex="-1" aria-hidden="true"><img src="' + R + (c.fallback ? s.slice(1) : smOf(s).slice(1)) + '" width="' + (c.w || 800) + '" height="' + (c.h || 533) + '" alt="' + escA(c.alt || m.title) + '" loading="lazy" decoding="async"></a>' +
     '<div class="bcard-tx">' + (m.category ? '<span class="bcard-cat">' + esc(m.category) + '</span>' : '') +
     '<h' + (big ? 2 : 3) + '><a href="' + R + 'blog/' + m.slug + '/">' + esc(m.title) + '</a></h' + (big ? 2 : 3) + '>' +
     (big ? '<p>' + esc(m.desc) + '</p>' : '') +
@@ -216,7 +216,7 @@ function renderPost(p, list, R, imgMap) {
     '<div class="prose">\n' + body.html + '\n</div>\n' +
     (faqs.length ? '<section class="post-faq faq" aria-labelledby="faq-h"><h2 id="faq-h">Frequently asked questions</h2>' +
       faqs.map(function (f, i) { return '<details' + (i === 0 ? ' open' : '') + '><summary>' + esc(f.q) + '</summary><p>' + esc(f.a) + '</p></details>'; }).join('') + '</section>\n' : '') +
-    '<aside class="author-box"><img src="' + R + 'assets/img/sandip-avatar.webp" width="96" height="96" alt="" loading="lazy"><div><span class="eyebrow">About the author</span>' +
+    '<aside class="author-box"><img src="' + R + 'assets/img/sandip-avatar.webp" width="96" height="96" alt="Sandip Lade, founder of The Unposed Story" loading="lazy"><div><span class="eyebrow">About the author</span>' +
     '<p><b>Sandip Lade</b> is the founder and lead photographer of The Unposed Story, a candid wedding photography and cinematic films studio in Mumbai. ' +
     'He has photographed 50+ weddings across Mumbai, Thane, Navi Mumbai, Pune and destination venues.</p>' +
     '<p class="author-links"><a href="' + R + 'about-sandip-lade/">Read Sandip’s story</a> · <a href="' + R + 'wedding-photography-packages/">Packages</a> · <a href="https://instagram.com/theunposedstory" target="_blank" rel="noopener">Instagram</a></p></div></aside>\n' +
@@ -684,7 +684,7 @@ function fromPage(slug, t) {                    // read a live post page into a 
   var art = g.filter(function (n) { return n['@type'] === 'BlogPosting'; })[0] || {};
   var ci = d.querySelector('.post-cover img'), csrc = ci ? (ci.getAttribute('src') || '').replace(/^(\.\.\/)+/, '/') : '';
   var title = ((d.querySelector('h1') || {}).textContent || '').trim(), tt = ((d.querySelector('title') || {}).textContent || '').trim();
-  return { id: '', status: 'Draft', title: title, seoTitle: tt === title + ' | The Unposed Story' ? '' : tt, slug: slug,
+  return { id: '', status: 'Draft', title: title, seoTitle: tt === title + ' | The Unposed Story' ? '' : tt.replace(/ \| The Unposed Story$/, ''), slug: slug,
     desc: ((d.querySelector('.post-dek') || {}).textContent || art.description || '').trim(),
     keyword: art.keywords || '', category: art.articleSection || '',
     cover: csrc && csrc.indexOf('hero-couple-sunset') < 0 ? { src: csrc, w: +ci.getAttribute('width') || 1600, h: +ci.getAttribute('height') || 1067, alt: ci.getAttribute('alt') || '' } : null,

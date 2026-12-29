@@ -47,7 +47,7 @@ def cards(R, ps, eyebrow='From the journal', heading='Guides from <em>Sandip</em
         return ''
     items = ''.join(
         f'<article class="bcard"><a class="bcard-ph" href="{R}blog/{p["slug"]}/" tabindex="-1" aria-hidden="true">'
-        f'<img src="{R}{p["img"]}" width="800" height="533" alt="" loading="lazy" decoding="async"></a>'
+        f'<img src="{R}{p["img"]}" width="800" height="533" alt="{esc(p["title"])}" loading="lazy" decoding="async"></a>'
         f'<div class="bcard-tx">{"<span class=bcard-cat>" + esc(p["cat"]) + "</span>" if p["cat"] else ""}'
         f'<h3><a href="{R}blog/{p["slug"]}/">{esc(p["title"])}</a></h3><p>{esc(p["desc"])}</p></div></article>'
         for p in ps)

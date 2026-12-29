@@ -142,6 +142,8 @@ November 2026 redesign so future work keeps them (or changes them on purpose).
   `9f285e4e9c18895cff6314f099e69e13.txt` at root). Photos: resized in browser (1600 + 800 `-sm`, WebP) and committed
   to `assets/blog/`. Drafts in the **Blog** sheet tab (JSON chunked over Data 1–4). Allowed paths are whitelisted
   in Code.gs (`BLOG_PATH_OK`). Changing a live post's slug leaves a redirect stub at the old address.
+- Post <title> always ends "| The Unposed Story" (blog.js seoTitle() adds it to custom SEO titles; keep the custom part ≤41 chars).
+  Card images and the author photo carry alt text.
 - Post page SEO: title/meta/canonical/OG article tags, BlogPosting + BreadcrumbList (+ FAQPage) JSON-LD, "In short"
   answer box, auto table of contents from H2s, author box (Sandip, `assets/img/sandip-avatar.webp`), related posts, CTA.
 - **Because Apps Script commits to `main`, always `git pull` before committing locally.** After a header/footer

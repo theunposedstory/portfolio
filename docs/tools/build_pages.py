@@ -664,7 +664,7 @@ in_graph = [{'@type': 'Service', '@id': BASE + 'intimate-wedding-photographer-mu
             faq_ld(IN_FAQ)]
 
 NEW_PAGES = [
-    ('about-sandip-lade', 'Sandip Lade, Wedding Photographer | The Unposed Story',
+    ('about-sandip-lade', 'Sandip Lade, Wedding Photographer Mumbai | The Unposed Story',
      'Meet Sandip Lade, founder of The Unposed Story, Mumbai: his personal journey, his candid wedding photography style and his promise to keep how your day felt.',
      'The Story Behind the Lens – Sandip Lade', 'A journey that began with missing wedding memories and became a passion for preserving the emotions that matter most.',
      'sandip.jpg', 'Sandip Lade, founder of The Unposed Story', 'About Sandip', about_main, about_graph, 'profile', ''),
@@ -684,7 +684,7 @@ NEW_PAGES = [
      'Answers about The Unposed Story and Sandip Lade: wedding photography prices in Mumbai, candid vs traditional, pre-wedding shoots, films and booking.',
      'Wedding Photography Questions, Answered | The Unposed Story', 'Prices, packages, pre-wedding shoots, films and booking: everything couples ask Sandip Lade.',
      'hero-couple-sunset.webp', 'The Unposed Story wedding photography', 'FAQ', faq_main, faq_graph, 'website', ''),
-    ('wedding-photographer-navi-mumbai', 'Candid Wedding Photographer in Navi Mumbai & Kharghar',
+    ('wedding-photographer-navi-mumbai', 'Wedding Photographer in Navi Mumbai | The Unposed Story',
      'Candid wedding photography and films in Navi Mumbai & Kharghar by Sandip Lade, The Unposed Story. From ₹35,000, 50+ weddings, 4.9 on Google.',
      'Candid Wedding Photographer in Navi Mumbai | The Unposed Story', 'Real moments, never posed. Wedding photography and cinematic films across Kharghar, Navi Mumbai, Mumbai, Thane and Pune. Collections from ₹35,000.',
      'wedding-couple-varmala.webp', 'Bride and groom smiling after the varmala, The Unposed Story', 'Navi Mumbai', nm_main, nm_graph, 'website', PKG_SCRIPT),
